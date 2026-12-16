@@ -1,0 +1,84 @@
+{
+ "negative_controls": [
+  {
+   "case": "删除 op",
+   "rejected": true
+  },
+  {
+   "case": "图层 ty 改成字符串",
+   "rejected": false
+  },
+  {
+   "case": "关键帧缺 t",
+   "rejected": true
+  }
+ ],
+ "spec": "1.0.1",
+ "schema_url": "https://lottie.github.io/lottie-spec/1.0.1/lottie.schema.json",
+ "ajv": "8.20.0",
+ "compileMs": 106.5,
+ "valid": 12,
+ "total": 12,
+ "items": [
+  {
+   "id": "load-dots",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "load-ring",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "success-check",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "error-cross",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "empty-box",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "toggle-switch",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "like-heart",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "icon-menu-close",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "icon-play-pause",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "hmi-attention",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "hmi-voice",
+   "valid": true,
+   "errors": []
+  },
+  {
+   "id": "hmi-charge-level",
+   "valid": true,
+   "errors": []
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "retrieved_shanghai": "2026-12-17 05:41–05:52",
+ "method": "searchRepositories repo: + listCommits（默认分支最新 commit）",
+ "repos": [
+  {
+   "name": "LottieFiles/dotlottie-web",
+   "sha7": "2927c8d",
+   "commit_date_shanghai": "2026-12-15",
+   "stars": 982,
+   "license": "MIT",
+   "status": "实测通过"
+  },
+  {
+   "name": "airbnb/lottie-web",
+   "sha7": "bede03d",
+   "commit_date_shanghai": "2024-11-19",
+   "stars": 33064,
+   "license": "MIT",
+   "status": "实测通过"
+  },
+  {
+   "name": "lottie/lottie-spec",
+   "sha7": "4b55957",
+   "commit_date_shanghai": "2026-05-29",
+   "stars": 120,
+   "license": "NOASSERTION（规范文本，见仓库 LICENSE）",
+   "status": "实测通过"
+  },
+  {
+   "name": "Samsung/rlottie",
+   "sha7": "ea06d2f",
+   "commit_date_shanghai": "2026-09-23",
+   "stars": 1461,
+   "license": "NOASSERTION（多份许可文件，未逐条核对）",
+   "status": "实测通过"
+  },
+  {
+   "name": "dotlottie/dotlottie-js",
+   "sha7": "3fac37b",
+   "commit_date_shanghai": "2026-11-11",
+   "stars": 38,
+   "license": "MIT（npm 包声明；GitHub 未识别出 LICENSE）",
+   "status": "实测通过"
+  },
+  {
+   "name": "rive-app/rive-wasm",
+   "sha7": "ae853c4",
+   "commit_date_shanghai": "2026-12-17",
+   "stars": 1071,
+   "license": "MIT",
+   "status": "实测通过"
+  },
+  {
+   "name": "rive-app/rive-runtime",
+   "sha7": "92bc521",
+   "commit_date_shanghai": "2026-12-17",
+   "stars": 1280,
+   "license": "MIT",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "LottieFiles/dotlottie-rs",
+   "sha7": "d54ce8b",
+   "commit_date_shanghai": "2026-12-17",
+   "stars": 300,
+   "license": "MIT",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "thorvg/thorvg",
+   "sha7": "dee30df",
+   "commit_date_shanghai": "2026-12-17",
+   "stars": 1964,
+   "license": "MIT",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "wechat-miniprogram/lottie-miniprogram",
+   "sha7": "49066a6",
+   "commit_date_shanghai": "2024-01-05",
+   "stars": 434,
+   "license": "MIT",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "airbnb/lottie-android",
+   "sha7": "05ea92e",
+   "commit_date_shanghai": "2026-02-16",
+   "stars": 35805,
+   "license": "Apache-2.0",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "airbnb/lottie-ios",
+   "sha7": "db28ed7",
+   "commit_date_shanghai": "2026-12-17",
+   "stars": 26975,
+   "license": "Apache-2.0",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "lottie-react-native/lottie-react-native",
+   "sha7": "5288b64",
+   "commit_date_shanghai": "2026-12-08",
+   "stars": 17234,
+   "license": "Apache-2.0",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "rive-app/rive-react",
+   "sha7": "658ea62",
+   "commit_date_shanghai": "2026-12-15",
+   "stars": 1200,
+   "license": "MIT",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "LottieFiles/relottie",
+   "sha7": "7e45205",
+   "commit_date_shanghai": "2026-12-15",
+   "stars": 69,
+   "license": "MIT",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "Gamote/lottie-react",
+   "sha7": "4205a49",
+   "commit_date_shanghai": "2026-09-08",
+   "stars": 970,
+   "license": "MIT",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "xvrh/lottie-flutter",
+   "sha7": "ccd33cf",
+   "commit_date_shanghai": "2026-11-17",
+   "stars": 1302,
+   "license": "MIT",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "diffusionstudio/lottie",
+   "sha7": "3c72912",
+   "commit_date_shanghai": "2026-07-25",
+   "stars": 5920,
+   "license": "MIT",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "LottieFiles/motion-design-skill",
+   "sha7": "d77a9fc",
+   "commit_date_shanghai": "2026-11-19",
+   "stars": 4633,
+   "license": "MIT",
+   "status": "源码或文档可见"
+  },
+  {
+   "name": "laggykiller/rlottie-python",
+   "sha7": "995a3ed",
+   "commit_date_shanghai": "2025-08-24",
+   "stars": 29,
+   "license": "LGPL-2.1",
+   "status": "实测通过"
+  }
+ ]
+}

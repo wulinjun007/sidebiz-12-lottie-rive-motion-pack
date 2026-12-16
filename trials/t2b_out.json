@@ -1,0 +1,54 @@
+{
+ "dotlottie_web": "0.84.0",
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "loadMs": 100,
+ "animations": [
+  "toggle",
+  "like"
+ ],
+ "themes": [
+  "night"
+ ],
+ "stateMachines": [
+  "toggle-sm"
+ ],
+ "totalFrames": 24,
+ "markers": [
+  "to-on",
+  "to-off"
+ ],
+ "smLoad": true,
+ "smStart": true,
+ "s0": [
+  "off",
+  24
+ ],
+ "s1": [
+  "on",
+  12,
+  true
+ ],
+ "s2": [
+  "off",
+  24
+ ],
+ "s3click": [
+  "on",
+  true
+ ],
+ "heartDefault": [
+  255,
+  79,
+  154,
+  255
+ ],
+ "setTheme": true,
+ "heartNight": [
+  255,
+  181,
+  71,
+  255
+ ]
+}

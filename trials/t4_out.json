@@ -1,0 +1,27 @@
+{
+ "rive_canvas": "2.60.0",
+ "file": "https://cdn.rive.app/animations/vehicles.riv",
+ "errors": [],
+ "loadMs": 127.3,
+ "artboard": "Truck",
+ "animations": [
+  "idle",
+  "curves",
+  "bounce"
+ ],
+ "stateMachines": [
+  "bumpy"
+ ],
+ "inputs": {
+  "bumpy": [
+   {
+    "name": "bump",
+    "type": "Trigger"
+   }
+  ]
+ },
+ "fired": "bump",
+ "playingSM": [
+  "bumpy"
+ ]
+}

@@ -1,0 +1,93 @@
+# -*- coding: utf-8 -*-
+# 方向 12 · 20 个 GitHub 项目（检索与 listCommits 核验：2026-12-17 05:41–05:52 上海时间）
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+RAW = json.loads((Path(__file__).resolve().parent / "samples" / "raw-info.json").read_text(encoding="utf-8"))
+def sh_date(z):
+    return (datetime.strptime(z, "%Y-%m-%dT%H:%M:%SZ") + timedelta(hours=8)).strftime("%Y-%m-%d")
+LIC = {"dotlottie/dotlottie-js": "MIT（npm 包声明；GitHub 未识别出 LICENSE）", "Samsung/rlottie": "NOASSERTION（多份许可文件，未逐条核对）", "lottie/lottie-spec": "NOASSERTION（规范文本，见仓库 LICENSE）"}
+R = [
+ ("LottieFiles/dotlottie-web", 36, 28, 15, 9, "实测通过", "Rust + WASM 播放器；.lottie 文件里可以带状态机（输入 → 守卫 → 播放段）和主题",
+  "把「开关 / 点赞」这类交互写成状态机：布尔输入 isOn 切换 to-on / to-off 两个标记段；主题系列包一个文件带多套配色",
+  "制作：dotlottie-js 打包 / 打包：.lottie（zip）含 manifest、主题、状态机 / 播放：WASM 渲染到 canvas / 回读：当前状态、当前帧、输入值",
+  "t2：加载 100 ms；isOn=true → 状态 on、停在第 12 帧；false → off、第 24 帧；模拟点击切换成功；主题 night 让心形像素从 (255,79,154) 变为 (255,181,71)",
+  "cd trials && node t2a_dotlottie_pack.mjs && (python3 -m http.server 8812 --bind 127.0.0.1 &) && node t2b_dotlottie_web.mjs", ["state machine", "theme", "marker"]),
+ ("airbnb/lottie-web", 37, 25, 13, 7, "实测通过", "解析 After Effects 导出的 JSON，用 SVG / Canvas / HTML 渲染；支持 playSegments、goToAndStop",
+  "预览台直接用它播放；用标记段模拟交互输入；recolor.js 只改 JSON 里的颜色，不改播放器",
+  "制作：代码生成 JSON / 打包：单个 .json / 播放：svg 或 canvas / 回读：totalFrames、markers、currentFrame",
+  "t1：12/12 帧数与清单一致，12/12 逐帧画面有变化，9/9 标记段停在预期帧 ±1，夜间主题颜色读回正确，页面错误 0。最近一次提交是 2024-11，维护分扣分",
+  "cd trials && node t1_lottie_web.mjs", ["playSegments", "goToAndStop", "svg/canvas"]),
+ ("lottie/lottie-spec", 33, 22, 17, 7, "实测通过", "Lottie 格式的社区规范（1.0.1）和官方 JSON Schema",
+  "上架前用 schema 校验每个文件，作为素材包质检的第一关",
+  "制作：按规范子集写 JSON / 打包：— / 播放：多播放器一致的基础 / 回读：Ajv 校验报告",
+  "t5：12/12 通过。反向对照改坏 3 份，拒绝了 2 份；把图层 ty 改成字符串没有被拒（规范对未知图层宽松），所以还要配合 t3 的渲染对照",
+  "cd trials && curl -sSLo lottie.schema.1.0.1.json https://lottie.github.io/lottie-spec/1.0.1/lottie.schema.json && node t5_lottie_spec.mjs", ["JSON Schema", "1.0.1"]),
+ ("Samsung/rlottie", 30, 24, 15, 7, "实测通过", "Samsung 的 C++ 独立 Lottie 渲染器，与 lottie-web 完全不同的实现",
+  "用第二个渲染器做轮廓对照，找出只在某一个播放器里正常的效果",
+  "制作：— / 打包：— / 播放：C++ 光栅化 / 回读：逐帧位图",
+  "t3（经 rlottie-python 调用）：与 lottie-web 中间帧轮廓 IoU 最低 0.980、平均 0.995；rlottie 的总帧数含尾帧（61 对 60）",
+  "cd trials && uv venv -p 3.11 venv311 && VIRTUAL_ENV=venv311 uv pip install rlottie-python pillow && venv311/bin/python t3_rlottie.py", ["IoU", "raster"]),
+ ("dotlottie/dotlottie-js", 31, 25, 12, 7, "实测通过", "生成和读取 .lottie：动画、主题、状态机、图片打进一个 zip",
+  "主题系列包用 .lottie 交付；打包前用库自带的 schema 校验状态机",
+  "制作：Node 脚本 / 打包：zip + manifest / 播放：交给 dotlottie-web / 回读：valibot schema 校验",
+  "t2a：状态机与主题 schema 校验通过；2 个动画 JSON 共 7,042 字节，打包后 2,106 字节",
+  "cd trials && node t2a_dotlottie_pack.mjs", ["zip", "manifest", "valibot"]),
+ ("rive-app/rive-wasm", 30, 26, 10, 9, "实测通过", "Rive 的 Web 运行时：画板 + 状态机 + 输入（Number / Boolean / Trigger）",
+  "状态机输入的命名规则：trigger 用动词，boolean 用 is 前缀，number 写明范围；本包的标记段按同样的规则命名",
+  "制作：Rive 编辑器（闭源） / 打包：.riv 二进制 / 播放：WASM 渲染到 canvas / 回读：stateMachineInputs",
+  "t4：官方文档示例 vehicles.riv 加载 127 ms，读回画板 Truck、状态机 bumpy、Trigger 输入 bump 并触发成功。自制 .riv 需要 Rive 编辑器，本包没有做（这部分实测受限）",
+  "cd trials && curl -sSLo out/vehicles.riv https://cdn.rive.app/animations/vehicles.riv && node t4_rive_runtime.mjs", ["Trigger", "Boolean", "Number"]),
+ ("rive-app/rive-runtime", 26, 24, 10, 9, "源码或文档可见", "C++ 底层运行时与渲染器，各端 Rive 运行时共用",
+  "理解 .riv 为什么各端表现一致；车机原生集成时的参考",
+  "制作：— / 打包：.riv / 播放：C++ 渲染 / 回读：—",
+  "README 与源码可见；未编译", "git clone --depth 1 https://github.com/rive-app/rive-runtime", ["C++", "renderer"]),
+ ("LottieFiles/dotlottie-rs", 25, 24, 10, 9, "源码或文档可见", "Rust 播放器核心，供 Web / iOS / Android 绑定，状态机逻辑在核心层",
+  "交互逻辑放在格式里，而不是写在每个端的业务代码里",
+  "制作：— / 打包：.lottie / 播放：Rust 核心 / 回读：状态机事件",
+  "源码可见；dotlottie-web 的 WASM 由它编译而来（据仓库说明，未逐行核验）", "git clone --depth 1 https://github.com/LottieFiles/dotlottie-rs", ["Rust", "core"]),
+ ("thorvg/thorvg", 25, 22, 10, 9, "源码或文档可见", "C++ 矢量图形引擎，支持 SVG 与 Lottie，可用于嵌入式",
+  "车机、嵌入式屏幕上轻量播放 Lottie 的候选（推断）",
+  "制作：— / 打包：— / 播放：CPU / GL / WebGPU / 回读：—",
+  "源码与 README 可见；未编译", "git clone --depth 1 https://github.com/thorvg/thorvg", ["C++", "embedded"]),
+ ("wechat-miniprogram/lottie-miniprogram", 32, 22, 6, 5, "源码或文档可见", "微信小程序版 lottie，基于 canvas 2d",
+  "小程序接入示例：canvas type=\"2d\" + lottie.setup(canvas)",
+  "制作：— / 打包：JSON / 播放：小程序 canvas / 回读：—",
+  "源码与 README 可见；最近提交 2024-01；需在微信开发者工具里实测（未做）", "npm i lottie-miniprogram（需在微信开发者工具中运行）", ["canvas 2d", "小程序"]),
+ ("airbnb/lottie-android", 27, 20, 9, 9, "源码或文档可见", "Android 原生 Lottie 渲染", "安卓接入示例与性能说明",
+  "制作：— / 打包：JSON / 播放：原生 / 回读：—", "源码与文档可见；未在真机运行", "implementation 'com.airbnb.android:lottie:<版本>'", ["Android"]),
+ ("airbnb/lottie-ios", 27, 20, 9, 9, "源码或文档可见", "iOS 原生 Lottie 渲染（含 Core Animation 引擎）", "iOS 接入示例",
+  "制作：— / 打包：JSON / 播放：原生 / 回读：—", "源码与文档可见；未在真机运行", "Swift Package：https://github.com/airbnb/lottie-ios", ["iOS"]),
+ ("lottie-react-native/lottie-react-native", 26, 20, 8, 9, "源码或文档可见", "React Native 封装，底层调用原生 Lottie", "RN 接入示例",
+  "制作：— / 打包：JSON / 播放：原生 / 回读：—", "源码与文档可见；未运行", "npm i lottie-react-native", ["React Native"]),
+ ("rive-app/rive-react", 25, 20, 8, 9, "源码或文档可见", "React 版 Rive 运行时，useRive / useStateMachineInput", "如果日后加 Rive 版本，React 接入示例按这个写",
+  "制作：— / 打包：.riv / 播放：React 组件 / 回读：输入钩子", "源码与文档可见；未运行", "npm i @rive-app/react-canvas", ["React", "Rive"]),
+ ("LottieFiles/relottie", 24, 18, 12, 8, "源码或文档可见", "unified 风格的 Lottie 处理器：解析成语法树，用插件改写", "批量换色、压缩可写成插件；本站 recolor.js 是不依赖它的简化版",
+  "制作：插件改写 / 打包：— / 播放：— / 回读：语法树", "源码可见；未运行", "npm i @lottiefiles/relottie", ["AST", "plugin"]),
+ ("Gamote/lottie-react", 26, 19, 7, 8, "源码或文档可见", "React 组件与 useLottie 钩子", "React 接入示例",
+  "制作：— / 打包：JSON / 播放：lottie-web / 回读：ref 控制", "源码与文档可见；未运行", "npm i lottie-react", ["React"]),
+ ("xvrh/lottie-flutter", 22, 18, 7, 9, "源码或文档可见", "纯 Dart 的 Lottie 渲染", "Flutter 接入示例",
+  "制作：— / 打包：JSON / 播放：Dart / 回读：—", "源码与文档可见；未运行", "flutter pub add lottie", ["Flutter"]),
+ ("diffusionstudio/lottie", 24, 16, 8, 8, "源码或文档可见", "让编程代理（Claude Code / Codex）生成 Lottie 的技能包",
+  "说明 AI 生成 Lottie 的门槛正在降低：素材包靠的是质检、状态设计和授权说明，不是数量",
+  "制作：AI 代理写 JSON / 打包：— / 播放：— / 回读：—", "README 可见；未运行，不用于本包制作", "git clone --depth 1 https://github.com/diffusionstudio/lottie", ["AI 生成"]),
+ ("LottieFiles/motion-design-skill", 22, 14, 6, 8, "源码或文档可见", "给 AI 代理的动效原则（时长、缓动、编排）",
+  "和方向 08 的 token 对照着看；只作参考，不照抄文字",
+  "制作：原则文档 / 打包：— / 播放：— / 回读：—", "文档可见", "git clone --depth 1 https://github.com/LottieFiles/motion-design-skill", ["原则"]),
+ ("laggykiller/rlottie-python", 20, 16, 12, 5, "实测通过", "rlottie 的 Python ctypes 绑定，可逐帧导出位图和 GIF",
+  "质检脚本用它做第二渲染器和 GIF 体积对照；LGPL，只作工具，不打进素材包",
+  "制作：— / 打包：— / 播放：rlottie / 回读：Pillow 位图",
+  "t3：12 个素材逐帧渲染成功，导出 GIF 共 466,612 字节", "VIRTUAL_ENV=venv311 uv pip install rlottie-python==1.3.8", ["ctypes", "GIF"]),
+]
+REPOS = []
+for name, fit, collab, track, maint, status, mech, borrow, where, ev, cmd, ctrl in R:
+    x = RAW[name]
+    REPOS.append((name, x["sha"][:7], sh_date(x["date"]), int(x["stars"]), LIC.get(name, x.get("lic") or "未声明"), fit, collab, track, maint, status, mech, borrow, where, ev, cmd, ctrl))
+EXCLUDED = {
+ "rive-app/rive-flutter": "Rive 运行时已有 rive-wasm（实测）和 rive-runtime 代表，Flutter 封装同类",
+ "alexzhirkevich/compottie": "Compose 多平台渲染，与 lottie-android 重叠，买家群小",
+ "ngx-lottie/ngx-lottie": "Angular 封装，已有 lottie-react 代表封装层",
+ "airbnb/lottie": "文档站，内容与 lottie-web 等重复",
+ "svga/SVGAPlayer-Web": "仓库已归档（archived=true），最近提交 2023-02",
+ "chenqingspring/vue-lottie": "最近提交 2018-04，长期未维护",
+}

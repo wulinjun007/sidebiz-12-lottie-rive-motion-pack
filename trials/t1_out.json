@@ -1,0 +1,237 @@
+{
+ "lottie_web": "5.13.0",
+ "page_errors": 0,
+ "errs": [],
+ "items": [
+  {
+   "id": "load-dots",
+   "expectFrames": 60,
+   "totalFrames": 60,
+   "markers": [],
+   "distinct": 8,
+   "perFrame": 0.14,
+   "seg": null,
+   "themedColors": [
+    "rgb(110,168,255)",
+    "rgb(255,181,70)"
+   ],
+   "midFrame": 29
+  },
+  {
+   "id": "load-ring",
+   "expectFrames": 72,
+   "totalFrames": 72,
+   "markers": [],
+   "distinct": 12,
+   "perFrame": 0.52,
+   "seg": null,
+   "themedColors": [
+    "rgb(57,66,82)",
+    "rgb(110,168,255)"
+   ],
+   "midFrame": 35
+  },
+  {
+   "id": "success-check",
+   "expectFrames": 40,
+   "totalFrames": 40,
+   "markers": [
+    "in"
+   ],
+   "distinct": 9,
+   "perFrame": 0.04,
+   "seg": {
+    "marker": "in",
+    "end": 39,
+    "expect": 40
+   },
+   "themedColors": [
+    "rgb(69,192,137)",
+    "rgb(17,20,28)"
+   ],
+   "midFrame": 19
+  },
+  {
+   "id": "error-cross",
+   "expectFrames": 48,
+   "totalFrames": 48,
+   "markers": [
+    "in",
+    "shake"
+   ],
+   "distinct": 12,
+   "perFrame": 0.05,
+   "seg": {
+    "marker": "in",
+    "end": 21,
+    "expect": 22
+   },
+   "themedColors": [
+    "rgb(255,107,107)"
+   ],
+   "midFrame": 23
+  },
+  {
+   "id": "empty-box",
+   "expectFrames": 120,
+   "totalFrames": 120,
+   "markers": [],
+   "distinct": 12,
+   "perFrame": 0.1,
+   "seg": null,
+   "themedColors": [
+    "rgb(57,66,82)",
+    "rgb(17,20,28)",
+    "rgb(232,235,243)",
+    "rgb(110,168,255)",
+    "rgb(255,181,70)"
+   ],
+   "midFrame": 59
+  },
+  {
+   "id": "toggle-switch",
+   "expectFrames": 24,
+   "totalFrames": 24,
+   "markers": [
+    "to-on",
+    "to-off"
+   ],
+   "distinct": 12,
+   "perFrame": 0.06,
+   "seg": {
+    "marker": "to-on",
+    "end": 11,
+    "expect": 12
+   },
+   "themedColors": [
+    "rgb(58,66,82)",
+    "rgb(17,20,28)"
+   ],
+   "midFrame": 11
+  },
+  {
+   "id": "like-heart",
+   "expectFrames": 36,
+   "totalFrames": 36,
+   "markers": [
+    "tap"
+   ],
+   "distinct": 10,
+   "perFrame": 0.1,
+   "seg": {
+    "marker": "tap",
+    "end": 35,
+    "expect": 36
+   },
+   "themedColors": [
+    "rgb(110,168,255)",
+    "rgb(255,181,70)"
+   ],
+   "midFrame": 17
+  },
+  {
+   "id": "icon-menu-close",
+   "expectFrames": 28,
+   "totalFrames": 28,
+   "markers": [
+    "to-close",
+    "to-menu"
+   ],
+   "distinct": 12,
+   "perFrame": 0.05,
+   "seg": {
+    "marker": "to-close",
+    "end": 13,
+    "expect": 14
+   },
+   "themedColors": [
+    "rgb(232,235,243)"
+   ],
+   "midFrame": 13
+  },
+  {
+   "id": "icon-play-pause",
+   "expectFrames": 28,
+   "totalFrames": 28,
+   "markers": [
+    "to-pause",
+    "to-play"
+   ],
+   "distinct": 12,
+   "perFrame": 0.07,
+   "seg": {
+    "marker": "to-pause",
+    "end": 13,
+    "expect": 14
+   },
+   "themedColors": [
+    "rgb(232,235,243)"
+   ],
+   "midFrame": 13
+  },
+  {
+   "id": "hmi-attention",
+   "expectFrames": 36,
+   "totalFrames": 36,
+   "markers": [
+    "pulse"
+   ],
+   "distinct": 12,
+   "perFrame": 0.04,
+   "seg": {
+    "marker": "pulse",
+    "end": 35,
+    "expect": 36
+   },
+   "themedColors": [
+    "rgb(255,181,70)"
+   ],
+   "midFrame": 17
+  },
+  {
+   "id": "hmi-voice",
+   "expectFrames": 75,
+   "totalFrames": 75,
+   "markers": [
+    "listening",
+    "settle"
+   ],
+   "distinct": 11,
+   "perFrame": 0.06,
+   "seg": {
+    "marker": "listening",
+    "end": 59,
+    "expect": 60
+   },
+   "themedColors": [
+    "rgb(255,181,70)",
+    "rgb(110,168,255)"
+   ],
+   "midFrame": 37
+  },
+  {
+   "id": "hmi-charge-level",
+   "expectFrames": 101,
+   "totalFrames": 101,
+   "markers": [
+    "level"
+   ],
+   "distinct": 12,
+   "perFrame": 0.03,
+   "seg": {
+    "marker": "level",
+    "end": 99,
+    "expect": 100
+   },
+   "themedColors": [
+    "rgb(232,235,243)",
+    "rgb(69,192,137)"
+   ],
+   "midFrame": 50
+  }
+ ],
+ "frames_match": 12,
+ "animated": 12,
+ "segments_ok": 9,
+ "segments_total": 9
+}

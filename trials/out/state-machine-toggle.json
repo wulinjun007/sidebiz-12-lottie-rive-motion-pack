@@ -1,0 +1,67 @@
+{
+ "initial": "off",
+ "inputs": [
+  {
+   "type": "Boolean",
+   "name": "isOn",
+   "value": false
+  }
+ ],
+ "states": [
+  {
+   "name": "off",
+   "type": "PlaybackState",
+   "animation": "toggle",
+   "segment": "to-off",
+   "autoplay": true,
+   "loop": false,
+   "transitions": [
+    {
+     "type": "Transition",
+     "toState": "on",
+     "guards": [
+      {
+       "type": "Boolean",
+       "inputName": "isOn",
+       "conditionType": "Equal",
+       "compareTo": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "on",
+   "type": "PlaybackState",
+   "animation": "toggle",
+   "segment": "to-on",
+   "autoplay": true,
+   "loop": false,
+   "transitions": [
+    {
+     "type": "Transition",
+     "toState": "off",
+     "guards": [
+      {
+       "type": "Boolean",
+       "inputName": "isOn",
+       "conditionType": "Equal",
+       "compareTo": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "type": "Click",
+   "actions": [
+    {
+     "type": "Toggle",
+     "inputName": "isOn"
+    }
+   ]
+  }
+ ]
+}

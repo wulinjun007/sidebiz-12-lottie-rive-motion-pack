@@ -1,0 +1,143 @@
+{
+ "rlottie_python": "1.3.8",
+ "items": [
+  {
+   "id": "load-dots",
+   "frames": 61,
+   "fps": 60.0,
+   "mid": 29,
+   "iou": 0.995,
+   "render_ms": 0.93,
+   "json_bytes": 2020,
+   "json_gzip": 380,
+   "gif_bytes": 21927
+  },
+  {
+   "id": "load-ring",
+   "frames": 73,
+   "fps": 60.0,
+   "mid": 35,
+   "iou": 0.988,
+   "render_ms": 0.38,
+   "json_bytes": 1395,
+   "json_gzip": 385,
+   "gif_bytes": 62197
+  },
+  {
+   "id": "success-check",
+   "frames": 41,
+   "fps": 60.0,
+   "mid": 19,
+   "iou": 0.999,
+   "render_ms": 0.17,
+   "json_bytes": 1592,
+   "json_gzip": 455,
+   "gif_bytes": 23532
+  },
+  {
+   "id": "error-cross",
+   "frames": 49,
+   "fps": 60.0,
+   "mid": 23,
+   "iou": 0.992,
+   "render_ms": 0.27,
+   "json_bytes": 2416,
+   "json_gzip": 478,
+   "gif_bytes": 56148
+  },
+  {
+   "id": "empty-box",
+   "frames": 121,
+   "fps": 60.0,
+   "mid": 59,
+   "iou": 0.998,
+   "render_ms": 0.24,
+   "json_bytes": 4275,
+   "json_gzip": 644,
+   "gif_bytes": 89685
+  },
+  {
+   "id": "toggle-switch",
+   "frames": 25,
+   "fps": 60.0,
+   "mid": 11,
+   "iou": 0.999,
+   "render_ms": 0.2,
+   "json_bytes": 1513,
+   "json_gzip": 404,
+   "gif_bytes": 14735
+  },
+  {
+   "id": "like-heart",
+   "frames": 37,
+   "fps": 60.0,
+   "mid": 17,
+   "iou": 0.992,
+   "render_ms": 0.2,
+   "json_bytes": 5460,
+   "json_gzip": 703,
+   "gif_bytes": 18797
+  },
+  {
+   "id": "icon-menu-close",
+   "frames": 29,
+   "fps": 60.0,
+   "mid": 13,
+   "iou": 0.997,
+   "render_ms": 0.16,
+   "json_bytes": 2191,
+   "json_gzip": 413,
+   "gif_bytes": 15174
+  },
+  {
+   "id": "icon-play-pause",
+   "frames": 29,
+   "fps": 60.0,
+   "mid": 13,
+   "iou": 1.0,
+   "render_ms": 0.16,
+   "json_bytes": 1837,
+   "json_gzip": 421,
+   "gif_bytes": 17385
+  },
+  {
+   "id": "hmi-attention",
+   "frames": 37,
+   "fps": 60.0,
+   "mid": 17,
+   "iou": 0.98,
+   "render_ms": 0.24,
+   "json_bytes": 1872,
+   "json_gzip": 416,
+   "gif_bytes": 25338
+  },
+  {
+   "id": "hmi-voice",
+   "frames": 76,
+   "fps": 60.0,
+   "mid": 37,
+   "iou": 0.999,
+   "render_ms": 0.16,
+   "json_bytes": 3009,
+   "json_gzip": 460,
+   "gif_bytes": 42990
+  },
+  {
+   "id": "hmi-charge-level",
+   "frames": 102,
+   "fps": 60.0,
+   "mid": 50,
+   "iou": 0.996,
+   "render_ms": 0.2,
+   "json_bytes": 2471,
+   "json_gzip": 510,
+   "gif_bytes": 78704
+  }
+ ],
+ "iou_min": 0.98,
+ "iou_mean": 0.995,
+ "json_total": 30051,
+ "gzip_total": 5669,
+ "gif_total": 466612,
+ "gif_over_gzip": 82.3
+}

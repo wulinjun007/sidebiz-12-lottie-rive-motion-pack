@@ -1,0 +1,209 @@
+{
+ "airbnb/lottie-ios": {
+  "stars": "26975",
+  "lic": "Apache-2.0",
+  "archived": "false",
+  "desc": "An iOS library to natively render After Effects vector animations",
+  "sha": "db28ed7a259e7044a44d0c50cd06df1e375eb952",
+  "date": "2026-12-16T16:19:20Z"
+ },
+ "airbnb/lottie-android": {
+  "stars": "35805",
+  "lic": "Apache-2.0",
+  "archived": "false",
+  "desc": "Render After Effects animations natively on Android and iOS",
+  "sha": "05ea92e90381eb8a8ae06855ea2b74f322bebbec",
+  "date": "2026-02-15T22:03:57Z"
+ },
+ "lottie-react-native/lottie-react-native": {
+  "stars": "17234",
+  "lic": "Apache-2.0",
+  "archived": "false",
+  "desc": "Lottie wrapper for React Native.",
+  "sha": "5288b64e8e62c56cab066029664c607ba6482c5e",
+  "date": "2026-12-08T12:18:18Z"
+ },
+ "airbnb/lottie-web": {
+  "stars": "33064",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Render After Effects animations natively on Web",
+  "sha": "bede03d25d232826e0c9dca1733d542d8a7754fb",
+  "date": "2024-11-19T12:25:21Z"
+ },
+ "LottieFiles/dotlottie-rs": {
+  "stars": "300",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "High-performance Lottie & dotLottie player in Rust",
+  "sha": "d54ce8b480b2bd5a51de45b05d800e2dd75219cb",
+  "date": "2026-12-16T18:28:17Z"
+ },
+ "LottieFiles/dotlottie-web": {
+  "stars": "982",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "High-performance Lottie & dotLottie web player powered by Rust + WASM",
+  "sha": "2927c8de5b9cc2478bc577a5a36ffd6beaf1f32c",
+  "date": "2026-12-15T13:36:22Z"
+ },
+ "dotlottie/dotlottie-js": {
+  "stars": "38",
+  "archived": "false",
+  "desc": "dotLottie-js is the primary library for creating and abstracting dotLotties.",
+  "sha": "3fac37ba63f8e0c800b91083aeb9cc5d26246aa2",
+  "date": "2026-11-11T13:56:21Z"
+ },
+ "LottieFiles/relottie": {
+  "stars": "69",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Lottie processor powered by plugins",
+  "sha": "7e45205cbca6bc30f3de44309aea743a58e31446",
+  "date": "2026-12-15T10:22:56Z"
+ },
+ "wechat-miniprogram/lottie-miniprogram": {
+  "stars": "434",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "lottie for miniprogram",
+  "sha": "49066a6479d710b5863754613a518c65487912db",
+  "date": "2024-01-05T04:13:14Z"
+ },
+ "rive-app/rive-wasm": {
+  "stars": "1071",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Web runtime (JS/WASM) for Rive",
+  "sha": "ae853c49a1db50de77f1b4fe34bf54aa630680bf",
+  "date": "2026-12-16T21:39:44Z"
+ },
+ "rive-app/rive-flutter": {
+  "stars": "1545",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Flutter runtime for Rive",
+  "sha": "6b23853e7a519bdf6179163404bb5100a5014ba0",
+  "date": "2026-12-15T09:09:56Z"
+ },
+ "rive-app/rive-react": {
+  "stars": "1200",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "React runtime for Rive",
+  "sha": "658ea628ec0e0305e9f6c53554f26456d9443690",
+  "date": "2026-12-14T23:37:47Z"
+ },
+ "thorvg/thorvg": {
+  "stars": "1964",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "A production-ready C++ vector graphics engine supporting SVG and Lottie formats",
+  "sha": "dee30dfdc929b96be4747e7c8a937bbb84c935d8",
+  "date": "2026-12-16T18:06:46Z"
+ },
+ "laggykiller/rlottie-python": {
+  "stars": "29",
+  "lic": "LGPL-2.1",
+  "archived": "false",
+  "desc": "A ctypes API for rlottie",
+  "sha": "995a3ed2794c4b49266d79f13c141898b4f048cd",
+  "date": "2025-08-24T13:00:54Z"
+ },
+ "rive-app/rive-runtime": {
+  "stars": "1280",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Low-level C++ runtime and renderer for Rive",
+  "sha": "92bc521ce33f1be882ba7948caffb742af160299",
+  "date": "2026-12-16T21:37:59Z"
+ },
+ "Samsung/rlottie": {
+  "stars": "1461",
+  "lic": "NOASSERTION",
+  "archived": "false",
+  "desc": "A platform independent standalone library that plays Lottie Animation. ",
+  "sha": "ea06d2f29ba01b8d06c00a838d107f5e484ae59b",
+  "date": "2026-09-23T10:08:10Z"
+ },
+ "xvrh/lottie-flutter": {
+  "stars": "1302",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Render After Effects animations natively on Flutter. This package is a pure Dart implement",
+  "sha": "ccd33cf015f07f546a8ba96cba969a459ecd2bbd",
+  "date": "2026-11-16T22:13:38Z"
+ },
+ "diffusionstudio/lottie": {
+  "stars": "5920",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Generate production-ready Lottie animations with Claude Code or Codex",
+  "sha": "3c72912fad543897f90045ed4d355813837927fc",
+  "date": "2026-07-25T07:22:58Z"
+ },
+ "LottieFiles/motion-design-skill": {
+  "stars": "4633",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Universal motion design principles for AI agents — timing",
+  "sha": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+  "date": "2026-11-19T09:52:19Z"
+ },
+ "svga/SVGAPlayer-Web": {
+  "stars": "969",
+  "lic": "Apache-2.0",
+  "archived": "true",
+  "desc": "Similar to Lottie. Render After Effects / Animate CC (Flash) animations natively on Androi",
+  "sha": "a218cbeca656a748d0384a06b07844e91e46b5fa",
+  "date": "2023-02-06T06:34:16Z"
+ },
+ "alexzhirkevich/compottie": {
+  "stars": "705",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Compose Multiplatform library for rendering Lottie animations with a custom pure Kotlin re",
+  "sha": "872aa868a83ad1b5e7523fb4298c3ee953921eea",
+  "date": "2026-12-04T21:00:22Z"
+ },
+ "lottie/lottie-spec": {
+  "stars": "120",
+  "lic": "NOASSERTION",
+  "archived": "false",
+  "desc": "Lottie Animation format documentation and tools",
+  "sha": "4b55957472f8718e34e9c1298f0e8f021b6c597f",
+  "date": "2026-05-29T05:38:14Z"
+ },
+ "Gamote/lottie-react": {
+  "stars": "970",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Lottie animations in React: one component for the easy path",
+  "sha": "4205a49678c91540a5ef7e803bf11d3c724752b1",
+  "date": "2026-09-07T21:25:42Z"
+ },
+ "ngx-lottie/ngx-lottie": {
+  "stars": "239",
+  "lic": "Apache-2.0",
+  "archived": "false",
+  "desc": "Fully customizable Angular component for rendering After Effects animations. Compatible wi",
+  "sha": "84f05d7a208fb3b07bfd3212048fd8859d570c3b",
+  "date": "2026-06-25T19:25:39Z"
+ },
+ "airbnb/lottie": {
+  "stars": "4977",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Lottie documentation for http://airbnb.io/lottie.",
+  "sha": "a84a05f4353cb135a9cc29325a6e75bb735d0c0c",
+  "date": "2026-03-25T21:31:47Z"
+ },
+ "chenqingspring/vue-lottie": {
+  "stars": "1312",
+  "lic": "MIT",
+  "archived": "false",
+  "desc": "Render After Effects animations on Vue based on Bodymovin",
+  "sha": "d66265f6d31f50dab4269f5a1fef7c7e29d5299d",
+  "date": "2018-04-02T04:42:59Z"
+ }
+}

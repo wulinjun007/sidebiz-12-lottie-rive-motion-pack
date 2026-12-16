@@ -1,0 +1,356 @@
+{
+ "name": "Motion Pack 12（示例小包）",
+ "version": "0.1.0",
+ "fps": 60,
+ "slots": {
+  "primary": "#2F5BEA",
+  "accent": "#FF4F9A",
+  "ok": "#1FA971",
+  "danger": "#E5484D",
+  "ink": "#1E2430",
+  "neutral": "#C9CED8",
+  "paper": "#FFFFFF"
+ },
+ "tokens_from": "方向 08 motion token（fast 120 / base 200 / slow 320 / hmi feedback-max 300 ms）",
+ "items": [
+  {
+   "id": "load-dots",
+   "fr": 60,
+   "frames": 60,
+   "ms": 1000,
+   "size": 120,
+   "cat": "加载",
+   "name": "三点跳动",
+   "op": 60,
+   "loop": true,
+   "hmi": "停车可用；驾驶中改用静态进度",
+   "inputs": [],
+   "file": "load-dots.json",
+   "bytes": 2020,
+   "gzip": 383
+  },
+  {
+   "id": "load-ring",
+   "fr": 60,
+   "frames": 72,
+   "ms": 1200,
+   "size": 120,
+   "cat": "加载",
+   "name": "伸缩圆环",
+   "op": 72,
+   "loop": true,
+   "hmi": "停车可用",
+   "inputs": [],
+   "file": "load-ring.json",
+   "bytes": 1395,
+   "gzip": 387
+  },
+  {
+   "id": "success-check",
+   "fr": 60,
+   "frames": 40,
+   "ms": 667,
+   "size": 120,
+   "cat": "成功",
+   "name": "对勾完成",
+   "op": 40,
+   "loop": false,
+   "hmi": "可用：总时长 667ms，关键反馈在 200ms 内出现",
+   "markers": [
+    [
+     "in",
+     0,
+     40
+    ]
+   ],
+   "inputs": [
+    [
+     "trigger",
+     "show",
+     "in"
+    ]
+   ],
+   "file": "success-check.json",
+   "bytes": 1592,
+   "gzip": 461
+  },
+  {
+   "id": "error-cross",
+   "fr": 60,
+   "frames": 48,
+   "ms": 800,
+   "size": 120,
+   "cat": "失败",
+   "name": "叉号抖动",
+   "op": 48,
+   "loop": false,
+   "hmi": "驾驶中去掉抖动段（只播 0–22 帧）",
+   "markers": [
+    [
+     "in",
+     0,
+     22
+    ],
+    [
+     "shake",
+     22,
+     26
+    ]
+   ],
+   "inputs": [
+    [
+     "trigger",
+     "show",
+     "in"
+    ],
+    [
+     "trigger",
+     "shake",
+     "shake"
+    ]
+   ],
+   "file": "error-cross.json",
+   "bytes": 2416,
+   "gzip": 481
+  },
+  {
+   "id": "empty-box",
+   "fr": 60,
+   "frames": 120,
+   "ms": 2000,
+   "size": 120,
+   "cat": "空状态",
+   "name": "空盒子",
+   "op": 120,
+   "loop": true,
+   "hmi": "停车可用；驾驶中用第 0 帧静态图",
+   "inputs": [],
+   "file": "empty-box.json",
+   "bytes": 4275,
+   "gzip": 647
+  },
+  {
+   "id": "toggle-switch",
+   "fr": 60,
+   "frames": 24,
+   "ms": 400,
+   "size": 120,
+   "cat": "开关",
+   "name": "开关",
+   "op": 24,
+   "loop": false,
+   "hmi": "可用：单次 200ms",
+   "markers": [
+    [
+     "to-on",
+     0,
+     12
+    ],
+    [
+     "to-off",
+     12,
+     12
+    ]
+   ],
+   "inputs": [
+    [
+     "boolean",
+     "isOn",
+     "true→to-on / false→to-off"
+    ]
+   ],
+   "file": "toggle-switch.json",
+   "bytes": 1513,
+   "gzip": 405
+  },
+  {
+   "id": "like-heart",
+   "fr": 60,
+   "frames": 36,
+   "ms": 600,
+   "size": 120,
+   "cat": "点赞",
+   "name": "点赞爆开",
+   "op": 36,
+   "loop": false,
+   "hmi": "车机场景一般不用点赞反馈；App 和小程序里可重复点击",
+   "markers": [
+    [
+     "tap",
+     0,
+     36
+    ]
+   ],
+   "inputs": [
+    [
+     "trigger",
+     "tap",
+     "tap"
+    ]
+   ],
+   "file": "like-heart.json",
+   "bytes": 5460,
+   "gzip": 704
+  },
+  {
+   "id": "icon-menu-close",
+   "fr": 60,
+   "frames": 28,
+   "ms": 467,
+   "size": 120,
+   "cat": "图标变形",
+   "name": "菜单变关闭",
+   "op": 28,
+   "loop": false,
+   "hmi": "可用",
+   "markers": [
+    [
+     "to-close",
+     0,
+     14
+    ],
+    [
+     "to-menu",
+     14,
+     14
+    ]
+   ],
+   "inputs": [
+    [
+     "boolean",
+     "isOpen",
+     "true→to-close / false→to-menu"
+    ]
+   ],
+   "file": "icon-menu-close.json",
+   "bytes": 2191,
+   "gzip": 417
+  },
+  {
+   "id": "icon-play-pause",
+   "fr": 60,
+   "frames": 28,
+   "ms": 467,
+   "size": 120,
+   "cat": "图标变形",
+   "name": "播放变暂停",
+   "op": 28,
+   "loop": false,
+   "hmi": "可用：媒体控件",
+   "markers": [
+    [
+     "to-pause",
+     0,
+     14
+    ],
+    [
+     "to-play",
+     14,
+     14
+    ]
+   ],
+   "inputs": [
+    [
+     "boolean",
+     "isPlaying",
+     "true→to-pause / false→to-play"
+    ]
+   ],
+   "file": "icon-play-pause.json",
+   "bytes": 1837,
+   "gzip": 429
+  },
+  {
+   "id": "hmi-attention",
+   "fr": 60,
+   "frames": 36,
+   "ms": 600,
+   "size": 120,
+   "cat": "HMI 提示",
+   "name": "注意脉冲",
+   "op": 36,
+   "loop": false,
+   "hmi": "面向驾驶场景：每次脉冲 300ms，只播 2 次后停住（建议值）",
+   "markers": [
+    [
+     "pulse",
+     0,
+     36
+    ]
+   ],
+   "inputs": [
+    [
+     "trigger",
+     "notify",
+     "pulse"
+    ]
+   ],
+   "file": "hmi-attention.json",
+   "bytes": 1872,
+   "gzip": 417
+  },
+  {
+   "id": "hmi-voice",
+   "fr": 60,
+   "frames": 75,
+   "ms": 1250,
+   "size": 120,
+   "cat": "HMI 提示",
+   "name": "语音聆听",
+   "op": 75,
+   "loop": true,
+   "hmi": "聆听段循环（0–60），结束段 60–75 收回",
+   "markers": [
+    [
+     "listening",
+     0,
+     60
+    ],
+    [
+     "settle",
+     60,
+     15
+    ]
+   ],
+   "inputs": [
+    [
+     "boolean",
+     "isListening",
+     "true→循环 listening / false→settle"
+    ]
+   ],
+   "file": "hmi-voice.json",
+   "bytes": 3009,
+   "gzip": 464
+  },
+  {
+   "id": "hmi-charge-level",
+   "fr": 60,
+   "frames": 101,
+   "ms": 1683,
+   "size": 120,
+   "cat": "HMI 提示",
+   "name": "充电电量",
+   "op": 101,
+   "loop": false,
+   "hmi": "用数值输入定位到帧，不播放过程（驾驶中安全）",
+   "markers": [
+    [
+     "level",
+     0,
+     100
+    ]
+   ],
+   "inputs": [
+    [
+     "number",
+     "level 0–100",
+     "goToAndStop(level, true)"
+    ]
+   ],
+   "file": "hmi-charge-level.json",
+   "bytes": 2471,
+   "gzip": 517
+  }
+ ]
+}
