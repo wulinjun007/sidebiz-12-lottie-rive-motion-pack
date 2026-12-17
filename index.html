@@ -1,285 +1,1555 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>12 · Lottie / Rive 微动效素材包</title>
-<meta name="description" content="12 个原创 Lottie 微动效：带标记段与输入定义、4 套主题、Web / React / 小程序接入示例；schema、双渲染器、浏览器读回三道质检；20 个 GitHub 项目核验。">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head><body>
-<section id="top" class="hero"><div class="hero-txt"><p class="kicker">SIDEBIZ · 12 · RISO MOTION PACK</p>
-<h1>按一下，<br>它就<span class="cu">动给你看</span>。</h1>
-<p>独立开发者想给点赞、加载、开关加点反馈，可是 GIF 太大又不能控制，自己学 Lottie 太慢，素材站的授权又说不清。这里研究的是：一个<b>带输入定义、能换色、质检过的 Lottie 小包</b>能不能卖，并用 7 天验证有没有人愿意付钱。</p>
-<ul class="facts"><li><b>12</b><span>个原创动效<br>gzip 合计 5.7 KB</span></li><li><b>82×</b><span>同内容 GIF<br>比 JSON 大</span></li><li><b>20</b><span>个 GitHub 项目<br>7 个本机实测</span></li></ul>
-<nav class="toc"><a href="#tool">05 预览台</a><a href="#brief">01 需求</a><a href="#salary">02 年薪</a><a href="#github">03 GitHub</a><a href="#principles">04 七问</a><a href="#scale">06 百倍</a><a href="#risks">07 风险</a><a href="#models">08 模型</a><a href="#rounds">09 迭代</a><a href="#verify">10 验证</a></nav></div>
-<figure class="hero-img"><img data-img="hero" alt="米黄再生纸上，荧光粉和蓝两色孔版印刷的对勾、开关、心形、三点、播放暂停和电池图形" width="1280" height="720"><figcaption>示意图（AI 生成）</figcaption></figure></section><section id="tool"><header class="sh"><span class="no">05</span><div><h2>素材预览台</h2><p class="lead">12 个原创 Lottie 微动效。按类别筛选，点开一个就能调速度、循环和主题色，用触发 / 开关 / 数值输入试它的交互，再下载当前主题的 JSON 或复制接入代码。全部在浏览器本地运行。</p></div></header>
-<div class="filters" role="group" aria-label="按类别筛选"><button class="chip" data-cat="全部" aria-pressed="true">全部</button><button class="chip" data-cat="加载" aria-pressed="false">加载</button><button class="chip" data-cat="成功" aria-pressed="false">成功</button><button class="chip" data-cat="失败" aria-pressed="false">失败</button><button class="chip" data-cat="空状态" aria-pressed="false">空状态</button><button class="chip" data-cat="开关" aria-pressed="false">开关</button><button class="chip" data-cat="点赞" aria-pressed="false">点赞</button><button class="chip" data-cat="图标变形" aria-pressed="false">图标变形</button><button class="chip" data-cat="HMI 提示" aria-pressed="false">HMI 提示</button></div>
-<div class="desk">
-<div class="grid" id="grid" aria-label="素材列表"></div>
-<aside class="detail" id="detail" aria-label="素材详情">
-<div class="stage" id="stage" aria-hidden="true"></div>
-<div class="dhead"><h3 id="dName">—</h3><p class="small mono" id="dMeta" aria-live="polite"></p></div>
-<div class="ctl">
-<label>速度 <input id="spd" type="range" min="0.25" max="2" step="0.25" value="1"><output id="spdO">1×</output></label>
-<label class="ck"><input id="loop" type="checkbox"> 循环</label>
-<label>主题 <select id="theme"></select></label>
-<label>帧 <input id="scrub" type="range" min="0" max="1" step="1" value="0"><output id="frO">0</output></label>
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Motion Pack 12 · 小动效，大反馈。</title>
+<meta name="description" content="Motion Pack 12：12 个带输入定义、可换色、过质检的原创 Lottie 微动效。实时预览台、Web / React / 小程序接入代码、公开质检数据、全球生态与 50 个开源设计参考。">
+<meta name="theme-color" content="#070708">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Motion Pack 12 · 小动效，大反馈。">
+<meta property="og:description" content="Motion Pack 12：12 个带输入定义、可换色、过质检的原创 Lottie 微动效。实时预览台、Web / React / 小程序接入代码、公开质检数据、全球生态与 50 个开源设计参考。">
+<meta property="og:url" content="https://wulinjun007.github.io/sidebiz-12-lottie-rive-motion-pack/">
+<meta property="og:image" content="https://wulinjun007.github.io/sidebiz-12-lottie-rive-motion-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="750">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wulinjun007.github.io/sidebiz-12-lottie-rive-motion-pack/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%235b7cfa'/><stop offset='1' stop-color='%23ff5fa2'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><path d='M20 20l12 12-12 12M34 20l12 12-12 12' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<script>document.documentElement.className='js';setTimeout(function(){if(!window.__mpReady)document.documentElement.classList.add('no-reveal')},1800);</script>
+<link rel="stylesheet" href="styles.css?v=18ada327">
+</head>
+
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Motion Pack 12 首页">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+      <span class="brand-name">Motion Pack <b>12</b></span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航"><a class="nav-link" href="#pack">动效</a><a class="nav-link" href="#design">细节</a><a class="nav-link" href="#playground">预览台</a><a class="nav-link" href="#evidence">质检</a><a class="nav-link" href="#global">生态</a><a class="nav-link" href="#references">50 参考</a><a class="nav-link" href="#notes">研究</a></nav>
+    <div class="nav-actions">
+      <a class="nav-gh" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg><span>GitHub</span></a>
+      <a class="btn btn-primary btn-xs nav-dl" href="pack/motion-pack-12.zip" download>下载 .zip</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+</header>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav aria-label="移动端导航"><a href="#pack">动效</a><a href="#design">细节</a><a href="#playground">预览台</a><a href="#evidence">质检</a><a href="#global">生态</a><a href="#references">50 参考</a><a href="#notes">研究</a></nav>
+  <div class="mm-actions">
+    <a class="btn btn-primary btn-lg" href="pack/motion-pack-12.zip" download><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>下载素材包 .zip</a>
+    <a class="btn btn-ghost btn-lg" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub 仓库</a>
+  </div>
 </div>
-<div id="inputs" class="inputs" aria-label="交互输入"></div>
-<p id="hmiNote" class="note"></p>
-<div class="btns"><button id="dl" class="btn">下载 JSON（当前主题）</button><a class="btn ghost" href="pack/manifest.json" download>manifest.json</a><a class="btn ghost" href="pack/recolor.js" download>recolor.js</a></div>
-<div class="code"><div class="tabs sm" role="tablist"><button class="on" data-code="web" role="tab">Web</button><button data-code="react" role="tab">React</button><button data-code="mp" role="tab">微信小程序</button><button id="copy" class="step">复制</button></div><pre><code id="snippet"></code></pre></div>
-</aside>
-</div>
-<div class="rel"><h3>和方向 08 的关系</h3><p><a href="https://wulinjun007.github.io/sidebiz-08-micro-motion-spec-kit/">方向 08「微动效规范与组件母版」</a>给的是规范和参数：时长、缓动、驾驶中限制，以及用 Playwright 读回动画参数的方法。方向 12 给的是按这些参数做好的成品文件：本包的 200 ms 开关、300 ms 脉冲都直接来自 08 的 token，t1 的读回也沿用 08 的做法。组合售卖（建议值）：12 小包单卖 ¥19.9–29.9；08 规范 + 12 成品打包 ¥99–129，给需要「设计交付研发」的买家。</p></div>
-<p class="small">授权（草案，建议值）：可用于你自己的 App、网站、小程序，以及单个客户项目；可改色、改尺寸。不可转售、再分发素材文件，不可作为素材再上架。接入问题只答「文件打不开、播不出来」。小程序示例未在微信开发者工具中实测。</p></section><section id="brief"><header class="sh"><span class="no">01</span><div><h2>重写需求</h2><p class="lead">先回答专家四问，再把原始需求改写成可以检验的版本，最后按原需求的 ①–⑤ 给出方案。</p></div></header><h3>① 顶尖专家会做、但你没要求的事</h3>
-<ol><li>先定「这个动效在产品里由什么触发」，再画动效。开关要能来回切，点赞要能重复点，充电要能停在任意电量。所以每个素材都带标记段，并写明对应的输入（触发、布尔、数值）。</li><li>每个文件上架前过三道质检：官方 schema 校验、两个不同渲染器（lottie-web 与 rlottie）画面对照、浏览器里读回帧数和标记。买家最怕的是「在我这里播不出来」。</li><li>颜色做成色槽（primary、accent、ok、danger、ink、neutral、paper），附一个 2 KB 的换色脚本。买家第一件事通常是换成自己的品牌色。</li><li>写清楚「哪些场景不要用」：驾驶中不要循环动画，失败抖动段可以去掉。这是从 HMI 来的经验，也是和普通素材店拉开差距的地方。</li><li>授权写成一页白话：能用在哪、不能做什么、出了接入问题帮到哪一步。</li><li>全部素材用代码从零生成，不打开、不参考任何现成动效库的文件，保留生成脚本作为原创证据。</li></ol>
-<h3>② 应该从哪些原始一手素材入手</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>素材</th><th>为什么是一手</th><th>获取方式</th></tr></thead><tbody><tr><td class="n">01</td><td>你自己做过的游戏 UI 反馈动效（时长、节奏记录）</td><td>决定素材的手感，也是原创来源</td><td>本人整理</td></tr><tr><td class="n">02</td><td>方向 08 的 motion token</td><td>时长和缓动直接来自这里，两套产品口径一致</td><td>已上线：sidebiz-08-micro-motion-spec-kit</td></tr><tr><td class="n">03</td><td>Lottie 官方 schema 与各播放器文档</td><td>决定哪些特性能跨端播放</td><td>lottie-spec 1.0.1（本站已下载校验）</td></tr><tr><td class="n">04</td><td>需求原文中的邻近证据</td><td>素材类商品的价格带</td><td>本人提供，本站不抓取小红书</td></tr><tr><td class="n">05</td><td>开发者问到的原话</td><td>哪些动效、哪种格式真的被需要</td><td>7 天验证期间本人记录</td></tr></tbody></table></div>
-<h3>③ 具体方法与专业工具</h3>
-<ul><li>方法：按触发方式列清单 → 用 token 定时长 → 代码生成 Lottie JSON → 标记段对应输入 → schema 校验 → 双渲染器对照 → 浏览器读回 → 打包 JSON 与 .lottie。</li><li>工具：本站生成脚本 src/pack-gen.mjs（无第三方依赖）；lottie-web 播放与读回；dotlottie-js / dotlottie-web 打包和状态机；rlottie 对照渲染；Ajv + lottie-spec schema 校验；Rive 运行时测试输入读回。</li><li>AI 侧：辅助写生成脚本和说明文字；每个动效的节奏由人定，结果由脚本检查。</li></ul>
-<h3>④ 你我之外的客观依据</h3>
-<ul><li>可复现：12 个素材全部通过 lottie-spec 1.0.1 schema 校验（trials/t5_out.json）。</li><li>可复现：lottie-web 与 rlottie 两个渲染器的中间帧轮廓 IoU 最低 0.980（trials/t3_out.json）。</li><li>可复现：同样 12 个动效导出成 120px GIF 共 466,612 字节，是 gzip 后 JSON（5,669 字节）的约 82 倍（t3）。</li><li>已知证据（需求原文，邻近外推）：小红书绘画 / 设计素材 18 个商品累计已售 95,651，中位价 2.99 元；原创可商用底纹样本 7.9 元、累计已售约 1.5 万。都来自第三方榜单的「累计已售」，不是月销量，也不是动效包本身。</li><li>未知：本地数据里没有 Lottie / Rive 动效包的直接成交样本；国内开发者是否会搜索、购买，能接受什么价格；海外素材平台的需求没有调研。</li></ul>
-<h3>重写后的需求</h3>
-<p>产品：一个「拿来就能接进项目」的 Lottie 微动效小包。12 个原创素材，覆盖加载、成功、失败、空状态、开关、点赞、图标变形和 3 个 HMI 提示；每个都带标记段和输入说明、4 套主题配色、Web / React / 小程序接入代码和一页白话授权。7 天内做完样板、预览页和上架草稿，只看收藏和咨询，不替你发布。</p>
-<ul><li>通过标准：12/12 通过 schema；两个渲染器 IoU ≥0.95；浏览器读回帧数、标记 100% 一致；单个文件 ≤6 KB。</li><li>和方向 08 的关系：08 卖规范和参数（token、时长、缓动、驾驶限制），12 卖按这些参数做好的成品文件。08 是「怎么做」，12 是「直接用」。</li><li>组合售卖思路（建议值）：12 小包单卖；08 + 12 组合给「设计师交付研发」的买家，规范母版 + 成品包一起给，研发拿到就能对齐参数。</li></ul>
-<h3>① 细分受众与付费触发点</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>买家</th><th>在哪个开发节点需要</th><th>目前的替代方案</th><th>付费触发点</th></tr></thead><tbody><tr><td class="n">01</td><td>独立开发者 / 独立产品作者</td><td>上线前打磨、做应用商店截图和宣传视频时</td><td>用 GIF、CSS 动画，或在免费素材站找风格不统一的文件</td><td>一套风格统一、能换色、授权清楚的小包，省去拼凑</td></tr><tr><td class="n">02</td><td>小程序运营团队</td><td>活动页、空状态、签到和点赞反馈上线前</td><td>找设计临时做，或者不做</td><td>有小程序接入示例、体积小、能直接替换</td></tr><tr><td class="n">03</td><td>设计师交付研发</td><td>设计稿评审后、开发排期前</td><td>录屏或 GIF 给研发看，研发自己还原</td><td>交付可直接接入的 JSON + 标记段说明，减少来回沟通</td></tr></tbody></table></div>
-<h3>② MVP 结构与交付清单</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>类别</th><th>素材</th><th>输入（类比 Rive 状态机）</th><th>说明</th></tr></thead><tbody><tr><td class="n">01</td><td>加载</td><td>三点跳动、伸缩圆环</td><td>无（循环）</td><td>驾驶中改用静态进度</td></tr><tr><td class="n">02</td><td>成功</td><td>对勾完成</td><td>触发 show</td><td>总时长 667 ms，200 ms 内出现主要反馈</td></tr><tr><td class="n">03</td><td>失败</td><td>叉号抖动</td><td>触发 show / shake</td><td>驾驶中只播 0–22 帧，去掉抖动</td></tr><tr><td class="n">04</td><td>空状态</td><td>空盒子</td><td>无（循环）</td><td>驾驶中用第 0 帧静态图</td></tr><tr><td class="n">05</td><td>开关</td><td>开关</td><td>布尔 isOn</td><td>to-on / to-off 各 200 ms</td></tr><tr><td class="n">06</td><td>点赞</td><td>点赞爆开</td><td>触发 tap</td><td>可重复点击</td></tr><tr><td class="n">07</td><td>图标变形</td><td>菜单变关闭、播放变暂停</td><td>布尔 isOpen / isPlaying</td><td>同顶点数路径插值，来回切换不跳</td></tr><tr><td class="n">08</td><td>HMI 提示</td><td>注意脉冲、语音聆听、充电电量</td><td>触发 notify / 布尔 isListening / 数值 level 0–100</td><td>脉冲只播 2 次就停；电量用数值直接定位到帧</td></tr></tbody></table></div>
-<ul><li>导出格式：每个素材一个 .json（Lottie 5.12 兼容）；主题系列另附 .lottie（含主题与状态机，见 t2）；manifest.json 写明帧数、时长、标记、输入、色槽。</li><li>接入示例：Web（lottie-web）、React（lottie-react）、微信小程序（lottie-miniprogram，canvas 2d）、换色脚本 recolor.js。</li><li>使用说明：每个素材一行「何时用、何时不用」，加上标记段怎么调用。</li><li>Rive：本包不含 .riv。Rive 文件只能用 Rive 编辑器制作，本站只实测了运行时的输入读回（t4）。输入命名按 Rive 的规则设计，以后要出 Rive 版可以直接沿用。</li></ul>
-<h3>③ 定价阶梯与自动发货 / 售后边界（假设，建议值）</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>档位</th><th>内容</th><th>国内建议价</th><th>海外建议价</th><th>售后边界</th></tr></thead><tbody><tr><td class="n">01</td><td>小包</td><td>12 个 JSON + 预览页 + 接入示例 + 个人与单个商业项目授权</td><td>¥19.9–29.9</td><td>$9</td><td>自动发货；只答「文件打不开、播不出来」</td></tr><tr><td class="n">02</td><td>主题系列</td><td>小包 + 4 套主题 + .lottie 主题版 + 状态机示例 + 每月新增 4 个（3 个月）</td><td>¥59–79</td><td>$24</td><td>自动发货；接入问题回复一次书面说明</td></tr><tr><td class="n">03</td><td>商用扩展授权</td><td>可用于客户项目、多个产品；可改色改尺寸后商用</td><td>¥199 起</td><td>$79 起</td><td>不含定制；定制另议</td></tr><tr><td class="n">04</td><td>组合：08 规范 + 12 成品</td><td>规范母版 + 成品包，给设计师交付研发</td><td>¥99–129</td><td>$39</td><td>同上</td></tr></tbody></table></div>
-<p class="note">参照：需求原文里设计素材中位价 2.99 元、原创可商用底纹 7.9 元。动效包能否卖到 20 元以上没有直接证据，这是 7 天要验证的事。所有授权都不允许转售或再分发素材文件本身。</p>
-<h3>④ 7 天最小验证方案</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>天</th><th>做什么</th><th>产出</th><th>时间上限</th></tr></thead><tbody><tr><td class="n">01</td><td>D1</td><td>按触发方式定清单；跑通生成脚本，先出 6 个</td><td>6 个 JSON</td><td>1.5 h</td></tr><tr><td class="n">02</td><td>D2</td><td>补到 12 个；schema 校验 + 双渲染器对照 + 浏览器读回</td><td>质检报告</td><td>1.5 h</td></tr><tr><td class="n">03</td><td>D3</td><td>预览页（本站工具）；Web / React / 小程序接入示例</td><td>预览页链接</td><td>1.5 h</td></tr><tr><td class="n">04</td><td>D4</td><td>4 套主题、.lottie 打包与状态机示例；白话授权</td><td>主题包 + 授权页</td><td>1.5 h</td></tr><tr><td class="n">05</td><td>D5</td><td>录 30 秒预览（静态→触发→状态切换→接入效果）；写 3 条上架草稿</td><td>视频 + 草稿（不发布）</td><td>1.5 h</td></tr><tr><td class="n">06</td><td>D6</td><td>由你本人决定是否发布、发在哪；之后记录收藏与咨询</td><td>记录表</td><td>0.5 h</td></tr><tr><td class="n">07</td><td>D7</td><td>复盘：按成功线 / 止损线决定继续、调整或停</td><td>决定</td><td>0.5 h</td></tr></tbody></table></div>
-<ul><li>成功线（建议值）：发布后 7 天收藏 ≥30 或咨询 ≥5，且至少 1 人问到商用授权或主题系列。</li><li>止损线（建议值）：收藏 &lt;10 且咨询 0；或者单个素材从设计到通过质检超过 90 分钟。</li><li>只看收藏、咨询和成交，不看浏览和点赞。</li></ul>
-<h3>⑤ 上架标题、Demo 结构与风险清单</h3>
-<ol><li>12 个原创 Lottie 微动效｜加载·成功·开关·点赞｜单个 1.4–5.5 KB，附 Web / 小程序接入代码</li><li>开发者用的动效小包：一键换主题色，开关和图标变形可来回切换，JSON + .lottie</li><li>深色界面也好用：12 个原创 Lottie 提示动效，附夜间主题和驾驶场景用法说明</li></ol>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>Demo 段落</th><th>画面</th><th>时长</th></tr></thead><tbody><tr><td class="n">01</td><td>静态</td><td>12 个素材第 0 帧网格，标出类别</td><td>3 s</td></tr><tr><td class="n">02</td><td>触发</td><td>点一下成功、失败、点赞，各播一次</td><td>8 s</td></tr><tr><td class="n">03</td><td>状态切换</td><td>开关来回切；菜单 ↔ 关闭；电量拖动 0→100</td><td>10 s</td></tr><tr><td class="n">04</td><td>接入效果</td><td>切到代码：5 行接入；切换夜间主题</td><td>9 s</td></tr></tbody></table></div>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>风险</th><th>做法</th></tr></thead><tbody><tr><td class="n">01</td><td>原创性</td><td>全部由 src/pack-gen.mjs 从零生成，脚本和提交记录一起保存作为证据</td></tr><tr><td class="n">02</td><td>零 IP</td><td>不用任何品牌、游戏、影视角色或 logo 形状；图标只用通用几何形</td></tr><tr><td class="n">03</td><td>不临摹知名动效库</td><td>制作时不打开 LottieFiles 等素材站的文件；只参考公开规范和自己的游戏 UI 记录</td></tr><tr><td class="n">04</td><td>授权条款</td><td>一页白话：可用于自己的产品与单个客户项目（按档位）；不可转售、再分发或作为素材上架；字体与图片不包含在内</td></tr><tr><td class="n">05</td><td>车机误用</td><td>写明驾驶中不用循环与抖动；HMI 素材仅作设计参考，量产前要按主机厂规范评审</td></tr><tr><td class="n">06</td><td>平台风控</td><td>本站不打开、不抓取小红书；发布与私信由你本人操作</td></tr></tbody></table></div><figure class="inline-img"><img data-img="desk" alt="孔版印刷风格的书桌俯视图：笔记本电脑屏幕上是一格格小图标，旁边有咖啡杯和画着运动曲线的本子" width="720" height="540"><figcaption>买家是没有专职动效师的开发者（示意图，AI 生成；屏幕上的图标不是本包素材）</figcaption></figure></section><section id="salary"><header class="sh"><span class="no">02</span><div><h2>四档年薪的 AI 用法</h2><p class="lead">区别不在会不会让 AI 生成动效，而在谁定义「这个动效对不对」，以及谁管从触发到接入的整条链路。</p></div></header><div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>层级</th><th>AI 角色</th><th>人做什么</th><th>方向 12 的具体工作流</th><th>别人抄不走的部分</th></tr></thead><tbody><tr><td class="n">01</td><td>30–80w</td><td>帮忙出动效</td><td>让 AI 生成一个 Lottie，看着差不多就用</td><td>每次需要都重新生成，风格、时长不统一</td><td>手快</td></tr><tr><td class="n">02</td><td>100–300w</td><td>素材流水线</td><td>定 token、色槽、标记段命名和质检标准</td><td>清单 → token 定时长 → 脚本生成 → schema 校验 → 双渲染器对照 → 读回 → 打包</td><td>生成脚本 + 质检脚本</td></tr><tr><td class="n">03</td><td>500w–千万</td><td>标准制定者</td><td>定义「一个可交付的交互动效」包含什么</td><td>把「输入、标记段、驾驶限制、授权」写成交付规范，让 AI 扮演挑刺的研发验收</td><td>规范被团队或客户采用</td></tr><tr><td class="n">04</td><td>上亿</td><td>决策沙盘</td><td>决定卖素材、卖工具还是做动效系统服务</td><td>推演：素材包 / 生成工具 / 企业动效系统，各自的售后成本和被 AI 生成替代的风险</td><td>路线判断</td></tr></tbody></table></div>
-<h3>现在就能跑的工作流（个人、零额外资源）</h3>
-<ol><li>先写裁判：每个素材的期望帧数、标记段、颜色写进 manifest（本站 t1 用它读回比对）。</li><li>每改一次生成脚本，就跑 t1 / t3 / t5 三个检查。</li><li>让模型扮演研发，逐个问「这个动效我怎么接、什么时候停」，答不上来就补说明。</li><li>最后在夜间主题下看一遍，检查深色界面上的对比。</li></ol>
-<p class="note">对 HMI 转型的直接迁移：「输入 → 状态 → 动效」正是座舱交互动效的交付方式。作品集里可以讲：我怎么把一个提示动效定义成触发、布尔、数值三类输入，并给出驾驶中的降级规则。</p></section><section id="github"><header class="sh"><span class="no">03</span><div><h2>GitHub 20 个项目：统一样题与排名</h2><p class="lead">检索时间 2026-12-17 05:41–05:52（上海时间）。每个项目都用 listCommits 取到默认分支最新 commit。</p></div></header>
-<div class="unified"><h3>统一样题</h3><p>输入：一份动效清单（12 个，按触发方式分 7 类）和方向 08 的 motion token。处理：token 换算成帧数和缓动 → 脚本生成 Lottie JSON（带标记段和色槽）→ 官方 schema 校验 → lottie-web 与 rlottie 双渲染器对照 → 浏览器读回帧数、标记和主题颜色 → 打包 JSON 与 .lottie（主题 + 状态机）。可选：远程模型帮忙改生成脚本，超时就沿用上一版脚本；人看节奏时可以只退回单个素材。输出：素材包、manifest、预览页、接入示例。</p>
-<div class="two"><div><h4>交付物</h4><ul><li>12 个 Lottie JSON（单个 1,395–5,460 字节）</li><li>manifest.json：帧数、时长、标记段、输入类型、色槽</li><li>recolor.js：按色槽换主题</li><li>接入示例：Web / React / 微信小程序</li></ul></div>
-<div><h4>通过标准</h4><ol><li>12/12 通过 lottie-spec 1.0.1 schema</li><li>两个渲染器中间帧轮廓 IoU ≥0.95</li><li>浏览器读回帧数、标记段与清单一致</li><li>换主题后读回的颜色等于主题色</li></ol></div></div>
-<ul class="small"><li>查询方式：按 Lottie 播放器、dotLottie、Rive 运行时、独立渲染器、小程序 / 跨端封装、格式规范、AI 生成七类列候选，再用 repo: 精确核验 Stars、许可证和归档状态，并用 listCommits 取最新 commit。</li><li>候选 26 个，实纳 20 个。排除 6 个：<ul><li>rive-app/rive-flutter：Rive 运行时已有 rive-wasm（实测）和 rive-runtime 代表，Flutter 封装同类</li><li>alexzhirkevich/compottie：Compose 多平台渲染，与 lottie-android 重叠，买家群小</li><li>ngx-lottie/ngx-lottie：Angular 封装，已有 lottie-react 代表封装层</li><li>airbnb/lottie：文档站，内容与 lottie-web 等重复</li><li>svga/SVGAPlayer-Web：仓库已归档（archived=true），最近提交 2023-02</li><li>chenqingspring/vue-lottie：最近提交 2018-04，长期未维护</li></ul></li><li>评分：业务适配 40（对做、卖、接入动效包有多大用）+ 本地与远程协同 30（设计端生成 ↔ 开发端播放）+ 运行追踪与恢复 20（能否读回、校验、定位问题）+ 维护与许可 10。长期未更新、许可证不清或为 LGPL 的在最后一项扣分；Stars 只在同分时排序。</li></ul></div>
-<h3>加权得分</h3><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" role="img" aria-label="20 个项目加权得分" font-family="PingFang SC,Noto Sans SC,sans-serif">
-<text x="250" y="24" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">01 LottieFiles/dotlottie-web</text>
-<rect x="260.0" y="12" width="201.6" height="16" fill="#2a4bbf"/>
-<rect x="461.6" y="12" width="156.8" height="16" fill="#e8318a"/>
-<rect x="618.4" y="12" width="84.0" height="16" fill="#8b9be0"/>
-<rect x="702.4" y="12" width="50.4" height="16" fill="#f5a3c9"/>
-<text x="760.8" y="25" font-size="12" fill="#1d2b6b" font-weight="700">88</text>
-<text x="890" y="25" text-anchor="end" font-size="11" fill="#1b7f5a">实测通过</text>
-<text x="250" y="50" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">02 airbnb/lottie-web</text>
-<rect x="260.0" y="38" width="207.2" height="16" fill="#2a4bbf"/>
-<rect x="467.2" y="38" width="140.0" height="16" fill="#e8318a"/>
-<rect x="607.2" y="38" width="72.8" height="16" fill="#8b9be0"/>
-<rect x="680.0" y="38" width="39.2" height="16" fill="#f5a3c9"/>
-<text x="727.2" y="51" font-size="12" fill="#1d2b6b" font-weight="700">82</text>
-<text x="890" y="51" text-anchor="end" font-size="11" fill="#1b7f5a">实测通过</text>
-<text x="250" y="76" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">03 lottie/lottie-spec</text>
-<rect x="260.0" y="64" width="184.8" height="16" fill="#2a4bbf"/>
-<rect x="444.8" y="64" width="123.2" height="16" fill="#e8318a"/>
-<rect x="568.0" y="64" width="95.2" height="16" fill="#8b9be0"/>
-<rect x="663.2" y="64" width="39.2" height="16" fill="#f5a3c9"/>
-<text x="710.4" y="77" font-size="12" fill="#1d2b6b" font-weight="700">79</text>
-<text x="890" y="77" text-anchor="end" font-size="11" fill="#1b7f5a">实测通过</text>
-<text x="250" y="102" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">04 Samsung/rlottie</text>
-<rect x="260.0" y="90" width="168.0" height="16" fill="#2a4bbf"/>
-<rect x="428.0" y="90" width="134.4" height="16" fill="#e8318a"/>
-<rect x="562.4" y="90" width="84.0" height="16" fill="#8b9be0"/>
-<rect x="646.4" y="90" width="39.2" height="16" fill="#f5a3c9"/>
-<text x="693.6" y="103" font-size="12" fill="#1d2b6b" font-weight="700">76</text>
-<text x="890" y="103" text-anchor="end" font-size="11" fill="#1b7f5a">实测通过</text>
-<text x="250" y="128" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">05 rive-app/rive-wasm</text>
-<rect x="260.0" y="116" width="168.0" height="16" fill="#2a4bbf"/>
-<rect x="428.0" y="116" width="145.6" height="16" fill="#e8318a"/>
-<rect x="573.6" y="116" width="56.0" height="16" fill="#8b9be0"/>
-<rect x="629.6" y="116" width="50.4" height="16" fill="#f5a3c9"/>
-<text x="688.0" y="129" font-size="12" fill="#1d2b6b" font-weight="700">75</text>
-<text x="890" y="129" text-anchor="end" font-size="11" fill="#1b7f5a">实测通过</text>
-<text x="250" y="154" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">06 dotlottie/dotlottie-js</text>
-<rect x="260.0" y="142" width="173.6" height="16" fill="#2a4bbf"/>
-<rect x="433.6" y="142" width="140.0" height="16" fill="#e8318a"/>
-<rect x="573.6" y="142" width="67.2" height="16" fill="#8b9be0"/>
-<rect x="640.8" y="142" width="39.2" height="16" fill="#f5a3c9"/>
-<text x="688.0" y="155" font-size="12" fill="#1d2b6b" font-weight="700">75</text>
-<text x="890" y="155" text-anchor="end" font-size="11" fill="#1b7f5a">实测通过</text>
-<text x="250" y="180" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">07 rive-app/rive-runtime</text>
-<rect x="260.0" y="168" width="145.6" height="16" fill="#2a4bbf"/>
-<rect x="405.6" y="168" width="134.4" height="16" fill="#e8318a"/>
-<rect x="540.0" y="168" width="56.0" height="16" fill="#8b9be0"/>
-<rect x="596.0" y="168" width="50.4" height="16" fill="#f5a3c9"/>
-<text x="654.4" y="181" font-size="12" fill="#1d2b6b" font-weight="700">69</text>
-<text x="890" y="181" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="206" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">08 LottieFiles/dotlottie-rs</text>
-<rect x="260.0" y="194" width="140.0" height="16" fill="#2a4bbf"/>
-<rect x="400.0" y="194" width="134.4" height="16" fill="#e8318a"/>
-<rect x="534.4" y="194" width="56.0" height="16" fill="#8b9be0"/>
-<rect x="590.4" y="194" width="50.4" height="16" fill="#f5a3c9"/>
-<text x="648.8" y="207" font-size="12" fill="#1d2b6b" font-weight="700">68</text>
-<text x="890" y="207" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="232" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">09 thorvg/thorvg</text>
-<rect x="260.0" y="220" width="140.0" height="16" fill="#2a4bbf"/>
-<rect x="400.0" y="220" width="123.2" height="16" fill="#e8318a"/>
-<rect x="523.2" y="220" width="56.0" height="16" fill="#8b9be0"/>
-<rect x="579.2" y="220" width="50.4" height="16" fill="#f5a3c9"/>
-<text x="637.6" y="233" font-size="12" fill="#1d2b6b" font-weight="700">66</text>
-<text x="890" y="233" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="258" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">10 airbnb/lottie-android</text>
-<rect x="260.0" y="246" width="151.2" height="16" fill="#2a4bbf"/>
-<rect x="411.2" y="246" width="112.0" height="16" fill="#e8318a"/>
-<rect x="523.2" y="246" width="50.4" height="16" fill="#8b9be0"/>
-<rect x="573.6" y="246" width="50.4" height="16" fill="#f5a3c9"/>
-<text x="632.0" y="259" font-size="12" fill="#1d2b6b" font-weight="700">65</text>
-<text x="890" y="259" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="284" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">11 airbnb/lottie-ios</text>
-<rect x="260.0" y="272" width="151.2" height="16" fill="#2a4bbf"/>
-<rect x="411.2" y="272" width="112.0" height="16" fill="#e8318a"/>
-<rect x="523.2" y="272" width="50.4" height="16" fill="#8b9be0"/>
-<rect x="573.6" y="272" width="50.4" height="16" fill="#f5a3c9"/>
-<text x="632.0" y="285" font-size="12" fill="#1d2b6b" font-weight="700">65</text>
-<text x="890" y="285" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="310" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">12 wechat-miniprogram/lottie-miniprogram</text>
-<rect x="260.0" y="298" width="179.2" height="16" fill="#2a4bbf"/>
-<rect x="439.2" y="298" width="123.2" height="16" fill="#e8318a"/>
-<rect x="562.4" y="298" width="33.6" height="16" fill="#8b9be0"/>
-<rect x="596.0" y="298" width="28.0" height="16" fill="#f5a3c9"/>
-<text x="632.0" y="311" font-size="12" fill="#1d2b6b" font-weight="700">65</text>
-<text x="890" y="311" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="336" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">13 lottie-react-native/lottie-react-native</text>
-<rect x="260.0" y="324" width="145.6" height="16" fill="#2a4bbf"/>
-<rect x="405.6" y="324" width="112.0" height="16" fill="#e8318a"/>
-<rect x="517.6" y="324" width="44.8" height="16" fill="#8b9be0"/>
-<rect x="562.4" y="324" width="50.4" height="16" fill="#f5a3c9"/>
-<text x="620.8" y="337" font-size="12" fill="#1d2b6b" font-weight="700">63</text>
-<text x="890" y="337" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="362" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">14 rive-app/rive-react</text>
-<rect x="260.0" y="350" width="140.0" height="16" fill="#2a4bbf"/>
-<rect x="400.0" y="350" width="112.0" height="16" fill="#e8318a"/>
-<rect x="512.0" y="350" width="44.8" height="16" fill="#8b9be0"/>
-<rect x="556.8" y="350" width="50.4" height="16" fill="#f5a3c9"/>
-<text x="615.2" y="363" font-size="12" fill="#1d2b6b" font-weight="700">62</text>
-<text x="890" y="363" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="388" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">15 LottieFiles/relottie</text>
-<rect x="260.0" y="376" width="134.4" height="16" fill="#2a4bbf"/>
-<rect x="394.4" y="376" width="100.8" height="16" fill="#e8318a"/>
-<rect x="495.2" y="376" width="67.2" height="16" fill="#8b9be0"/>
-<rect x="562.4" y="376" width="44.8" height="16" fill="#f5a3c9"/>
-<text x="615.2" y="389" font-size="12" fill="#1d2b6b" font-weight="700">62</text>
-<text x="890" y="389" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="414" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">16 Gamote/lottie-react</text>
-<rect x="260.0" y="402" width="145.6" height="16" fill="#2a4bbf"/>
-<rect x="405.6" y="402" width="106.4" height="16" fill="#e8318a"/>
-<rect x="512.0" y="402" width="39.2" height="16" fill="#8b9be0"/>
-<rect x="551.2" y="402" width="44.8" height="16" fill="#f5a3c9"/>
-<text x="604.0" y="415" font-size="12" fill="#1d2b6b" font-weight="700">60</text>
-<text x="890" y="415" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="440" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">17 diffusionstudio/lottie</text>
-<rect x="260.0" y="428" width="134.4" height="16" fill="#2a4bbf"/>
-<rect x="394.4" y="428" width="89.6" height="16" fill="#e8318a"/>
-<rect x="484.0" y="428" width="44.8" height="16" fill="#8b9be0"/>
-<rect x="528.8" y="428" width="44.8" height="16" fill="#f5a3c9"/>
-<text x="581.6" y="441" font-size="12" fill="#1d2b6b" font-weight="700">56</text>
-<text x="890" y="441" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="466" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">18 xvrh/lottie-flutter</text>
-<rect x="260.0" y="454" width="123.2" height="16" fill="#2a4bbf"/>
-<rect x="383.2" y="454" width="100.8" height="16" fill="#e8318a"/>
-<rect x="484.0" y="454" width="39.2" height="16" fill="#8b9be0"/>
-<rect x="523.2" y="454" width="50.4" height="16" fill="#f5a3c9"/>
-<text x="581.6" y="467" font-size="12" fill="#1d2b6b" font-weight="700">56</text>
-<text x="890" y="467" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<text x="250" y="492" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">19 laggykiller/rlottie-python</text>
-<rect x="260.0" y="480" width="112.0" height="16" fill="#2a4bbf"/>
-<rect x="372.0" y="480" width="89.6" height="16" fill="#e8318a"/>
-<rect x="461.6" y="480" width="67.2" height="16" fill="#8b9be0"/>
-<rect x="528.8" y="480" width="28.0" height="16" fill="#f5a3c9"/>
-<text x="564.8" y="493" font-size="12" fill="#1d2b6b" font-weight="700">53</text>
-<text x="890" y="493" text-anchor="end" font-size="11" fill="#1b7f5a">实测通过</text>
-<text x="250" y="518" text-anchor="end" font-size="12" fill="#1d2b6b" font-family="IBM Plex Mono,ui-monospace,monospace">20 LottieFiles/motion-design-skill</text>
-<rect x="260.0" y="506" width="123.2" height="16" fill="#2a4bbf"/>
-<rect x="383.2" y="506" width="78.4" height="16" fill="#e8318a"/>
-<rect x="461.6" y="506" width="33.6" height="16" fill="#8b9be0"/>
-<rect x="495.2" y="506" width="44.8" height="16" fill="#f5a3c9"/>
-<text x="548.0" y="519" font-size="12" fill="#1d2b6b" font-weight="700">50</text>
-<text x="890" y="519" text-anchor="end" font-size="11" fill="#56608a">源码或文档可见</text>
-<rect x="260" y="534" width="10" height="10" fill="#2a4bbf"/><text x="274" y="543" font-size="11" fill="#56608a">业务适配</text>
-<rect x="380" y="534" width="10" height="10" fill="#e8318a"/><text x="394" y="543" font-size="11" fill="#56608a">本地远程协同</text>
-<rect x="500" y="534" width="10" height="10" fill="#8b9be0"/><text x="514" y="543" font-size="11" fill="#56608a">运行追踪恢复</text>
-<rect x="620" y="534" width="10" height="10" fill="#f5a3c9"/><text x="634" y="543" font-size="11" fill="#56608a">维护许可</text>
-</svg></div>
-<h3>排名总表</h3>
-<div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>项目</th><th>commit</th><th>得分</th><th>状态</th><th>核心机制</th></tr></thead><tbody><tr class="hot"><td class="n">01</td><td><a href="#r01">LottieFiles/dotlottie-web</a><br><span class="small">★982 · MIT</span></td><td class="mono">2927c8d<br><span class="small">2026-12-15</span></td><td class="mono b">88</td><td><span class="st st-ok">实测通过</span></td><td>Rust + WASM 播放器；.lottie 文件里可以带状态机（输入 → 守卫 → 播放段）和主题</td></tr><tr class="hot"><td class="n">02</td><td><a href="#r02">airbnb/lottie-web</a><br><span class="small">★33064 · MIT</span></td><td class="mono">bede03d<br><span class="small">2024-11-19</span></td><td class="mono b">82</td><td><span class="st st-ok">实测通过</span></td><td>解析 After Effects 导出的 JSON，用 SVG / Canvas / HTML 渲染；支持 playSegments、goToAndStop</td></tr><tr class="hot"><td class="n">03</td><td><a href="#r03">lottie/lottie-spec</a><br><span class="small">★120 · NOASSERTION（规范文本，见仓库 LICENSE）</span></td><td class="mono">4b55957<br><span class="small">2026-05-29</span></td><td class="mono b">79</td><td><span class="st st-ok">实测通过</span></td><td>Lottie 格式的社区规范（1.0.1）和官方 JSON Schema</td></tr><tr class=""><td class="n">04</td><td><a href="#r04">Samsung/rlottie</a><br><span class="small">★1461 · NOASSERTION（多份许可文件，未逐条核对）</span></td><td class="mono">ea06d2f<br><span class="small">2026-09-23</span></td><td class="mono b">76</td><td><span class="st st-ok">实测通过</span></td><td>Samsung 的 C++ 独立 Lottie 渲染器，与 lottie-web 完全不同的实现</td></tr><tr class=""><td class="n">05</td><td><a href="#r05">rive-app/rive-wasm</a><br><span class="small">★1071 · MIT</span></td><td class="mono">ae853c4<br><span class="small">2026-12-17</span></td><td class="mono b">75</td><td><span class="st st-ok">实测通过</span></td><td>Rive 的 Web 运行时：画板 + 状态机 + 输入（Number / Boolean / Trigger）</td></tr><tr class=""><td class="n">06</td><td><a href="#r06">dotlottie/dotlottie-js</a><br><span class="small">★38 · MIT（npm 包声明；GitHub 未识别出 LICENSE）</span></td><td class="mono">3fac37b<br><span class="small">2026-11-11</span></td><td class="mono b">75</td><td><span class="st st-ok">实测通过</span></td><td>生成和读取 .lottie：动画、主题、状态机、图片打进一个 zip</td></tr><tr class=""><td class="n">07</td><td><a href="#r07">rive-app/rive-runtime</a><br><span class="small">★1280 · MIT</span></td><td class="mono">92bc521<br><span class="small">2026-12-17</span></td><td class="mono b">69</td><td><span class="st st-doc">源码或文档可见</span></td><td>C++ 底层运行时与渲染器，各端 Rive 运行时共用</td></tr><tr class=""><td class="n">08</td><td><a href="#r08">LottieFiles/dotlottie-rs</a><br><span class="small">★300 · MIT</span></td><td class="mono">d54ce8b<br><span class="small">2026-12-17</span></td><td class="mono b">68</td><td><span class="st st-doc">源码或文档可见</span></td><td>Rust 播放器核心，供 Web / iOS / Android 绑定，状态机逻辑在核心层</td></tr><tr class=""><td class="n">09</td><td><a href="#r09">thorvg/thorvg</a><br><span class="small">★1964 · MIT</span></td><td class="mono">dee30df<br><span class="small">2026-12-17</span></td><td class="mono b">66</td><td><span class="st st-doc">源码或文档可见</span></td><td>C++ 矢量图形引擎，支持 SVG 与 Lottie，可用于嵌入式</td></tr><tr class=""><td class="n">10</td><td><a href="#r10">airbnb/lottie-android</a><br><span class="small">★35805 · Apache-2.0</span></td><td class="mono">05ea92e<br><span class="small">2026-02-16</span></td><td class="mono b">65</td><td><span class="st st-doc">源码或文档可见</span></td><td>Android 原生 Lottie 渲染</td></tr><tr class=""><td class="n">11</td><td><a href="#r11">airbnb/lottie-ios</a><br><span class="small">★26975 · Apache-2.0</span></td><td class="mono">db28ed7<br><span class="small">2026-12-17</span></td><td class="mono b">65</td><td><span class="st st-doc">源码或文档可见</span></td><td>iOS 原生 Lottie 渲染（含 Core Animation 引擎）</td></tr><tr class=""><td class="n">12</td><td><a href="#r12">wechat-miniprogram/lottie-miniprogram</a><br><span class="small">★434 · MIT</span></td><td class="mono">49066a6<br><span class="small">2024-01-05</span></td><td class="mono b">65</td><td><span class="st st-doc">源码或文档可见</span></td><td>微信小程序版 lottie，基于 canvas 2d</td></tr><tr class=""><td class="n">13</td><td><a href="#r13">lottie-react-native/lottie-react-native</a><br><span class="small">★17234 · Apache-2.0</span></td><td class="mono">5288b64<br><span class="small">2026-12-08</span></td><td class="mono b">63</td><td><span class="st st-doc">源码或文档可见</span></td><td>React Native 封装，底层调用原生 Lottie</td></tr><tr class=""><td class="n">14</td><td><a href="#r14">rive-app/rive-react</a><br><span class="small">★1200 · MIT</span></td><td class="mono">658ea62<br><span class="small">2026-12-15</span></td><td class="mono b">62</td><td><span class="st st-doc">源码或文档可见</span></td><td>React 版 Rive 运行时，useRive / useStateMachineInput</td></tr><tr class=""><td class="n">15</td><td><a href="#r15">LottieFiles/relottie</a><br><span class="small">★69 · MIT</span></td><td class="mono">7e45205<br><span class="small">2026-12-15</span></td><td class="mono b">62</td><td><span class="st st-doc">源码或文档可见</span></td><td>unified 风格的 Lottie 处理器：解析成语法树，用插件改写</td></tr><tr class=""><td class="n">16</td><td><a href="#r16">Gamote/lottie-react</a><br><span class="small">★970 · MIT</span></td><td class="mono">4205a49<br><span class="small">2026-09-08</span></td><td class="mono b">60</td><td><span class="st st-doc">源码或文档可见</span></td><td>React 组件与 useLottie 钩子</td></tr><tr class=""><td class="n">17</td><td><a href="#r17">diffusionstudio/lottie</a><br><span class="small">★5920 · MIT</span></td><td class="mono">3c72912<br><span class="small">2026-07-25</span></td><td class="mono b">56</td><td><span class="st st-doc">源码或文档可见</span></td><td>让编程代理（Claude Code / Codex）生成 Lottie 的技能包</td></tr><tr class=""><td class="n">18</td><td><a href="#r18">xvrh/lottie-flutter</a><br><span class="small">★1302 · MIT</span></td><td class="mono">ccd33cf<br><span class="small">2026-11-17</span></td><td class="mono b">56</td><td><span class="st st-doc">源码或文档可见</span></td><td>纯 Dart 的 Lottie 渲染</td></tr><tr class=""><td class="n">19</td><td><a href="#r19">laggykiller/rlottie-python</a><br><span class="small">★29 · LGPL-2.1</span></td><td class="mono">995a3ed<br><span class="small">2025-08-24</span></td><td class="mono b">53</td><td><span class="st st-ok">实测通过</span></td><td>rlottie 的 Python ctypes 绑定，可逐帧导出位图和 GIF</td></tr><tr class=""><td class="n">20</td><td><a href="#r20">LottieFiles/motion-design-skill</a><br><span class="small">★4633 · MIT</span></td><td class="mono">d77a9fc<br><span class="small">2026-11-19</span></td><td class="mono b">50</td><td><span class="st st-doc">源码或文档可见</span></td><td>给 AI 代理的动效原则（时长、缓动、编排）</td></tr></tbody></table></div>
-<h3>三分支总图</h3>
-<div class="branch" id="branch"><div class="tabs" role="tablist">
-<button class="on" data-b="n" role="tab">正常执行</button><button data-b="t" role="tab">模型超时</button><button data-b="r" role="tab">人工退回</button>
-<button class="step" id="stepBtn">逐步播放 ▸</button></div>
-<div class="svgwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-label="正常执行/模型超时/人工退回 三分支总图" class="branch-svg" font-family="PingFang SC,Noto Sans SC,sans-serif">
-<rect width="960" height="340" fill="#f4ecd8"/>
-<line class="e n t r" data-a="in" data-b="parse" x1="140" y1="170" x2="170" y2="170" stroke="#9aa3c7" stroke-width="2.5"/>
-<line class="e n t r" data-a="parse" data-b="gen" x1="290" y1="170" x2="320" y2="170" stroke="#9aa3c7" stroke-width="2.5"/>
-<line class="e n r" data-a="gen" data-b="val" x1="440" y1="170" x2="500" y2="170" stroke="#9aa3c7" stroke-width="2.5"/>
-<line class="e n t r" data-a="val" data-b="gate" x1="620" y1="170" x2="660" y2="170" stroke="#9aa3c7" stroke-width="2.5"/>
-<line class="e n t r" data-a="gate" data-b="out" x1="780" y1="170" x2="820" y2="170" stroke="#9aa3c7" stroke-width="2.5"/>
-<line class="e t" data-a="gen" data-b="local" x1="380" y1="150" x2="380" y2="80" stroke="#9aa3c7" stroke-width="2.5"/>
-<line class="e t" data-a="local" data-b="val" x1="440" y1="60" x2="500" y2="170" stroke="#9aa3c7" stroke-width="2.5"/>
-<line class="e r" data-a="gate" data-b="regen" x1="720" y1="190" x2="560" y2="270" stroke="#9aa3c7" stroke-width="2.5"/>
-<line class="e r" data-a="regen" data-b="val" x1="560" y1="270" x2="560" y2="190" stroke="#9aa3c7" stroke-width="2.5"/>
-<g class="nd" data-n="in"><rect x="20" y="150" width="120" height="40" rx="5" fill="#fffaf0" stroke="#9aa3c7" stroke-width="1.6"/>
-<text x="80" y="167" text-anchor="middle" font-size="12" fill="#1d2b6b">需求清单</text>
-<text x="80" y="182" text-anchor="middle" font-size="12" fill="#1d2b6b">按触发方式</text>
-</g>
-<g class="nd" data-n="parse"><rect x="170" y="150" width="120" height="40" rx="5" fill="#fffaf0" stroke="#9aa3c7" stroke-width="1.6"/>
-<text x="230" y="167" text-anchor="middle" font-size="12" fill="#1d2b6b">token → 参数</text>
-<text x="230" y="182" text-anchor="middle" font-size="12" fill="#1d2b6b">来自方向 08</text>
-</g>
-<g class="nd" data-n="gen"><rect x="320" y="150" width="120" height="40" rx="5" fill="#fffaf0" stroke="#9aa3c7" stroke-width="1.6"/>
-<text x="380" y="167" text-anchor="middle" font-size="12" fill="#1d2b6b">remote LLM</text>
-<text x="380" y="182" text-anchor="middle" font-size="12" fill="#1d2b6b">改生成脚本草稿</text>
-</g>
-<g class="nd" data-n="val"><rect x="500" y="150" width="120" height="40" rx="5" fill="#fffaf0" stroke="#9aa3c7" stroke-width="1.6"/>
-<text x="560" y="167" text-anchor="middle" font-size="12" fill="#1d2b6b">质检</text>
-<text x="560" y="182" text-anchor="middle" font-size="12" fill="#1d2b6b">schema + 双渲染</text>
-</g>
-<g class="nd" data-n="gate"><rect x="660" y="150" width="120" height="40" rx="5" fill="#fffaf0" stroke="#9aa3c7" stroke-width="1.6"/>
-<text x="720" y="167" text-anchor="middle" font-size="12" fill="#1d2b6b">interrupt</text>
-<text x="720" y="182" text-anchor="middle" font-size="12" fill="#1d2b6b">人看节奏</text>
-</g>
-<g class="nd" data-n="out"><rect x="820" y="150" width="120" height="40" rx="5" fill="#fffaf0" stroke="#9aa3c7" stroke-width="1.6"/>
-<text x="880" y="167" text-anchor="middle" font-size="12" fill="#1d2b6b">打包</text>
-<text x="880" y="182" text-anchor="middle" font-size="12" fill="#1d2b6b">JSON + .lottie</text>
-</g>
-<g class="nd" data-n="local"><rect x="320" y="40" width="120" height="40" rx="5" fill="#fffaf0" stroke="#9aa3c7" stroke-width="1.6"/>
-<text x="380" y="57" text-anchor="middle" font-size="12" fill="#1d2b6b">fallback</text>
-<text x="380" y="72" text-anchor="middle" font-size="12" fill="#1d2b6b">沿用上一版脚本</text>
-</g>
-<g class="nd" data-n="regen"><rect x="500" y="270" width="120" height="40" rx="5" fill="#fffaf0" stroke="#9aa3c7" stroke-width="1.6"/>
-<text x="560" y="287" text-anchor="middle" font-size="12" fill="#1d2b6b">只重做</text>
-<text x="560" y="302" text-anchor="middle" font-size="12" fill="#1d2b6b">被退回的素材</text>
-</g>
-<text x="20" y="325" font-size="12" fill="#56608a">蓝＝正常 · 粉＝模型超时 · 虚线＝人工退回 ｜ 生成、质检、播放为本机实测（t1–t6）；模型只在改生成脚本时可选，素材本身由脚本确定性生成</text></svg></div>
-<p id="branchNote" class="note"></p></div>
-<h3>Top 3 试跑结果</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>项目</th><th>做了什么</th><th>结果</th></tr></thead><tbody>
-<tr><td class="n">01</td><td>dotlottie-web 0.84.0 + dotlottie-js 1.10.0</td><td>把「开关」「点赞」打成 .lottie，附布尔状态机 isOn 和夜间主题；在本机 Chrome 里驱动状态机、切换主题</td><td><span class="st st-ok">实测通过</span> schema 校验通过；7,042 字节 JSON 打包后 2,106 字节；加载 100 ms；isOn=true → 状态 on、第 12 帧，false → off、第 24 帧；点击切换成功；主题切换后心形像素 (255, 79, 154) → (255, 181, 71)</td></tr>
-<tr><td class="n">02</td><td>lottie-web 5.13.0</td><td>逐个加载 12 个素材：读回帧数和标记、逐帧哈希、播放标记段、套用夜间主题后读回颜色</td><td><span class="st st-ok">实测通过</span> 帧数一致 12/12，逐帧有变化 12/12，标记段 9/9（停在预期帧 ±1），页面错误 0</td></tr>
-<tr><td class="n">03</td><td>lottie-spec 1.0.1 schema（Ajv 8.20.0）</td><td>校验 12 个素材；另把 1 个文件改坏 3 种方式做反向对照</td><td><span class="st st-ok">实测通过</span> 12/12 通过。反向对照拒绝 2/3：「图层 ty 改成字符串」没有被拒，说明 schema 对未知图层宽松，只靠校验不够</td></tr>
-<tr><td class="n">+</td><td>rlottie（rlottie-python 1.3.8）/ Rive 运行时 2.60.0</td><td>第二渲染器对照 + 导出 GIF；Rive 官方示例 vehicles.riv 读回状态机输入</td><td><span class="st st-ok">实测通过</span> 轮廓 IoU 最低 0.98、平均 0.995；GIF 合计 466,612 字节，约是 gzip JSON 的 82.3 倍。Rive：加载 127.3 ms，读回状态机 bumpy、Trigger 输入 bump 并触发。<br><span class="st st-lim">实测受限</span> 自制 .riv 需要 Rive 编辑器，本包没有 Rive 版本</td></tr>
-</tbody></table></div>
-<p class="note">最值得移植的一项机制：<b>dotLottie / Rive 的「输入 → 守卫 → 状态（播放段）」状态机</b>。动效不再是一段视频，而是几个状态之间的过渡；交互逻辑写进文件，接入方只需要设置输入（触发、布尔、数值）。本包在普通 Lottie JSON 里用标记段实现同样的结构（manifest 写明每个输入对应哪个标记段），需要时再打包成带状态机的 .lottie。</p>
-<h3>逐项图解与试跑指令</h3><div class="cards"><article class="card" id="r01"><object data="diagrams/repo-01.svg" type="image/svg+xml" aria-label="LottieFiles/dotlottie-web 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/LottieFiles/dotlottie-web">github.com/LottieFiles/dotlottie-web</a> · <a href="https://github.com/LottieFiles/dotlottie-web/commit/2927c8de5b9cc2478bc577a5a36ffd6beaf1f32c">commit 2927c8d</a></dd><dt>核心机制</dt><dd>Rust + WASM 播放器；.lottie 文件里可以带状态机（输入 → 守卫 → 播放段）和主题</dd><dt>可借用</dt><dd>把「开关 / 点赞」这类交互写成状态机：布尔输入 isOn 切换 to-on / to-off 两个标记段；主题系列包一个文件带多套配色</dd><dt>位置与调度</dt><dd>制作：dotlottie-js 打包 / 打包：.lottie（zip）含 manifest、主题、状态机 / 播放：WASM 渲染到 canvas / 回读：当前状态、当前帧、输入值</dd><dt>证据</dt><dd>t2：加载 100 ms；isOn=true → 状态 on、停在第 12 帧；false → off、第 24 帧；模拟点击切换成功；主题 night 让心形像素从 (255,79,154) 变为 (255,181,71)</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; node t2a_dotlottie_pack.mjs &amp;&amp; (python3 -m http.server 8812 --bind 127.0.0.1 &amp;) &amp;&amp; node t2b_dotlottie_web.mjs</code></dd></dl></article><article class="card" id="r02"><object data="diagrams/repo-02.svg" type="image/svg+xml" aria-label="airbnb/lottie-web 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/airbnb/lottie-web">github.com/airbnb/lottie-web</a> · <a href="https://github.com/airbnb/lottie-web/commit/bede03d25d232826e0c9dca1733d542d8a7754fb">commit bede03d</a></dd><dt>核心机制</dt><dd>解析 After Effects 导出的 JSON，用 SVG / Canvas / HTML 渲染；支持 playSegments、goToAndStop</dd><dt>可借用</dt><dd>预览台直接用它播放；用标记段模拟交互输入；recolor.js 只改 JSON 里的颜色，不改播放器</dd><dt>位置与调度</dt><dd>制作：代码生成 JSON / 打包：单个 .json / 播放：svg 或 canvas / 回读：totalFrames、markers、currentFrame</dd><dt>证据</dt><dd>t1：12/12 帧数与清单一致，12/12 逐帧画面有变化，9/9 标记段停在预期帧 ±1，夜间主题颜色读回正确，页面错误 0。最近一次提交是 2024-11，维护分扣分</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; node t1_lottie_web.mjs</code></dd></dl></article><article class="card" id="r03"><object data="diagrams/repo-03.svg" type="image/svg+xml" aria-label="lottie/lottie-spec 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/lottie/lottie-spec">github.com/lottie/lottie-spec</a> · <a href="https://github.com/lottie/lottie-spec/commit/4b55957472f8718e34e9c1298f0e8f021b6c597f">commit 4b55957</a></dd><dt>核心机制</dt><dd>Lottie 格式的社区规范（1.0.1）和官方 JSON Schema</dd><dt>可借用</dt><dd>上架前用 schema 校验每个文件，作为素材包质检的第一关</dd><dt>位置与调度</dt><dd>制作：按规范子集写 JSON / 打包：— / 播放：多播放器一致的基础 / 回读：Ajv 校验报告</dd><dt>证据</dt><dd>t5：12/12 通过。反向对照改坏 3 份，拒绝了 2 份；把图层 ty 改成字符串没有被拒（规范对未知图层宽松），所以还要配合 t3 的渲染对照</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; curl -sSLo lottie.schema.1.0.1.json https://lottie.github.io/lottie-spec/1.0.1/lottie.schema.json &amp;&amp; node t5_lottie_spec.mjs</code></dd></dl></article><article class="card" id="r04"><object data="diagrams/repo-04.svg" type="image/svg+xml" aria-label="Samsung/rlottie 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/Samsung/rlottie">github.com/Samsung/rlottie</a> · <a href="https://github.com/Samsung/rlottie/commit/ea06d2f29ba01b8d06c00a838d107f5e484ae59b">commit ea06d2f</a></dd><dt>核心机制</dt><dd>Samsung 的 C++ 独立 Lottie 渲染器，与 lottie-web 完全不同的实现</dd><dt>可借用</dt><dd>用第二个渲染器做轮廓对照，找出只在某一个播放器里正常的效果</dd><dt>位置与调度</dt><dd>制作：— / 打包：— / 播放：C++ 光栅化 / 回读：逐帧位图</dd><dt>证据</dt><dd>t3（经 rlottie-python 调用）：与 lottie-web 中间帧轮廓 IoU 最低 0.980、平均 0.995；rlottie 的总帧数含尾帧（61 对 60）</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; uv venv -p 3.11 venv311 &amp;&amp; VIRTUAL_ENV=venv311 uv pip install rlottie-python pillow &amp;&amp; venv311/bin/python t3_rlottie.py</code></dd></dl></article><article class="card" id="r05"><object data="diagrams/repo-05.svg" type="image/svg+xml" aria-label="rive-app/rive-wasm 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/rive-app/rive-wasm">github.com/rive-app/rive-wasm</a> · <a href="https://github.com/rive-app/rive-wasm/commit/ae853c49a1db50de77f1b4fe34bf54aa630680bf">commit ae853c4</a></dd><dt>核心机制</dt><dd>Rive 的 Web 运行时：画板 + 状态机 + 输入（Number / Boolean / Trigger）</dd><dt>可借用</dt><dd>状态机输入的命名规则：trigger 用动词，boolean 用 is 前缀，number 写明范围；本包的标记段按同样的规则命名</dd><dt>位置与调度</dt><dd>制作：Rive 编辑器（闭源） / 打包：.riv 二进制 / 播放：WASM 渲染到 canvas / 回读：stateMachineInputs</dd><dt>证据</dt><dd>t4：官方文档示例 vehicles.riv 加载 127 ms，读回画板 Truck、状态机 bumpy、Trigger 输入 bump 并触发成功。自制 .riv 需要 Rive 编辑器，本包没有做（这部分实测受限）</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; curl -sSLo out/vehicles.riv https://cdn.rive.app/animations/vehicles.riv &amp;&amp; node t4_rive_runtime.mjs</code></dd></dl></article><article class="card" id="r06"><object data="diagrams/repo-06.svg" type="image/svg+xml" aria-label="dotlottie/dotlottie-js 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/dotlottie/dotlottie-js">github.com/dotlottie/dotlottie-js</a> · <a href="https://github.com/dotlottie/dotlottie-js/commit/3fac37ba63f8e0c800b91083aeb9cc5d26246aa2">commit 3fac37b</a></dd><dt>核心机制</dt><dd>生成和读取 .lottie：动画、主题、状态机、图片打进一个 zip</dd><dt>可借用</dt><dd>主题系列包用 .lottie 交付；打包前用库自带的 schema 校验状态机</dd><dt>位置与调度</dt><dd>制作：Node 脚本 / 打包：zip + manifest / 播放：交给 dotlottie-web / 回读：valibot schema 校验</dd><dt>证据</dt><dd>t2a：状态机与主题 schema 校验通过；2 个动画 JSON 共 7,042 字节，打包后 2,106 字节</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; node t2a_dotlottie_pack.mjs</code></dd></dl></article><article class="card" id="r07"><object data="diagrams/repo-07.svg" type="image/svg+xml" aria-label="rive-app/rive-runtime 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/rive-app/rive-runtime">github.com/rive-app/rive-runtime</a> · <a href="https://github.com/rive-app/rive-runtime/commit/92bc521ce33f1be882ba7948caffb742af160299">commit 92bc521</a></dd><dt>核心机制</dt><dd>C++ 底层运行时与渲染器，各端 Rive 运行时共用</dd><dt>可借用</dt><dd>理解 .riv 为什么各端表现一致；车机原生集成时的参考</dd><dt>位置与调度</dt><dd>制作：— / 打包：.riv / 播放：C++ 渲染 / 回读：—</dd><dt>证据</dt><dd>README 与源码可见；未编译</dd><dt>试跑指令</dt><dd><code>git clone --depth 1 https://github.com/rive-app/rive-runtime</code></dd></dl></article><article class="card" id="r08"><object data="diagrams/repo-08.svg" type="image/svg+xml" aria-label="LottieFiles/dotlottie-rs 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/LottieFiles/dotlottie-rs">github.com/LottieFiles/dotlottie-rs</a> · <a href="https://github.com/LottieFiles/dotlottie-rs/commit/d54ce8b480b2bd5a51de45b05d800e2dd75219cb">commit d54ce8b</a></dd><dt>核心机制</dt><dd>Rust 播放器核心，供 Web / iOS / Android 绑定，状态机逻辑在核心层</dd><dt>可借用</dt><dd>交互逻辑放在格式里，而不是写在每个端的业务代码里</dd><dt>位置与调度</dt><dd>制作：— / 打包：.lottie / 播放：Rust 核心 / 回读：状态机事件</dd><dt>证据</dt><dd>源码可见；dotlottie-web 的 WASM 由它编译而来（据仓库说明，未逐行核验）</dd><dt>试跑指令</dt><dd><code>git clone --depth 1 https://github.com/LottieFiles/dotlottie-rs</code></dd></dl></article><article class="card" id="r09"><object data="diagrams/repo-09.svg" type="image/svg+xml" aria-label="thorvg/thorvg 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/thorvg/thorvg">github.com/thorvg/thorvg</a> · <a href="https://github.com/thorvg/thorvg/commit/dee30dfdc929b96be4747e7c8a937bbb84c935d8">commit dee30df</a></dd><dt>核心机制</dt><dd>C++ 矢量图形引擎，支持 SVG 与 Lottie，可用于嵌入式</dd><dt>可借用</dt><dd>车机、嵌入式屏幕上轻量播放 Lottie 的候选（推断）</dd><dt>位置与调度</dt><dd>制作：— / 打包：— / 播放：CPU / GL / WebGPU / 回读：—</dd><dt>证据</dt><dd>源码与 README 可见；未编译</dd><dt>试跑指令</dt><dd><code>git clone --depth 1 https://github.com/thorvg/thorvg</code></dd></dl></article><article class="card" id="r10"><object data="diagrams/repo-10.svg" type="image/svg+xml" aria-label="airbnb/lottie-android 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/airbnb/lottie-android">github.com/airbnb/lottie-android</a> · <a href="https://github.com/airbnb/lottie-android/commit/05ea92e90381eb8a8ae06855ea2b74f322bebbec">commit 05ea92e</a></dd><dt>核心机制</dt><dd>Android 原生 Lottie 渲染</dd><dt>可借用</dt><dd>安卓接入示例与性能说明</dd><dt>位置与调度</dt><dd>制作：— / 打包：JSON / 播放：原生 / 回读：—</dd><dt>证据</dt><dd>源码与文档可见；未在真机运行</dd><dt>试跑指令</dt><dd><code>implementation &#x27;com.airbnb.android:lottie:&lt;版本&gt;&#x27;</code></dd></dl></article><article class="card" id="r11"><object data="diagrams/repo-11.svg" type="image/svg+xml" aria-label="airbnb/lottie-ios 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/airbnb/lottie-ios">github.com/airbnb/lottie-ios</a> · <a href="https://github.com/airbnb/lottie-ios/commit/db28ed7a259e7044a44d0c50cd06df1e375eb952">commit db28ed7</a></dd><dt>核心机制</dt><dd>iOS 原生 Lottie 渲染（含 Core Animation 引擎）</dd><dt>可借用</dt><dd>iOS 接入示例</dd><dt>位置与调度</dt><dd>制作：— / 打包：JSON / 播放：原生 / 回读：—</dd><dt>证据</dt><dd>源码与文档可见；未在真机运行</dd><dt>试跑指令</dt><dd><code>Swift Package：https://github.com/airbnb/lottie-ios</code></dd></dl></article><article class="card" id="r12"><object data="diagrams/repo-12.svg" type="image/svg+xml" aria-label="wechat-miniprogram/lottie-miniprogram 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/wechat-miniprogram/lottie-miniprogram">github.com/wechat-miniprogram/lottie-miniprogram</a> · <a href="https://github.com/wechat-miniprogram/lottie-miniprogram/commit/49066a6479d710b5863754613a518c65487912db">commit 49066a6</a></dd><dt>核心机制</dt><dd>微信小程序版 lottie，基于 canvas 2d</dd><dt>可借用</dt><dd>小程序接入示例：canvas type=&quot;2d&quot; + lottie.setup(canvas)</dd><dt>位置与调度</dt><dd>制作：— / 打包：JSON / 播放：小程序 canvas / 回读：—</dd><dt>证据</dt><dd>源码与 README 可见；最近提交 2024-01；需在微信开发者工具里实测（未做）</dd><dt>试跑指令</dt><dd><code>npm i lottie-miniprogram（需在微信开发者工具中运行）</code></dd></dl></article><article class="card" id="r13"><object data="diagrams/repo-13.svg" type="image/svg+xml" aria-label="lottie-react-native/lottie-react-native 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/lottie-react-native/lottie-react-native">github.com/lottie-react-native/lottie-react-native</a> · <a href="https://github.com/lottie-react-native/lottie-react-native/commit/5288b64e8e62c56cab066029664c607ba6482c5e">commit 5288b64</a></dd><dt>核心机制</dt><dd>React Native 封装，底层调用原生 Lottie</dd><dt>可借用</dt><dd>RN 接入示例</dd><dt>位置与调度</dt><dd>制作：— / 打包：JSON / 播放：原生 / 回读：—</dd><dt>证据</dt><dd>源码与文档可见；未运行</dd><dt>试跑指令</dt><dd><code>npm i lottie-react-native</code></dd></dl></article><article class="card" id="r14"><object data="diagrams/repo-14.svg" type="image/svg+xml" aria-label="rive-app/rive-react 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/rive-app/rive-react">github.com/rive-app/rive-react</a> · <a href="https://github.com/rive-app/rive-react/commit/658ea628ec0e0305e9f6c53554f26456d9443690">commit 658ea62</a></dd><dt>核心机制</dt><dd>React 版 Rive 运行时，useRive / useStateMachineInput</dd><dt>可借用</dt><dd>如果日后加 Rive 版本，React 接入示例按这个写</dd><dt>位置与调度</dt><dd>制作：— / 打包：.riv / 播放：React 组件 / 回读：输入钩子</dd><dt>证据</dt><dd>源码与文档可见；未运行</dd><dt>试跑指令</dt><dd><code>npm i @rive-app/react-canvas</code></dd></dl></article><article class="card" id="r15"><object data="diagrams/repo-15.svg" type="image/svg+xml" aria-label="LottieFiles/relottie 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/LottieFiles/relottie">github.com/LottieFiles/relottie</a> · <a href="https://github.com/LottieFiles/relottie/commit/7e45205cbca6bc30f3de44309aea743a58e31446">commit 7e45205</a></dd><dt>核心机制</dt><dd>unified 风格的 Lottie 处理器：解析成语法树，用插件改写</dd><dt>可借用</dt><dd>批量换色、压缩可写成插件；本站 recolor.js 是不依赖它的简化版</dd><dt>位置与调度</dt><dd>制作：插件改写 / 打包：— / 播放：— / 回读：语法树</dd><dt>证据</dt><dd>源码可见；未运行</dd><dt>试跑指令</dt><dd><code>npm i @lottiefiles/relottie</code></dd></dl></article><article class="card" id="r16"><object data="diagrams/repo-16.svg" type="image/svg+xml" aria-label="Gamote/lottie-react 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/Gamote/lottie-react">github.com/Gamote/lottie-react</a> · <a href="https://github.com/Gamote/lottie-react/commit/4205a49678c91540a5ef7e803bf11d3c724752b1">commit 4205a49</a></dd><dt>核心机制</dt><dd>React 组件与 useLottie 钩子</dd><dt>可借用</dt><dd>React 接入示例</dd><dt>位置与调度</dt><dd>制作：— / 打包：JSON / 播放：lottie-web / 回读：ref 控制</dd><dt>证据</dt><dd>源码与文档可见；未运行</dd><dt>试跑指令</dt><dd><code>npm i lottie-react</code></dd></dl></article><article class="card" id="r17"><object data="diagrams/repo-17.svg" type="image/svg+xml" aria-label="diffusionstudio/lottie 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/diffusionstudio/lottie">github.com/diffusionstudio/lottie</a> · <a href="https://github.com/diffusionstudio/lottie/commit/3c72912fad543897f90045ed4d355813837927fc">commit 3c72912</a></dd><dt>核心机制</dt><dd>让编程代理（Claude Code / Codex）生成 Lottie 的技能包</dd><dt>可借用</dt><dd>说明 AI 生成 Lottie 的门槛正在降低：素材包靠的是质检、状态设计和授权说明，不是数量</dd><dt>位置与调度</dt><dd>制作：AI 代理写 JSON / 打包：— / 播放：— / 回读：—</dd><dt>证据</dt><dd>README 可见；未运行，不用于本包制作</dd><dt>试跑指令</dt><dd><code>git clone --depth 1 https://github.com/diffusionstudio/lottie</code></dd></dl></article><article class="card" id="r18"><object data="diagrams/repo-18.svg" type="image/svg+xml" aria-label="xvrh/lottie-flutter 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/xvrh/lottie-flutter">github.com/xvrh/lottie-flutter</a> · <a href="https://github.com/xvrh/lottie-flutter/commit/ccd33cf015f07f546a8ba96cba969a459ecd2bbd">commit ccd33cf</a></dd><dt>核心机制</dt><dd>纯 Dart 的 Lottie 渲染</dd><dt>可借用</dt><dd>Flutter 接入示例</dd><dt>位置与调度</dt><dd>制作：— / 打包：JSON / 播放：Dart / 回读：—</dd><dt>证据</dt><dd>源码与文档可见；未运行</dd><dt>试跑指令</dt><dd><code>flutter pub add lottie</code></dd></dl></article><article class="card" id="r19"><object data="diagrams/repo-19.svg" type="image/svg+xml" aria-label="laggykiller/rlottie-python 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/laggykiller/rlottie-python">github.com/laggykiller/rlottie-python</a> · <a href="https://github.com/laggykiller/rlottie-python/commit/995a3ed2794c4b49266d79f13c141898b4f048cd">commit 995a3ed</a></dd><dt>核心机制</dt><dd>rlottie 的 Python ctypes 绑定，可逐帧导出位图和 GIF</dd><dt>可借用</dt><dd>质检脚本用它做第二渲染器和 GIF 体积对照；LGPL，只作工具，不打进素材包</dd><dt>位置与调度</dt><dd>制作：— / 打包：— / 播放：rlottie / 回读：Pillow 位图</dd><dt>证据</dt><dd>t3：12 个素材逐帧渲染成功，导出 GIF 共 466,612 字节</dd><dt>试跑指令</dt><dd><code>VIRTUAL_ENV=venv311 uv pip install rlottie-python==1.3.8</code></dd></dl></article><article class="card" id="r20"><object data="diagrams/repo-20.svg" type="image/svg+xml" aria-label="LottieFiles/motion-design-skill 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/LottieFiles/motion-design-skill">github.com/LottieFiles/motion-design-skill</a> · <a href="https://github.com/LottieFiles/motion-design-skill/commit/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb">commit d77a9fc</a></dd><dt>核心机制</dt><dd>给 AI 代理的动效原则（时长、缓动、编排）</dd><dt>可借用</dt><dd>和方向 08 的 token 对照着看；只作参考，不照抄文字</dd><dt>位置与调度</dt><dd>制作：原则文档 / 打包：— / 播放：— / 回读：—</dd><dt>证据</dt><dd>文档可见</dd><dt>试跑指令</dt><dd><code>git clone --depth 1 https://github.com/LottieFiles/motion-design-skill</code></dd></dl></article></div>
-</section><section id="principles"><header class="sh"><span class="no">04</span><div><h2>第一性原理 7 问</h2><p class="lead">问题：AI 已经能生成 Lottie，免费素材站也很多，为什么还会有人为一个小动效包付钱？</p></div></header><div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>问题</th><th>回答</th></tr></thead><tbody><tr><td class="n">01</td><td>1 惯例与真相</td><td>照搬惯例：动效要多、要花哨、越长越显得用心。只是历史习惯：Lottie 必须用 After Effects 做。客观约束：开发者要的是体积小、能控制、授权清楚，接进去不出问题。</td></tr><tr><td class="n">02</td><td>2 基础单元与成本</td><td>基础单元＝一个带输入定义的动效（形状 + 关键帧 + 标记段 + 色槽）。机器成本几乎为零：12 个文件生成不到 1 秒，gzip 后合计 5.7 KB；浏览器单帧渲染 ≤0.42 ms（t1）。成本在：定节奏、写说明、做质检。</td></tr><tr><td class="n">03</td><td>3 需求是谁的</td><td>是没有专职动效师、但想让产品有反馈感的开发者。原始问题仍然存在：GIF 大、不能控制，自己学 AE 太慢。可以删：复杂角色动画、插画、3D。先删，再把 12 个基础反馈做稳，最后才加自动化。</td></tr><tr><td class="n">04</td><td>4 规模极大时</td><td>同屏 240 个动画循环时，svg 渲染仍约 60 fps，初始化 185 ms，JS 堆 58 MB；canvas 堆 36 MB（t6，无头 Chrome）。上限在于素材数量变多后的一致性和质检时间。从零重做：用一个生成脚本 + 一套 token 生成整个系列，而不是逐个手做。</td></tr><tr><td class="n">05</td><td>5 抄不走的部分</td><td>单个动效一天就能被仿，AI 也能生成。留得住的是：生成脚本、质检脚本、输入设计规则、驾驶场景的用法说明，以及和方向 08 规范的对应关系。</td></tr><tr><td class="n">06</td><td>6 赚钱还是创造价值</td><td>目标是让开发者 5 行代码接上一个可控的反馈动效。最坏结果：7 天没有咨询，损失约 8 小时；生成脚本和 12 个素材留作作品集和 HMI 提示动效样例，可以接受。不愿面对的坏消息：没有动效包的直接成交样本，素材类中位价只有 2.99 元。</td></tr><tr><td class="n">07</td><td>7 结论与行动</td><td>结论：值得用 7 天低成本验证，但卖点放在「可控、可换色、授权清楚、有驾驶场景说明」，不放在数量。行动：① 本人确认 3 条标题与定价；② 本人决定是否发布及平台；③ 记录 7 天收藏与咨询；④ 如果有人问商用授权，补齐授权页再上主题系列。</td></tr></tbody></table></div></section><section id="scale"><header class="sh"><span class="no">06</span><div><h2>100 倍能力提升分析（未改代码）</h2><p class="lead">对象：从「想要一个反馈动效」到「接进项目并上线」的链路。目标能力：同样时间里能交付的合格动效数量。</p></div></header><h3>真实运行数据（本机）</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>环节</th><th>实测/估算</th><th>来源</th></tr></thead><tbody><tr><td class="n">01</td><td>生成 12 个 JSON（含 manifest）</td><td>&lt;1 s</td><td>node src/pack-gen.mjs（实测）</td></tr><tr><td class="n">02</td><td>12 个文件 gzip 合计 / 原始合计</td><td>5,669 / 30,051 字节</td><td>trials/t3_out.json（实测）</td></tr><tr><td class="n">03</td><td>同样内容导出 120px GIF</td><td>466,612 字节（约 82 倍于 gzip JSON）</td><td>t3（实测）</td></tr><tr><td class="n">04</td><td>schema 校验 12 个文件</td><td>编译 106 ms，12 个文件全部通过</td><td>trials/t5_out.json（实测）</td></tr><tr><td class="n">05</td><td>双渲染器对照 IoU</td><td>最低 0.980，平均 0.995</td><td>t3（实测）</td></tr><tr><td class="n">06</td><td>同屏 240 个实例</td><td>svg 59.7 fps / canvas 60.3 fps</td><td>trials/t6_out.json（实测，无头 Chrome）</td></tr><tr><td class="n">07</td><td>人工在 AE 里做一个同类动效并导出</td><td>约 30–90 min / 个</td><td>推断，待计时验证</td></tr></tbody></table></div>
-<p>结论：生成和播放都不是瓶颈。瓶颈在定节奏、写输入说明和多端实测（真机、小程序没有测）。</p>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>方案</th><th>第一性依据</th><th>预计收益</th><th>验证方法</th></tr></thead><tbody><tr><td class="n">01</td><td>A 参数化生成（token → 关键帧）</td><td>时长、缓动、颜色都是参数</td><td>每个动效 30–90 min → 约 5–10 min（≈6–10×，推断）</td><td>连续做 6 个计时</td></tr><tr><td class="n">02</td><td>B 质检全自动（schema + 双渲染器 + 读回）</td><td>人工逐个看最费时</td><td>每个 5 min → 0（脚本 2 秒跑完）</td><td>t1 / t3 / t5 每次生成后自动跑</td></tr><tr><td class="n">03</td><td>C 主题与尺寸批量导出</td><td>买家常要改色</td><td>每套主题手改 20 min → 0</td><td>recolor.js + t1 读回颜色</td></tr><tr><td class="n">04</td><td>D 多端接入模板</td><td>接入问题是主要售后</td><td>每单答疑 15 min → 发链接（推断）</td><td>记录售后问题类型</td></tr></tbody></table></div>
-<p>按每个素材的总耗时估算：从约 60 分钟（制作 + 导出 + 检查 + 说明）降到约 10 分钟（≈6×）。100 倍只在「质检」和「换色」两段成立；节奏设计仍要人来定（推断，需计时验证）。</p>
-<p class="note">没有改动任何代码；以上方案待本人确认后再实施。</p><figure class="inline-img"><img data-img="hmi" alt="孔版印刷风格的黄昏车内，中控屏上只有一个圆形脉冲提示和一个小电池图标" width="720" height="540"><figcaption>座舱里的提示动效要短、要会停（示意图，AI 生成）</figcaption></figure></section><section id="risks"><header class="sh"><span class="no">07</span><div><h2>20 项风险：方向 12 × HMI 主线</h2><p class="lead">每一项给出在本方向上的具体做法和可检测信号。</p></div></header><div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>风险</th><th>本方向做法</th><th>检测信号</th></tr></thead><tbody><tr><td class="n">01</td><td class="b">信息过载型分析瘫痪</td><td>只看 20 个仓库，测 Top 3 + 4 个补测，不再扩</td><td>调研超过 30 min / 天就停</td></tr><tr><td class="n">02</td><td class="b">完美主义作品集陷阱</td><td>12 个素材过质检就录屏，不追求 30 个</td><td>D5 必须有视频</td></tr><tr><td class="n">03</td><td class="b">城市选择过度优化</td><td>素材包线上卖，和在哪个城市找 HMI 工作无关，不在这上面花时间</td><td>—</td></tr><tr><td class="n">04</td><td class="b">薪酬锚定过高</td><td>副业收入按 0 计，不影响 HMI 求职的薪资判断</td><td>月度复盘</td></tr><tr><td class="n">05</td><td class="b">沉没成本绑定游戏经验</td><td>游戏 UI 反馈节奏是素材的原创来源，但卖点写给开发者看</td><td>标题里不出现「游戏」</td></tr><tr><td class="n">06</td><td class="b">全有或全无</td><td>先卖 12 个小包，不等主题系列和 Rive 版</td><td>D6 能发布</td></tr><tr><td class="n">07</td><td class="b">工具跳跃症</td><td>生成脚本只用 Node，不引入 AE、不学 Rive 编辑器</td><td>本月新工具 = 0</td></tr><tr><td class="n">08</td><td class="b">确认偏误</td><td>写明：没有动效包的直接成交样本</td><td>每周记 1 条反面证据</td></tr><tr><td class="n">09</td><td class="b">并行项目分散</td><td>本方向限 7 天，每天 ≤1.5 h</td><td>时间日志占比 ≤25%</td></tr><tr><td class="n">10</td><td class="b">外部验证依赖</td><td>用收藏、咨询和成交判断，不看点赞</td><td>7 天后看数字</td></tr><tr><td class="n">11</td><td class="b">年龄焦虑放大</td><td>以 90 天为单位复盘作品集进展</td><td>90 天复盘表</td></tr><tr><td class="n">12</td><td class="b">低估量产与组织经验</td><td>把「输入设计 + 质检脚本」讲成交付规范，而不是只展示好看</td><td>面试里讲流程</td></tr><tr><td class="n">13</td><td class="b">FOMO</td><td>AI 生成 Lottie 的项目很多（如 diffusionstudio/lottie），不追每个新工具</td><td>只跟进影响质检的更新</td></tr><tr><td class="n">14</td><td class="b">短期可量化 vs 长期积累</td><td>销量是短期指标；生成脚本和 HMI 提示样例是长期资产</td><td>两类都记</td></tr><tr><td class="n">15</td><td class="b">自我叙事固化</td><td>从「游戏动效设计师」改成「能定义交互动效交付的人」</td><td>作品集标题检查</td></tr><tr><td class="n">16</td><td class="b">风险规避伪装成准备</td><td>不等 Rive 编辑器学会再开始，先用 Lottie 交付</td><td>D1 出 6 个文件</td></tr><tr><td class="n">17</td><td class="b">比较对象错位</td><td>不和专职动效师的作品比，和「开发者自己凑的 GIF」比</td><td>买家原话</td></tr><tr><td class="n">18</td><td class="b">AI 能力高估</td><td>AI 能写 JSON，但节奏、输入设计和质检标准要人定；每个文件都过脚本检查</td><td>质检失败率</td></tr><tr><td class="n">19</td><td class="b">目标漂移</td><td>本方向只验证「有没有人买」，不扩展成动效工具 SaaS</td><td>7 天后决定</td></tr><tr><td class="n">20</td><td class="b">负面自我对话循环</td><td>没人问就按止损线停，记录原因，不归结为能力问题</td><td>复盘模板</td></tr></tbody></table></div></section><section id="models"><header class="sh"><span class="no">08</span><div><h2>20 个思维模型核对</h2><p class="lead">逐项对照网站内容；原清单缺少动效与交互状态专用的模型，补充 6 个。</p></div></header><div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>模型</th><th>在方向 12 的落点</th><th>核对</th></tr></thead><tbody><tr><td class="n">01</td><td class="b">第一性原理</td><td>开发者要的是可控、体积小、授权清楚，不是数量</td><td class="mono">✔ 7 问</td></tr><tr><td class="n">02</td><td class="b">系统思维</td><td>触发 → 输入 → 标记段 → 渲染 → 读回 → 接入 → 售后反馈回清单</td><td class="mono">✔ 三分支图</td></tr><tr><td class="n">03</td><td class="b">概率思维</td><td>不同播放器支持度不同，用两个渲染器对照降低「播不出来」的概率</td><td class="mono">✔ t3</td></tr><tr><td class="n">04</td><td class="b">复利思维</td><td>生成脚本每加一个参数，下一个系列就更快</td><td class="mono">✔ 100 倍 A</td></tr><tr><td class="n">05</td><td class="b">逆向思维</td><td>先列动效会出问题的情况：驾驶中循环、颜色和品牌冲突、只在一个播放器正常</td><td class="mono">✔ 风险表</td></tr><tr><td class="n">06</td><td class="b">二阶思维</td><td>授权写不清 → 买家用在客户项目 → 纠纷 → 店铺信誉受损</td><td class="mono">✔ 授权页</td></tr><tr><td class="n">07</td><td class="b">机会成本</td><td>每天 ≤1.5 h，保护 HMI 作品集时间</td><td class="mono">✔ 风险 9</td></tr><tr><td class="n">08</td><td class="b">边际思维</td><td>第 13 个动效的价值低于把前 12 个的接入说明写好</td><td class="mono">✔ MVP 范围</td></tr><tr><td class="n">09</td><td class="b">均值回归</td><td>第一周的收藏数可能偏高或偏低，按 7 天累计判断</td><td class="mono">✔ 成功线</td></tr><tr><td class="n">10</td><td class="b">帕累托 80/20</td><td>加载、成功、失败、开关覆盖大部分需求，先做这几类</td><td class="mono">✔ 清单</td></tr><tr><td class="n">11</td><td class="b">奥卡姆剃刀</td><td>能用 2 KB 的换色脚本就不引入主题引擎</td><td class="mono">✔ recolor.js</td></tr><tr><td class="n">12</td><td class="b">证实偏差</td><td>写出反面证据：素材中位价 2.99 元</td><td class="mono">✔ 01 ④</td></tr><tr><td class="n">13</td><td class="b">认知偏误清单</td><td>20 项风险逐条对照</td><td class="mono">✔ 07</td></tr><tr><td class="n">14</td><td class="b">峰终定律</td><td>成功动效的峰值在 200 ms 内出现，结尾稳定停住</td><td class="mono">✔ success-check</td></tr><tr><td class="n">15</td><td class="b">福格行为模型</td><td>降低接入门槛：5 行代码 + 复制即用</td><td class="mono">✔ 接入示例</td></tr><tr><td class="n">16</td><td class="b">地图≠疆域</td><td>schema 通过不等于能播，反向对照里有 1 例改坏的文件没被拒</td><td class="mono">✔ t5</td></tr><tr><td class="n">17</td><td class="b">能力圈</td><td>交互动效节奏是游戏 UI 的老本行；角色动画不做</td><td class="mono">✔ MVP 范围</td></tr><tr><td class="n">18</td><td class="b">囚徒困境</td><td>素材站之间压价；不比价格，比可控性和说明</td><td class="mono">✔ 定价</td></tr><tr><td class="n">19</td><td class="b">代理问题</td><td>研发替设计还原动效时会走样；交付 JSON + 标记段减少中间损耗</td><td class="mono">✔ 买家 3</td></tr><tr><td class="n">20</td><td class="b">反脆弱</td><td>即使卖不动，生成脚本和 HMI 提示动效仍是作品集素材</td><td class="mono">✔ 7 问 6</td></tr></tbody></table></div><h3>补充模型</h3><div class="tw"><table class="ledger"><thead><tr><th class="n">+</th><th>模型</th><th>怎么用</th></tr></thead><tbody><tr><td class="n">+1</td><td class="b">状态机思维（Rive / dotLottie）</td><td>把动效看成状态之间的过渡，而不是一段视频</td></tr><tr><td class="n">+2</td><td class="b">输入类型三分法</td><td>触发（一次性）、布尔（两态）、数值（连续），每个素材标明属于哪种</td></tr><tr><td class="n">+3</td><td class="b">降级设计</td><td>驾驶中、低性能设备、减少动态效果偏好下各给一个静态或缩短版本</td></tr><tr><td class="n">+4</td><td class="b">设计令牌（08）</td><td>时长、缓动、颜色都来自 token，不在单个文件里写死</td></tr><tr><td class="n">+5</td><td class="b">双盲对照（两个渲染器）</td><td>同一文件用两套独立实现渲染，差异处就是风险点</td></tr><tr><td class="n">+6</td><td class="b">Jobs-to-be-Done</td><td>开发者雇用这个小包的任务是「今天下班前给按钮加上像样的反馈」</td></tr></tbody></table></div></section><section id="rounds"><header class="sh"><span class="no">09</span><div><h2>去 AI 味：5 轮迭代记录</h2><p class="lead">每轮写发现、改动和检查结果。检查由脚本或截图完成，原始记录见 iterations/ROUND_LOG.md。</p></div></header><ol class="rounds"><li><b>R1 · 网格预览的播放方式</b><p>发现：r0 检查：网格里 12 个素材全部无限循环，包括「注意脉冲」这种一次性提示。这和页面自己写的 HMI 用法（脉冲只播 2 次就停）相矛盾，满屏一直在动也分散注意。</p><p>改动：循环类素材（加载、空状态、语音）继续循环；一次性素材只播一遍、停在最后一帧，鼠标移入或键盘聚焦时重播。减少动态效果模式下全部静止。</p><p class="mono small">检查：shot12.mjs r1：加载 2.5 秒后统计已暂停的动画数 → 8 个一次性素材全部停住（8/8），4 个循环素材 + 详情区照常播放；减少动态效果模式 13/13 静止；errors=[]</p></li><li><b>R2 · 手机上点素材后看不到详情</b><p>发现：390 宽度下，网格在上、详情面板在下。点第一个素材后，详情面板顶部离视口顶部 2,145 px，要往下滑约 2.5 屏才看得到动画。</p><p>改动：窄屏（≤860 px）点素材后自动滚到详情面板；减少动态效果模式下不做平滑滚动。另修正网格在手机上撑宽页面的问题（页面宽度 1,181 px → 390 px）。</p><p class="mono small">检查：shot12.mjs r2：手机视口点「充电电量」后读详情面板位置 → 详情面板顶部 0 px（直接可见）；页面宽度 390 px</p></li><li><b>R3 · 去 AI 味文案与数字核对</b><p>发现：正文套话扫描命中 3 处：「真正的上限」「精致」，以及风险名称「完美主义」（保留）。另外首页写「6 个本机实测」，排名表里实测通过的其实是 7 个；点赞素材的用法写成「车机一般不需要」，没说 App 里怎么用。</p><p>改动：改成「上限在于…」「越长越显得用心」；首页实测数改为从排名表自动统计；点赞用法改为「车机场景一般不用点赞反馈；App 和小程序里可重复点击」；风险 1 改为「Top 3 + 4 个补测」。</p><p class="mono small">检查：python 正则扫描 index.html 正文 31 个套话词 + 首页数字与排名表对照 → 套话命中 0 处（风险名称不计）；首页显示 7 个本机实测，与排名表一致</p></li><li><b>R4 · 体积数字口径统一</b><p>发现：首页写 gzip 合计 5.7 KB（取自 manifest，Node zlib 默认级别，5,717 字节），正文和 100 倍分析写 5,669 字节（t3，Python gzip -9）。同一个指标两个数。</p><p>改动：页面上所有合计数统一用 t3 的 5,669 字节；manifest 改用 Node zlib -9（5,712 字节），预览台单个文件后面注明「Node zlib -9」。两种实现压缩结果每个文件差 1–8 字节，已在说明里写明。</p><p class="mono small">检查：python 对照 manifest 与 t3_out.json 的逐文件 gzip → 首页 5.7 KB = 5,669 字节，与正文一致；逐文件差异 ≤8 字节，已标注口径</p></li><li><b>R5 · 对比度与键盘</b><p>发现：按 WCAG 公式核算：荧光粉 #e8318a 做小字时，在米黄纸上只有 3.41:1、白字放在粉底按钮上 4.01:1，都低于 4.5。仓库结构图里的粉色小字也一样。</p><p>改动：新增文字用的深粉 #c4176f：在米黄纸上 4.82:1、在卡片底上 5.46:1，白字放在它上面 5.68:1。用于小号标签、表格序号、按钮和结构图文字；荧光粉只留给大号数字、阴影和套色。</p><p class="mono small">检查：对比度脚本 16 组 + shot12.mjs r5：键盘回车打开素材、减少动态效果、离线下载 JSON → 文字对比度最低 4.77:1（绿色「实测通过」标签），全部 ≥4.5；键盘回车打开「对勾完成」；下载的 like-heart-座舱夜间.json 心形颜色为夜间主题色；errors=[]</p></li></ol></section><section id="verify" class="verify"><header class="sh"><span class="no">10</span><div><h2>价值、有效性与数据验证</h2><p class="lead">本页是全站唯一的验证说明页。</p></div></header><h3>这个网站的价值</h3>
-<ul><li>把方向 12 从「卖动效素材」改写成「带输入定义、可换色、质检过的交互动效小包」，并给出 7 天验证方法与止损线。</li><li>提供一个可用的预览台：按类别筛选 12 个原创素材，调速度、循环、主题，用触发 / 布尔 / 数值输入试交互，下载当前主题的 JSON，复制接入代码。</li><li>每个素材都用开源工具做了三道检查（schema、双渲染器、浏览器读回），结果文件公开在 trials/。</li><li>3 个 HMI 提示素材附驾驶场景用法，可直接放进 HMI 作品集。</li></ul>
-<h3>有效性怎么验证</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>要验证什么</th><th>指标</th><th>数据从哪里来</th><th>当前状态</th></tr></thead><tbody><tr><td class="n">01</td><td>文件合规</td><td>lottie-spec 1.0.1 schema 12/12 通过</td><td>trials/t5_out.json</td><td>已实测</td></tr><tr><td class="n">02</td><td>跨播放器一致</td><td>lottie-web 与 rlottie 轮廓 IoU 最低 0.98</td><td>trials/t3_out.json</td><td>已实测</td></tr><tr><td class="n">03</td><td>交互可控</td><td>标记段 9/9 停在预期帧；dotLottie 状态机布尔输入切换成功</td><td>t1_out.json、t2b_out.json</td><td>已实测</td></tr><tr><td class="n">04</td><td>体积优势</td><td>gzip 后 JSON 合计 5,669 字节；同内容 GIF 466,612 字节</td><td>t3_out.json</td><td>已实测</td></tr><tr><td class="n">05</td><td>真机 / 小程序</td><td>iOS、Android、微信开发者工具播放</td><td>待测记录</td><td>未开始</td></tr><tr><td class="n">06</td><td>有人愿意付费</td><td>7 天收藏 / 咨询 / 成交</td><td>平台后台（本人查看）</td><td>未上架</td></tr></tbody></table></div>
-<h3>必要性怎么判断</h3>
-<ul><li>已知证据（需求原文，邻近外推，第三方榜单「累计已售」口径）：小红书绘画 / 设计素材 18 个商品累计已售 95,651，中位价 2.99 元；原创可商用底纹样本 7.9 元、累计已售约 1.5 万。</li><li>未知：没有 Lottie / Rive 动效包的直接成交样本；国内开发者是否会搜索购买；海外平台需求未调研。</li><li>成功线与止损线见 01 ④，都是建议值，不是已验证的市场数据。</li></ul>
-<h3>数据、许可证与隐私</h3>
-<ul><li>12 个素材全部由 src/pack-gen.mjs 从零生成，没有使用、参考任何现成动效库的文件。</li><li>预览台里的授权文字是草案，不是法律意见；正式上架前由你本人确认。</li><li>预览台用 lottie-web 的 lottie_light 版本（MIT），许可声明放在 vendor/。rlottie-python 为 LGPL，只在本机质检时使用，不打包。</li><li>Rive 测试用的是 Rive 官方文档示例文件 vehicles.riv，只在本机运行时测试，不放进仓库、不随素材包分发。</li></ul>
-<h3>证据口径</h3>
-<ul><li>GitHub 数据取自 2026-12-17 05:41–05:52（上海时间）的查询，Stars 会变化。</li><li>试跑耗时为本机单次运行；帧率在无头 Chrome 中测得，换机器会有差异。</li><li>定价、倍数和耗时估算都是建议值或推断，已在原处标注。</li></ul><p class="small">长文：<a href="report.md">report.md</a> · 素材：<a href="pack/manifest.json">manifest.json</a> / <a href="pack/recolor.js">recolor.js</a> / <a href="src/pack-gen.mjs">生成脚本</a> · 数据：<a href="samples/ranked-repos.json">ranked-repos.json</a> · <a href="samples/verified-repos.json">verified-repos.json</a> · 试跑：<a href="trials/t1_out.json">t1</a> / <a href="trials/t2a_out.json">t2a</a> / <a href="trials/t2b_out.json">t2b</a> / <a href="trials/t3_out.json">t3</a> / <a href="trials/t4_out.json">t4</a> / <a href="trials/t5_out.json">t5</a> / <a href="trials/t6_out.json">t6</a> · 状态机：<a href="trials/out/state-machine-toggle.json">state-machine-toggle.json</a> · 迭代：<a href="iterations/ROUND_LOG.md">ROUND_LOG.md</a></p></section>
-<footer><span>方向 12 · 2026-12-17 · 证据口径见 #verify</span><a href="#top">回到顶部 ↑</a></footer>
-<script src="vendor/lottie_light.min.js"></script><script src="pack/recolor.js"></script><script src="pack-data.js"></script><script src="assets-data-hero.js"></script><script src="assets-data-desk.js"></script><script src="assets-data-hmi.js"></script><script src="app.js"></script></body></html>
+
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow" data-reveal><span class="pulse-dot" aria-hidden="true"></span>MOTION PACK 12<span class="sep">/</span>可交互 Lottie 微动效</p>
+      <h1 data-reveal style="--d:.06s">小动效，<br><span class="grad">大反馈。</span></h1>
+      <p class="hero-lead" data-reveal style="--d:.12s">12 个为真实产品打磨的 Lottie 微动效。每个都带<b>输入定义</b>、<b>标记段</b>与<b>主题色</b>，过三道质检，gzip 合计只有 <b>5.7 KB</b>。</p>
+      <div class="hero-cta" data-reveal style="--d:.18s">
+        <a class="btn btn-primary btn-lg" href="#playground">打开预览台 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#pack">先看 12 个动效</a>
+      </div>
+      <p class="hero-note" data-reveal style="--d:.22s">无需登录 · 本地运行 · 支持键盘与减少动态效果</p>
+      <dl class="hero-facts" data-reveal style="--d:.28s">
+        <div><dt>12</dt><dd>个原创动效<span>7 类触发方式</span></dd></div>
+        <div><dt>5.7 KB</dt><dd>gzip 合计<span>单个 1.4 KB–5.5 KB</span></dd></div>
+        <div><dt>3 道</dt><dd>公开质检<span>原始数据可复跑</span></dd></div>
+      </dl>
+    </div>
+    <div class="hero-visual" data-reveal style="--d:.14s">
+      <div class="stage-main" id="heroStage" data-glow>
+        <div class="stage-head">
+          <span class="file-chip"><i aria-hidden="true"></i>like-heart.json</span>
+          <span class="mono">Lottie · 60 fps</span>
+        </div>
+        <div class="stage-canvas">
+          <div class="stage-aura" aria-hidden="true"></div>
+          <button class="hero-heart" id="heroHeart" type="button" aria-label="点一下，播放点赞动效">
+            <span class="hero-lottie" id="heroLottie" aria-hidden="true"></span>
+            <span class="hero-tap-hint"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>点一下 <em>trigger tap</em></span>
+          </button>
+          <span class="hero-count" id="heroCount" aria-live="polite">tap × 0</span>
+        </div>
+        <div class="stage-foot">
+          <div class="spec"><span>输入</span><b>trigger · tap</b></div>
+          <div class="spec"><span>时长</span><b>600 ms</b></div>
+          <div class="spec"><span>体积</span><b>5.5 KB</b></div>
+        </div>
+      </div>
+      <button class="float-toggle" id="heroToggle" type="button" role="switch" aria-checked="false" aria-label="切换开关 isOn">
+        <span class="ft-lottie" id="heroToggleLottie" aria-hidden="true"></span>
+        <span class="ft-copy"><span class="ft-kicker">boolean</span><strong>isOn</strong><span class="ft-state" id="heroToggleState">false</span></span>
+        <span class="ft-switch" aria-hidden="true"><i></i></span>
+      </button>
+      <div class="float-badge">
+        <span class="fb-check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+        <span><b>12 / 12</b><small>schema 通过</small></span>
+      </div>
+      <p class="hero-caption">不是视频，也不是渲染图。上面是 <code>like-heart.json</code> 正在实时播放。</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="proof-strip" data-reveal aria-label="质检摘要">
+      <li><b>12 / 12</b><span>lottie-spec 1.0.1 schema</span></li>
+      <li><b>0.980</b><span>双渲染器最低 IoU</span></li>
+      <li><b>9 / 9</b><span>标记段读回一致</span></li>
+      <li><b>0</b><span>浏览器页面错误</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="section section-pack" id="pack">
+  <div class="wrap">
+    <header class="section-head split" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="num">01</span>THE PACK</p>
+        <h2 class="display">12 个瞬间，<br>一套系统。</h2>
+      </div>
+      <div class="head-aside">
+        <p class="lead">从加载、成功、失败到开关、点赞与 HMI 提示。每一个都按<b>触发方式</b>设计，而不是一段只能从头播到尾的视频。</p>
+        <p class="micro-hint"><span class="hint-dot" aria-hidden="true"></span>悬停或聚焦重播 · 点按进入预览台</p>
+      </div>
+    </header>
+    <div class="mosaic" aria-label="12 个原创 Lottie 动效">
+      
+      <article class="motion-card span-6 is-feature accent-pink" data-anim="like-heart" data-reveal style="--d:0.00s">
+        <button class="mc-btn" type="button" data-open-anim="like-heart" aria-label="在预览台打开：点赞爆开"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>点赞</span><span class="mc-dur">600 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="like-heart" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">点赞爆开</h3><p class="mc-meta">trigger · tap<span class="sep">·</span><span class="mc-size">5.5 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card accent-blue" data-anim="toggle-switch" data-reveal style="--d:0.05s">
+        <button class="mc-btn" type="button" data-open-anim="toggle-switch" aria-label="在预览台打开：开关"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>开关</span><span class="mc-dur">400 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="toggle-switch" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">开关</h3><p class="mc-meta">boolean · isOn<span class="sep">·</span><span class="mc-size">1.5 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card accent-mint" data-anim="success-check" data-reveal style="--d:0.10s">
+        <button class="mc-btn" type="button" data-open-anim="success-check" aria-label="在预览台打开：对勾完成"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>成功</span><span class="mc-dur">667 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="success-check" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">对勾完成</h3><p class="mc-meta">trigger · show<span class="sep">·</span><span class="mc-size">1.6 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card accent-red" data-anim="error-cross" data-reveal style="--d:0.15s">
+        <button class="mc-btn" type="button" data-open-anim="error-cross" aria-label="在预览台打开：叉号抖动"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>失败</span><span class="mc-dur">800 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="error-cross" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">叉号抖动</h3><p class="mc-meta">trigger · show<span class="sep">·</span><span class="mc-size">2.4 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card accent-blue" data-anim="load-dots" data-reveal style="--d:0.00s">
+        <button class="mc-btn" type="button" data-open-anim="load-dots" aria-label="在预览台打开：三点跳动"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>加载</span><span class="mc-dur">1000 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="load-dots" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">三点跳动</h3><p class="mc-meta">loop · 自动循环<span class="sep">·</span><span class="mc-size">2.0 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card accent-blue" data-anim="load-ring" data-reveal style="--d:0.05s">
+        <button class="mc-btn" type="button" data-open-anim="load-ring" aria-label="在预览台打开：伸缩圆环"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>加载</span><span class="mc-dur">1200 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="load-ring" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">伸缩圆环</h3><p class="mc-meta">loop · 自动循环<span class="sep">·</span><span class="mc-size">1.4 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card accent-violet" data-anim="empty-box" data-reveal style="--d:0.10s">
+        <button class="mc-btn" type="button" data-open-anim="empty-box" aria-label="在预览台打开：空盒子"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>空状态</span><span class="mc-dur">2000 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="empty-box" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">空盒子</h3><p class="mc-meta">loop · 自动循环<span class="sep">·</span><span class="mc-size">4.3 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card span-6 is-feature accent-amber" data-anim="hmi-charge-level" data-reveal style="--d:0.15s">
+        <button class="mc-btn" type="button" data-open-anim="hmi-charge-level" aria-label="在预览台打开：充电电量"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>HMI 提示</span><span class="mc-dur">1683 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="hmi-charge-level" aria-hidden="true"></div></div>
+        <div class="mc-range-wrap"><label for="mcCharge">level <output id="mcChargeO">60</output></label><input class="mc-range" id="mcCharge" type="range" min="0" max="100" step="1" value="60" aria-label="拖动电量 level"></div>
+        <div class="mc-body">
+          <div><h3 class="mc-name">充电电量</h3><p class="mc-meta">number · level 0–100<span class="sep">·</span><span class="mc-size">2.5 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card accent-violet" data-anim="icon-menu-close" data-reveal style="--d:0.00s">
+        <button class="mc-btn" type="button" data-open-anim="icon-menu-close" aria-label="在预览台打开：菜单变关闭"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>图标变形</span><span class="mc-dur">467 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="icon-menu-close" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">菜单变关闭</h3><p class="mc-meta">boolean · isOpen<span class="sep">·</span><span class="mc-size">2.2 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card accent-violet" data-anim="icon-play-pause" data-reveal style="--d:0.05s">
+        <button class="mc-btn" type="button" data-open-anim="icon-play-pause" aria-label="在预览台打开：播放变暂停"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>图标变形</span><span class="mc-dur">467 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="icon-play-pause" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">播放变暂停</h3><p class="mc-meta">boolean · isPlaying<span class="sep">·</span><span class="mc-size">1.8 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card accent-amber" data-anim="hmi-attention" data-reveal style="--d:0.10s">
+        <button class="mc-btn" type="button" data-open-anim="hmi-attention" aria-label="在预览台打开：注意脉冲"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>HMI 提示</span><span class="mc-dur">600 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="hmi-attention" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">注意脉冲</h3><p class="mc-meta">trigger · notify<span class="sep">·</span><span class="mc-size">1.9 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card accent-amber" data-anim="hmi-voice" data-reveal style="--d:0.15s">
+        <button class="mc-btn" type="button" data-open-anim="hmi-voice" aria-label="在预览台打开：语音聆听"></button>
+        <div class="mc-top"><span class="mc-cat"><i aria-hidden="true"></i>HMI 提示</span><span class="mc-dur">1250 ms</span></div>
+        <div class="mc-visual"><div class="mc-lottie" data-lottie="hmi-voice" aria-hidden="true"></div></div>
+        
+        <div class="mc-body">
+          <div><h3 class="mc-name">语音聆听</h3><p class="mc-meta">boolean · isListening<span class="sep">·</span><span class="mc-size">3.0 KB</span></p></div>
+          <span class="mc-go" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </article>
+      <article class="motion-card span-6 cta-tile" data-reveal>
+        <span class="cta-kicker">NO. 13?</span>
+        <h3>没有第 13 个。<br>每一个都留下来。</h3>
+        <p>不堆数量。12 个覆盖高频反馈，每个都能调、能停、能换色。</p>
+        <a class="btn btn-primary btn-sm" href="#playground">进入预览台 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section theme-light section-design" id="design">
+  <div class="wrap">
+    <header class="section-head split" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="num">02</span>DESIGNED TO SHIP</p>
+        <h2 class="display">轻，是设计出来的。</h2>
+      </div>
+      <div class="head-aside">
+        <p class="lead">小不是删出来的。体积、节奏、主题和驾驶场景，从生成时就被写进同一套 token。</p>
+      </div>
+    </header>
+
+    <div class="design-grid">
+      <article class="dcard dcard-size" data-reveal>
+        <div class="dcard-head"><span class="dcard-tag">体积 / SIZE</span><span class="dcard-hint">同样 12 个动效</span></div>
+        <div class="size-top">
+          <div class="size-big" aria-label="82 倍">82<span>×</span></div>
+          <div class="size-copy">
+            <h3>比 GIF 轻 82 倍。</h3>
+            <p>gzip 后的 JSON 合计 <b>5,669 字节</b>；同样的动效导出成 120px GIF，是 <b>466,612 字节</b>。</p>
+          </div>
+        </div>
+        <div class="ratio-dots" aria-hidden="true"><i class="is-json"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ratio-legend">
+          <span><i class="dot-json"></i>JSON · 5,669 B <em>gzip</em></span>
+          <span><i class="dot-gif"></i>GIF · 466,612 B</span>
+          <span class="ratio-note">每个点 ≈ GIF 体积的 1/82</span>
+        </div>
+      </article>
+
+      <article class="dcard dcard-timing" data-reveal style="--d:.06s">
+        <div class="dcard-head"><span class="dcard-tag">节奏 / TIMING</span><span class="dcard-hint">来自方向 08 motion token</span></div>
+        <h3>先有反馈，<br>再有完整动画。</h3>
+        <div class="timing" role="img" aria-label="时长：fast 120 毫秒，base 200 毫秒，slow 320 毫秒，HMI 上限 300 毫秒">
+          <div class="timing-row "><span class="t-label">fast</span><div class="t-track"><i style="width:37.5%"></i></div><span class="t-val">120 ms</span></div>
+          <div class="timing-row is-base"><span class="t-label">base</span><div class="t-track"><i style="width:62.5%"></i></div><span class="t-val">200 ms</span></div>
+          <div class="timing-row is-hmi"><span class="t-label">HMI max</span><div class="t-track"><i style="width:93.8%"></i></div><span class="t-val">300 ms</span></div>
+          <div class="timing-row "><span class="t-label">slow</span><div class="t-track"><i style="width:100.0%"></i></div><span class="t-val">320 ms</span></div>
+        </div>
+        <p class="dcard-foot">开关 200 ms · 成功 667 ms（主反馈在 200 ms 内出现）· 注意脉冲 300 ms × 2 后停住。</p>
+      </article>
+
+      <article class="dcard dcard-themes" data-reveal>
+        <div class="dcard-head"><span class="dcard-tag">主题 / THEMES</span><span class="dcard-hint">实时换色</span></div>
+        <h3>换一套颜色，<br>不用重做文件。</h3>
+        <div class="theme-demo" id="themeDemo" style="--demo-bg:#FFFFFF;--demo-fg:#1E2430">
+          <div class="theme-stage"><div class="theme-lottie" id="themeLottie" aria-hidden="true"></div></div>
+          <div class="theme-info"><span class="theme-now" id="themeNow">联邦蓝</span><span class="theme-sub">like-heart · 实时 recolor</span></div>
+        </div>
+        <div class="theme-swatches" role="group" aria-label="选择主题色"><button class="swatch" type="button" data-demo-theme="联邦蓝（默认）" aria-pressed="true"><span class="swatch-dots" aria-hidden="true"><i style="background:#2F5BEA"></i><i style="background:#FF4F9A"></i><i style="background:#1FA971"></i></span><span>联邦蓝</span></button><button class="swatch" type="button" data-demo-theme="荧光粉" aria-pressed="false"><span class="swatch-dots" aria-hidden="true"><i style="background:#E8318A"></i><i style="background:#2F5BEA"></i><i style="background:#1FA971"></i></span><span>荧光粉</span></button><button class="swatch" type="button" data-demo-theme="墨色单色" aria-pressed="false"><span class="swatch-dots" aria-hidden="true"><i style="background:#1E2430"></i><i style="background:#6E6E73"></i><i style="background:#D5D2CA"></i></span><span>墨色单色</span></button><button class="swatch" type="button" data-demo-theme="座舱夜间" aria-pressed="false"><span class="swatch-dots" aria-hidden="true"><i style="background:#6FA8FF"></i><i style="background:#FFB547"></i><i style="background:#45C08A"></i></span><span>座舱夜间</span></button></div>
+        <p class="dcard-foot">7 个色槽 + <code>recolor.js</code>，只改 JSON 里的颜色，不重新导出动画。</p>
+      </article>
+
+      <article class="dcard dcard-hmi" data-reveal style="--d:.06s">
+        <div class="dcard-head"><span class="dcard-tag">场景 / HMI</span><span class="dcard-hint">驾驶中可降级</span></div>
+        <div class="hmi-grid">
+          <div class="hmi-copy">
+            <h3>该停的时候，<br>它会停。</h3>
+            <p>停车时，注意脉冲播 2 次后停住；行车时，直接停在第 0 帧，用静态图标替代动效。</p>
+            <ul class="chip-list">
+              <li>不循环</li><li>不抖动</li><li>可静态</li>
+            </ul>
+            <p class="hmi-small">失败动效可去掉抖动段；电量用数值直接定位到帧。</p>
+          </div>
+          <div class="hmi-demo">
+            <div class="hmi-stage" id="hmiStage">
+              <div class="hmi-lottie" id="hmiLottie" aria-hidden="true"></div>
+              <span class="hmi-state" id="hmiState">第 0 帧 · 静态</span>
+            </div>
+            <div class="hmi-controls">
+              <div class="seg" role="group" aria-label="驾驶场景">
+                <button class="seg-btn" type="button" data-hmi="park" aria-pressed="false">停车</button>
+                <button class="seg-btn is-active" type="button" data-hmi="drive" aria-pressed="true">行车</button>
+              </div>
+              <button class="replay-btn" id="hmiReplay" type="button"><svg class="icon" aria-hidden="true"><use href="#i-replay"></use></svg>重播</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dcard dcard-inputs" data-reveal>
+        <div class="dcard-head"><span class="dcard-tag">输入 / INPUTS</span><span class="dcard-hint">命名沿用 Rive 状态机规则</span></div>
+        <div class="inputs-intro">
+          <h3>不是一段视频，<br>是一组可以调用的状态。</h3>
+          <p>买家常问「这个动效我怎么接、什么时候停」。答案写在文件旁边的 <code>manifest.json</code> 里。</p>
+        </div>
+        <div class="input-grid">
+          <div class="input-item">
+            <div class="iv iv-trigger" aria-hidden="true">
+              <span class="iv-btn">tap</span><span class="iv-arrow">→</span>
+              <span class="iv-track"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <h4>Trigger <code>tap</code></h4>
+            <p>按一下，从标记段起点播一次，停住。</p>
+            <span class="iv-examples">点赞 · 成功 · 失败 · 提醒</span>
+          </div>
+          <div class="input-item">
+            <div class="iv iv-boolean" aria-hidden="true">
+              <span class="iv-switch"><i></i></span>
+              <span class="iv-bool"><b>true</b><em>→ to-on</em><b>false</b><em>→ to-off</em></span>
+            </div>
+            <h4>Boolean <code>isOn</code></h4>
+            <p>两态来回切，不跳帧、不重播整个动画。</p>
+            <span class="iv-examples">开关 · 菜单 ↔ 关闭 · 播放 ↔ 暂停</span>
+          </div>
+          <div class="input-item">
+            <div class="iv iv-number" aria-hidden="true">
+              <span class="iv-num">level</span>
+              <span class="iv-slider"><i style="width:60%"></i><b style="left:60%"></b></span>
+              <span class="iv-num-val">60</span>
+            </div>
+            <h4>Number <code>level</code></h4>
+            <p>数值 0–100 直接定位到帧，不播放过程。</p>
+            <span class="iv-examples">充电电量 · 进度 · 音量</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="craft" data-reveal>
+      <div class="craft-head">
+        <p class="eyebrow"><span class="num">CRAFT</span>动效细节</p>
+        <h3>克制，是动效的一部分。</h3>
+      </div>
+      <div class="craft-grid">
+        <div class="craft-item">
+          <div class="craft-visual">
+<svg viewBox="0 0 220 86" class="curve-svg" aria-hidden="true">
+  <path d="M6 80H214M6 80V6" class="curve-axis"/>
+  <path d="M6 80H62M6 80V24" class="curve-axis" opacity=".5"/>
+  <path d="M6 80 C 42 6, 74 6, 214 6" class="curve-line"/>
+  <circle cx="214" cy="6" r="4.5" class="curve-dot"/>
+</svg>
+<code>cubic-bezier(0.16, 1, 0.3, 1)</code></div>
+          <h4>曲线</h4>
+          <p>入场快进慢停；按压缩到 0.97。不用夸张弹簧，不让装饰动画抢走注意力。</p>
+        </div>
+        <div class="craft-item">
+          <div class="craft-big">200–600<small>ms</small></div>
+          <h4>时长</h4>
+          <p>悬停 180–240 ms，区块入场 600–800 ms；一次性提示播完即停，不循环。</p>
+        </div>
+        <div class="craft-item">
+          <div class="craft-big">可中断</div>
+          <h4>连点不排队</h4>
+          <p>每次触发都从标记段起点重播，不等待上一遍结束，也不阻塞下一次操作。</p>
+        </div>
+        <div class="craft-item">
+          <div class="craft-big">Reduce<br>Motion</div>
+          <h4>可降级</h4>
+          <p>检测到「减少动态效果」时直接显示结果帧；重要信息不靠动效单独传达。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-playground" id="playground">
+  <div class="wrap">
+    <header class="section-head split" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="num">03</span>PLAYGROUND</p>
+        <h2 class="display">亲手按一下。</h2>
+      </div>
+      <div class="head-aside">
+        <p class="lead">选一个动效，切主题、调速度、拖帧、触发输入，再复制接入代码或下载当前主题的 JSON。全部在浏览器本地运行。</p>
+      </div>
+    </header>
+
+    <noscript><p class="callout">预览台需要 JavaScript。素材文件仍可在 <a href="pack/manifest.json">manifest.json</a> 与 <a href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack">GitHub 仓库</a> 查看。</p></noscript>
+
+    <div class="studio" data-reveal>
+      <aside class="picker-panel" aria-label="素材选择">
+        <div class="picker-head">
+          <div><span class="panel-kicker">素材库</span><h3>12 个动效</h3></div>
+          <span class="count-pill" id="pickerCount" aria-live="polite">12</span>
+        </div>
+        <div class="filters pg-filters" id="pgFilters" role="group" aria-label="按类别筛选"></div>
+        <div class="picker-grid" id="pickerGrid"></div>
+      </aside>
+
+      <div class="stage-card">
+        <div class="stage-viewport" id="stageViewport">
+          <div class="sv-top">
+            <div class="sv-title"><span class="sv-cat" id="stageCat">点赞</span><h3 id="stageFileName">like-heart.json</h3></div>
+            <div class="sv-meta mono" id="stageMeta">36 帧 · 600 ms</div>
+          </div>
+          <button class="stage-playarea" id="stagePlay" type="button" aria-label="播放当前动效">
+            <span id="stage" aria-hidden="true"></span>
+            <span class="stage-hint" id="stageHint">点按触发 tap</span>
+          </button>
+        </div>
+
+        <div class="studio-controls">
+          <div class="ctl-row ctl-themes">
+            <span class="ctl-label">主题</span>
+            <div class="theme-pills" id="pgThemes" role="group" aria-label="主题色"></div>
+            <label class="switch"><input type="checkbox" id="loop"><span class="switch-track" aria-hidden="true"><i></i></span><span>循环</span></label>
+          </div>
+
+          <div class="ctl-row ctl-sliders">
+            <label class="slider-field"><span>速度</span><input id="spd" type="range" min="0.25" max="2" step="0.25" value="1"><output id="spdO">1×</output></label>
+            <label class="slider-field"><span>帧</span><input id="scrub" type="range" min="0" max="35" step="1" value="0"><output id="frO">0 / 36</output></label>
+          </div>
+
+          <div class="ctl-row ctl-inputs">
+            <div class="inputs" id="inputs" aria-label="交互输入"></div>
+            <p class="hmi-note" id="hmiNote"></p>
+          </div>
+
+          <div class="ctl-row ctl-actions">
+            <div class="actions-left">
+              <button class="btn btn-primary btn-sm" id="dl" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>下载 JSON <span class="btn-sub">当前主题</span></button>
+              <a class="btn btn-ghost btn-sm" href="pack/manifest.json" download>manifest.json</a>
+              <a class="btn btn-ghost btn-sm" href="pack/recolor.js" download>recolor.js</a>
+            </div>
+            <span class="size-note mono" id="sizeNote"></span>
+          </div>
+
+          <div class="code-card">
+            <div class="code-head">
+              <div class="code-tabs" role="group" aria-label="接入代码">
+                <button class="code-tab is-active" type="button" data-code="web" aria-pressed="true">Web</button>
+                <button class="code-tab" type="button" data-code="react" aria-pressed="false">React</button>
+                <button class="code-tab" type="button" data-code="mp" aria-pressed="false">微信小程序</button>
+              </div>
+              <button class="copy-btn" id="copy" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制</span></button>
+            </div>
+            <pre tabindex="0" aria-label="接入代码"><code id="snippet"></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="studio-footnote">小程序示例未在微信开发者工具中实测；本包不含 Rive 的 <code>.riv</code> 文件。 <a href="#evidence">查看质检数据 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a></p>
+  </div>
+</section>
+
+
+<section class="section section-evidence" id="evidence">
+  <div class="wrap">
+    <header class="section-head split" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="num">04</span>VERIFIED, NOT VIBES</p>
+        <h2 class="display">不是渲染图，<br>是跑过的数据。</h2>
+      </div>
+      <div class="head-aside">
+        <p class="lead">文件能不能播、颜色对不对、会不会只在一个播放器里正常——三道质检公开在 <code>trials/</code>，任何人都能复跑。</p>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <article class="kpi" data-reveal><b class="kpi-num">12<span> / 12</span></b><h3>通过 schema</h3><p>lottie-spec 1.0.1 · Ajv 8.20.0</p></article>
+      <article class="kpi" data-reveal style="--d:.05s"><b class="kpi-num">0.980</b><h3>最低轮廓 IoU</h3><p>lottie-web × rlottie · 平均 0.995</p></article>
+      <article class="kpi" data-reveal style="--d:.10s"><b class="kpi-num">9<span> / 9</span></b><h3>标记段读回准确</h3><p>停在预期帧 ±1 · 帧数一致 12/12</p></article>
+      <article class="kpi" data-reveal style="--d:.15s"><b class="kpi-num">0</b><h3>浏览器页面错误</h3><p>lottie-web 5.13.0 · 逐帧有变化 12/12</p></article>
+    </div>
+
+    <ol class="pipeline" data-reveal aria-label="质检流程">
+      <li><span class="pl-no">01</span><div><b>确定性生成</b><p><code>pack-gen.mjs</code> 从 token 生成</p></div></li>
+      <li><span class="pl-no">02</span><div><b>Schema</b><p>lottie-spec 1.0.1 · 12/12 通过</p></div></li>
+      <li><span class="pl-no">03</span><div><b>双渲染器</b><p>lottie-web × rlottie · IoU ≥ 0.980</p></div></li>
+      <li><span class="pl-no">04</span><div><b>浏览器读回</b><p>帧数 · 标记段 · 主题颜色</p></div></li>
+      <li><span class="pl-no">05</span><div><b>打包交付</b><p>JSON · manifest · .lottie</p></div></li>
+    </ol>
+
+    <div class="evidence-grid">
+      <article class="evidence-card" data-reveal>
+        <div class="ec-head"><div><span class="dcard-tag">双渲染器对照</span><h3>同一份 JSON，两套独立渲染器。</h3></div><span class="pill pill-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>12 / 12 通过</span></div>
+        <p class="ec-sub">lottie-web 与 rlottie 的中间帧轮廓重合度（IoU），刻度 0.95–1.00。最低 0.980，平均 0.995。</p>
+        <div class="iou-grid"><div class="iou-row" title="load-dots · IoU 0.995"><span class="iou-name">三点跳动</span><span class="iou-track"><i style="width:90.0%"></i></span><b class="iou-val">0.995</b></div><div class="iou-row" title="load-ring · IoU 0.988"><span class="iou-name">伸缩圆环</span><span class="iou-track"><i style="width:76.0%"></i></span><b class="iou-val">0.988</b></div><div class="iou-row" title="success-check · IoU 0.999"><span class="iou-name">对勾完成</span><span class="iou-track"><i style="width:98.0%"></i></span><b class="iou-val">0.999</b></div><div class="iou-row" title="error-cross · IoU 0.992"><span class="iou-name">叉号抖动</span><span class="iou-track"><i style="width:84.0%"></i></span><b class="iou-val">0.992</b></div><div class="iou-row" title="empty-box · IoU 0.998"><span class="iou-name">空盒子</span><span class="iou-track"><i style="width:96.0%"></i></span><b class="iou-val">0.998</b></div><div class="iou-row" title="toggle-switch · IoU 0.999"><span class="iou-name">开关</span><span class="iou-track"><i style="width:98.0%"></i></span><b class="iou-val">0.999</b></div><div class="iou-row" title="like-heart · IoU 0.992"><span class="iou-name">点赞爆开</span><span class="iou-track"><i style="width:84.0%"></i></span><b class="iou-val">0.992</b></div><div class="iou-row" title="icon-menu-close · IoU 0.997"><span class="iou-name">菜单变关闭</span><span class="iou-track"><i style="width:94.0%"></i></span><b class="iou-val">0.997</b></div><div class="iou-row" title="icon-play-pause · IoU 1.000"><span class="iou-name">播放变暂停</span><span class="iou-track"><i style="width:100.0%"></i></span><b class="iou-val">1.000</b></div><div class="iou-row" title="hmi-attention · IoU 0.980"><span class="iou-name">注意脉冲</span><span class="iou-track"><i style="width:60.0%"></i></span><b class="iou-val">0.980</b></div><div class="iou-row" title="hmi-voice · IoU 0.999"><span class="iou-name">语音聆听</span><span class="iou-track"><i style="width:98.0%"></i></span><b class="iou-val">0.999</b></div><div class="iou-row" title="hmi-charge-level · IoU 0.996"><span class="iou-name">充电电量</span><span class="iou-track"><i style="width:92.0%"></i></span><b class="iou-val">0.996</b></div></div>
+      </article>
+
+      <article class="evidence-card" data-reveal style="--d:.06s">
+        <div class="ec-head"><div><span class="dcard-tag">同屏压力测试</span><h3>240 个一起播，仍然是约 60 fps。</h3></div><span class="pill pill-neutral">无头 Chrome · 单次</span></div>
+        <p class="ec-sub">实例从 12 增到 240 的帧率与初始化耗时。帧率上限受无头模式影响，只看相对变化。</p>
+        <div class="table-scroll" role="region" aria-label="同屏实例压力测试数据" tabindex="0">
+          <table class="data-table stress-table">
+            <thead><tr><th scope="col">实例</th><th scope="col"><i class="leg leg-blue"></i>SVG</th><th scope="col"><i class="leg leg-pink"></i>Canvas</th><th scope="col">长任务</th></tr></thead>
+            <tbody><tr><th scope="row">12 个</th><td>60.2 fps<small>25.5 ms 初始化</small></td><td>60.2 fps<small>31.5 ms 初始化</small></td><td>0 / 0</td></tr><tr><th scope="row">48 个</th><td>60.2 fps<small>51.8 ms 初始化</small></td><td>60.0 fps<small>73.8 ms 初始化</small></td><td>0 / 0</td></tr><tr><th scope="row">120 个</th><td>60.2 fps<small>86.0 ms 初始化</small></td><td>60.1 fps<small>121.9 ms 初始化</small></td><td>0 / 0</td></tr><tr class="is-max"><th scope="row">240 个</th><td>59.7 fps<small>185.2 ms 初始化</small></td><td>60.3 fps<small>234.4 ms 初始化</small></td><td>0 / 1</td></tr></tbody>
+          </table>
+        </div>
+        <p class="ec-foot">240 个实例初始化：SVG 185.2 ms · Canvas 234.4 ms。数据来自 <a href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/blob/main/trials/t6_out.json" target="_blank" rel="noopener">t6_out.json</a>。</p>
+      </article>
+    </div>
+
+    <details class="prose-details" data-reveal>
+      <summary>复跑质检与原始数据 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></summary>
+      <div class="details-body">
+        <p>12 个素材、3 份核心检查（schema、双渲染器、浏览器读回）都在仓库里；命令在 <code>trials/</code> 下，依赖 Node 与 Python 3.11。</p>
+        <pre><code>cd trials
+node t1_lottie_web.mjs      # 浏览器读回：帧数、标记段、颜色
+python t3_rlottie.py        # 第二渲染器 + GIF 体积
+node t5_lottie_spec.mjs     # lottie-spec 1.0.1 schema</code></pre>
+        <div class="link-row">
+          <a class="text-link" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/blob/main/trials/t1_out.json" target="_blank" rel="noopener">t1_out.json <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <a class="text-link" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/blob/main/trials/t3_out.json" target="_blank" rel="noopener">t3_out.json <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <a class="text-link" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/blob/main/trials/t5_out.json" target="_blank" rel="noopener">t5_out.json <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <a class="text-link" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/tree/main/trials" target="_blank" rel="noopener">全部 trials/ <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<section class="section section-global" id="global">
+  <div class="wrap">
+    <header class="section-head split" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="num">05</span>WORLDWIDE CONTEXT</p>
+        <h2 class="display">同一个问题，<br>世界怎么做？</h2>
+      </div>
+      <div class="head-aside">
+        <p class="lead">海外生态把动效拆成三层：<b>素材</b>、<b>运行时</b>、<b>规范</b>。本包站在素材与运行时之间：开源 Lottie 文件，加上状态机式的输入命名与可复跑的质检。</p>
+      </div>
+    </header>
+
+    <div class="global-grid">
+      
+        <article class="global-card" data-reveal style="--d:0.00s">
+          <div class="gc-top">
+            <span class="gc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="3.5"/></svg></span>
+            <span class="gc-tag">素材平台 / 运行时</span>
+          </div>
+          <span class="gc-org">LottieFiles</span>
+          <h3>把动效做成一条完整链路</h3>
+          <p>素材库、Lottie Creator 与 dotLottie 运行时放在一起。海外开发者找动效、改动效、接动效，往往从这一站开始。</p>
+          <p class="gc-borrow"><span>借走的</span>预览必须即时、可换色、能直接下载——不用先读文档。</p>
+          <a class="text-link" href="https://lottiefiles.com/" target="_blank" rel="noopener">lottiefiles.com <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </article>
+        <article class="global-card" data-reveal style="--d:0.05s">
+          <div class="gc-top">
+            <span class="gc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11l9-4M7.5 13l9 4"/></svg></span>
+            <span class="gc-tag">交互运行时</span>
+          </div>
+          <span class="gc-org">Rive</span>
+          <h3>把交互写进文件里</h3>
+          <p>状态机、输入与实时渲染是核心。.riv 文件在 Rive 编辑器里制作，运行时负责把输入映射到状态切换。</p>
+          <p class="gc-borrow"><span>借走的</span>输入按 Trigger / Boolean / Number 命名；本包用 Lottie 标记段实现同样的调用方式。</p>
+          <a class="text-link" href="https://rive.app/" target="_blank" rel="noopener">rive.app <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </article>
+        <article class="global-card" data-reveal style="--d:0.10s">
+          <div class="gc-top">
+            <span class="gc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h18M3 19V4"/><path d="M3 19C8 4 12 4 21 4"/></svg></span>
+            <span class="gc-tag">设计规范</span>
+          </div>
+          <span class="gc-org">Apple HIG · Motion</span>
+          <h3>动效为反馈服务</h3>
+          <p>有目的、短而准、可取消，并尊重系统的「减少动态效果」。动效不是装饰层，而是反馈的一部分。</p>
+          <p class="gc-borrow"><span>借走的</span>一次性提示播完即停；开启 Reduce Motion 时直接给结果帧，不拿动效炫技。</p>
+          <a class="text-link" href="https://developer.apple.com/design/human-interface-guidelines/motion" target="_blank" rel="noopener">developer.apple.com <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </article>
+        <article class="global-card" data-reveal style="--d:0.15s">
+          <div class="gc-top">
+            <span class="gc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M13 17h8M17 13v8"/></svg></span>
+            <span class="gc-tag">设计系统</span>
+          </div>
+          <span class="gc-org">Material 3 / Fluent 2</span>
+          <h3>把节奏写成 token</h3>
+          <p>用时长、缓动与层级 token 规范组件行为，让设计稿、代码与验收说同一种语言。</p>
+          <p class="gc-borrow"><span>借走的</span>fast 120 / base 200 / slow 320 ms，直接来自方向 08 的 motion token。</p>
+          <a class="text-link" href="https://m3.material.io/styles/motion/overview" target="_blank" rel="noopener">m3.material.io <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </article>
+    </div>
+
+    <div class="compare-card" data-reveal>
+      <div class="compare-head">
+        <div><span class="dcard-tag">定位对照</span><h3>一张表看清它站在哪里。</h3></div>
+        <p>对比是定性定位；Rive 与 GIF 没有做同内容实测，因此不比较具体倍数。</p>
+      </div>
+      <div class="table-scroll" role="region" aria-label="动效方案对比" tabindex="0">
+        <table class="compare-table">
+          <thead><tr><th scope="col"></th><th scope="col" class="is-us"><span class="us-badge">本包</span>Motion Pack 12</th><th scope="col">普通 Lottie</th><th scope="col">Rive</th><th scope="col">GIF</th></tr></thead>
+          <tbody><tr><th scope="row">输入控制</th><td class="is-us">触发 / 布尔 / 数值 + 标记段</td><td>需要自己封装 playSegments</td><td>原生状态机与输入</td><td>无</td></tr><tr><th scope="row">换色</th><td class="is-us">4 套主题 + recolor.js</td><td>改 JSON 色值或重新导出</td><td>编辑器与运行时支持</td><td>重新导出</td></tr><tr><th scope="row">体积（同内容）</th><td class="is-us">5,669 B（gzip）</td><td>约 5.7 KB（同原始 JSON）</td><td>未做同内容实测</td><td>466,612 B（120px GIF）</td></tr><tr><th scope="row">接入</th><td class="is-us">Web / React / 小程序示例；多端可直接播 JSON</td><td>播放器覆盖各端</td><td>官方 Web / iOS / Android 运行时</td><td>几乎所有环境</td></tr><tr><th scope="row">交互逻辑</th><td class="is-us">标记段 + manifest 约定</td><td>写在业务代码里</td><td>内置在文件里</td><td>无</td></tr><tr><th scope="row">制作</th><td class="is-us">代码生成，脚本可查</td><td>AE / Figma / Lottie Creator 等</td><td>Rive 编辑器（闭源）</td><td>任意动效工具</td></tr><tr><th scope="row">质检</th><td class="is-us">schema + 双渲染器 + 浏览器读回，公开可复跑</td><td>取决于素材作者</td><td>编辑器预览与人工验收</td><td>无</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="subhead" id="github20" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="num">05.B</span>GITHUB FIELD STUDY · 20</p>
+        <h3 class="display display-sm">20 个关键项目，<br>按对交付的用处排序。</h3>
+      </div>
+      <div class="head-aside">
+        <p class="sub-lead">2026-12-17 核验 · 每个项目取默认分支最新 commit · 7 个本机实测。</p>
+        <div class="score-legend" aria-label="评分图例">
+          <span><i class="lg-fit"></i>适配 40</span><span><i class="lg-collab"></i>协同 30</span><span><i class="lg-track"></i>追踪 20</span><span><i class="lg-maint"></i>维护 10</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trial-grid">
+      <article class="trial-card" data-reveal>
+        <div class="tc-top"><span class="pill pill-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>本机实测</span><span class="tc-tool">dotlottie-web 0.84.0 · dotlottie-js 1.10.0</span></div>
+        <h3>dotLottie 状态机</h3>
+        <b class="tc-big">100<small>ms 加载</small></b>
+        <ul class="tc-list">
+          <li><code>isOn = true</code> → 状态 on，停在第 12 帧</li>
+          <li><code>isOn = false</code> → 状态 off，停在第 24 帧；点击切换成功</li>
+          <li>主题切到夜间：心形像素 (255, 79, 154) → (255, 181, 71)</li>
+          <li>开关 + 点赞 7,042 B → 打包 .lottie 后 2,106 B</li>
+        </ul>
+      </article>
+      <article class="trial-card" data-reveal style="--d:.06s">
+        <div class="tc-top"><span class="pill pill-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>本机实测</span><span class="tc-tool">lottie-web 5.13.0</span></div>
+        <h3>浏览器读回</h3>
+        <b class="tc-big">12<small> / 12 帧数一致</small></b>
+        <ul class="tc-list">
+          <li>逐帧画面有变化 12 / 12</li>
+          <li>标记段 9 / 9 停在预期帧 ±1</li>
+          <li>夜间主题颜色读回正确</li>
+          <li>页面错误 0</li>
+        </ul>
+      </article>
+      <article class="trial-card" data-reveal style="--d:.12s">
+        <div class="tc-top"><span class="pill pill-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>本机实测</span><span class="tc-tool">lottie-spec 1.0.1 · Ajv 8.20.0</span></div>
+        <h3>Schema 校验</h3>
+        <b class="tc-big">12<small> / 12 通过</small></b>
+        <ul class="tc-list">
+          <li>schema 编译 106.5 ms</li>
+          <li>反向对照拒绝 2 / 3</li>
+          <li>「图层 ty 改成字符串」未被拒：schema 对未知图层宽松</li>
+          <li>所以还要配合双渲染器与浏览器读回</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="repo-list" data-reveal>
+      
+        <details class="repo-item">
+          <summary>
+            <span class="repo-rank">01</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">LottieFiles /</span> <b>dotlottie-web</b><span class="pill pill-ok">实测通过</span></span>
+              <span class="repo-mech">Rust + WASM 播放器；.lottie 文件里可以带状态机（输入 → 守卫 → 播放段）和主题</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 36/40 · 协同 28/30 · 追踪 15/20 · 维护 9/10">
+              <i class="rb-fit" style="flex:36"></i><i class="rb-collab" style="flex:28"></i><i class="rb-track" style="flex:15"></i><i class="rb-maint" style="flex:9"></i>
+            </span>
+            <span class="repo-score">88<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>把「开关 / 点赞」这类交互写成状态机：布尔输入 isOn 切换 to-on / to-off 两个标记段；主题系列包一个文件带多套配色</p></div>
+            <div><h4>证据</h4><p>t2：加载 100 ms；isOn=true → 状态 on、停在第 12 帧；false → off、第 24 帧；模拟点击切换成功；主题 night 让心形像素从 (255,79,154) 变为 (255,181,71)</p></div>
+            <div><h4>位置与调度</h4><p>制作：dotlottie-js 打包 / 打包：.lottie（zip）含 manifest、主题、状态机 / 播放：WASM 渲染到 canvas / 回读：当前状态、当前帧、输入值</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/LottieFiles/dotlottie-web" target="_blank" rel="noopener">LottieFiles/dotlottie-web <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/2927c8de5b9cc2478bc577a5a36ffd6beaf1f32c" target="_blank" rel="noopener">commit 2927c8d · 2026-12-15 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>cd trials &amp;&amp; node t2a_dotlottie_pack.mjs &amp;&amp; (python3 -m http.server 8812 --bind 127.0.0.1 &amp;) &amp;&amp; node t2b_dotlottie_web.mjs</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item">
+          <summary>
+            <span class="repo-rank">02</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">airbnb /</span> <b>lottie-web</b><span class="pill pill-ok">实测通过</span></span>
+              <span class="repo-mech">解析 After Effects 导出的 JSON，用 SVG / Canvas / HTML 渲染；支持 playSegments、goToAndStop</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 37/40 · 协同 25/30 · 追踪 13/20 · 维护 7/10">
+              <i class="rb-fit" style="flex:37"></i><i class="rb-collab" style="flex:25"></i><i class="rb-track" style="flex:13"></i><i class="rb-maint" style="flex:7"></i>
+            </span>
+            <span class="repo-score">82<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>预览台直接用它播放；用标记段模拟交互输入；recolor.js 只改 JSON 里的颜色，不改播放器</p></div>
+            <div><h4>证据</h4><p>t1：12/12 帧数与清单一致，12/12 逐帧画面有变化，9/9 标记段停在预期帧 ±1，夜间主题颜色读回正确，页面错误 0。最近一次提交是 2024-11，维护分扣分</p></div>
+            <div><h4>位置与调度</h4><p>制作：代码生成 JSON / 打包：单个 .json / 播放：svg 或 canvas / 回读：totalFrames、markers、currentFrame</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/airbnb/lottie-web" target="_blank" rel="noopener">airbnb/lottie-web <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/bede03d25d232826e0c9dca1733d542d8a7754fb" target="_blank" rel="noopener">commit bede03d · 2024-11-19 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>cd trials &amp;&amp; node t1_lottie_web.mjs</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item">
+          <summary>
+            <span class="repo-rank">03</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">lottie /</span> <b>lottie-spec</b><span class="pill pill-ok">实测通过</span></span>
+              <span class="repo-mech">Lottie 格式的社区规范（1.0.1）和官方 JSON Schema</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 33/40 · 协同 22/30 · 追踪 17/20 · 维护 7/10">
+              <i class="rb-fit" style="flex:33"></i><i class="rb-collab" style="flex:22"></i><i class="rb-track" style="flex:17"></i><i class="rb-maint" style="flex:7"></i>
+            </span>
+            <span class="repo-score">79<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>上架前用 schema 校验每个文件，作为素材包质检的第一关</p></div>
+            <div><h4>证据</h4><p>t5：12/12 通过。反向对照改坏 3 份，拒绝了 2 份；把图层 ty 改成字符串没有被拒（规范对未知图层宽松），所以还要配合 t3 的渲染对照</p></div>
+            <div><h4>位置与调度</h4><p>制作：按规范子集写 JSON / 打包：— / 播放：多播放器一致的基础 / 回读：Ajv 校验报告</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/lottie/lottie-spec" target="_blank" rel="noopener">lottie/lottie-spec <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/4b55957472f8718e34e9c1298f0e8f021b6c597f" target="_blank" rel="noopener">commit 4b55957 · 2026-05-29 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>cd trials &amp;&amp; curl -sSLo lottie.schema.1.0.1.json https://lottie.github.io/lottie-spec/1.0.1/lottie.schema.json &amp;&amp; node t5_lottie_spec.mjs</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item">
+          <summary>
+            <span class="repo-rank">04</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">Samsung /</span> <b>rlottie</b><span class="pill pill-ok">实测通过</span></span>
+              <span class="repo-mech">Samsung 的 C++ 独立 Lottie 渲染器，与 lottie-web 完全不同的实现</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 30/40 · 协同 24/30 · 追踪 15/20 · 维护 7/10">
+              <i class="rb-fit" style="flex:30"></i><i class="rb-collab" style="flex:24"></i><i class="rb-track" style="flex:15"></i><i class="rb-maint" style="flex:7"></i>
+            </span>
+            <span class="repo-score">76<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>用第二个渲染器做轮廓对照，找出只在某一个播放器里正常的效果</p></div>
+            <div><h4>证据</h4><p>t3（经 rlottie-python 调用）：与 lottie-web 中间帧轮廓 IoU 最低 0.980、平均 0.995；rlottie 的总帧数含尾帧（61 对 60）</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：— / 播放：C++ 光栅化 / 回读：逐帧位图</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/Samsung/rlottie" target="_blank" rel="noopener">Samsung/rlottie <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/ea06d2f29ba01b8d06c00a838d107f5e484ae59b" target="_blank" rel="noopener">commit ea06d2f · 2026-09-23 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>cd trials &amp;&amp; uv venv -p 3.11 venv311 &amp;&amp; VIRTUAL_ENV=venv311 uv pip install rlottie-python pillow &amp;&amp; venv311/bin/python t3_rlottie.py</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item">
+          <summary>
+            <span class="repo-rank">05</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">rive-app /</span> <b>rive-wasm</b><span class="pill pill-ok">实测通过</span></span>
+              <span class="repo-mech">Rive 的 Web 运行时：画板 + 状态机 + 输入（Number / Boolean / Trigger）</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 30/40 · 协同 26/30 · 追踪 10/20 · 维护 9/10">
+              <i class="rb-fit" style="flex:30"></i><i class="rb-collab" style="flex:26"></i><i class="rb-track" style="flex:10"></i><i class="rb-maint" style="flex:9"></i>
+            </span>
+            <span class="repo-score">75<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>状态机输入的命名规则：trigger 用动词，boolean 用 is 前缀，number 写明范围；本包的标记段按同样的规则命名</p></div>
+            <div><h4>证据</h4><p>t4：官方文档示例 vehicles.riv 加载 127 ms，读回画板 Truck、状态机 bumpy、Trigger 输入 bump 并触发成功。自制 .riv 需要 Rive 编辑器，本包没有做（这部分实测受限）</p></div>
+            <div><h4>位置与调度</h4><p>制作：Rive 编辑器（闭源） / 打包：.riv 二进制 / 播放：WASM 渲染到 canvas / 回读：stateMachineInputs</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/rive-app/rive-wasm" target="_blank" rel="noopener">rive-app/rive-wasm <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/ae853c49a1db50de77f1b4fe34bf54aa630680bf" target="_blank" rel="noopener">commit ae853c4 · 2026-12-17 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>cd trials &amp;&amp; curl -sSLo out/vehicles.riv https://cdn.rive.app/animations/vehicles.riv &amp;&amp; node t4_rive_runtime.mjs</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item">
+          <summary>
+            <span class="repo-rank">06</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">dotlottie /</span> <b>dotlottie-js</b><span class="pill pill-ok">实测通过</span></span>
+              <span class="repo-mech">生成和读取 .lottie：动画、主题、状态机、图片打进一个 zip</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 31/40 · 协同 25/30 · 追踪 12/20 · 维护 7/10">
+              <i class="rb-fit" style="flex:31"></i><i class="rb-collab" style="flex:25"></i><i class="rb-track" style="flex:12"></i><i class="rb-maint" style="flex:7"></i>
+            </span>
+            <span class="repo-score">75<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>主题系列包用 .lottie 交付；打包前用库自带的 schema 校验状态机</p></div>
+            <div><h4>证据</h4><p>t2a：状态机与主题 schema 校验通过；2 个动画 JSON 共 7,042 字节，打包后 2,106 字节</p></div>
+            <div><h4>位置与调度</h4><p>制作：Node 脚本 / 打包：zip + manifest / 播放：交给 dotlottie-web / 回读：valibot schema 校验</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/dotlottie/dotlottie-js" target="_blank" rel="noopener">dotlottie/dotlottie-js <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/3fac37ba63f8e0c800b91083aeb9cc5d26246aa2" target="_blank" rel="noopener">commit 3fac37b · 2026-11-11 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>cd trials &amp;&amp; node t2a_dotlottie_pack.mjs</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">07</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">rive-app /</span> <b>rive-runtime</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">C++ 底层运行时与渲染器，各端 Rive 运行时共用</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 26/40 · 协同 24/30 · 追踪 10/20 · 维护 9/10">
+              <i class="rb-fit" style="flex:26"></i><i class="rb-collab" style="flex:24"></i><i class="rb-track" style="flex:10"></i><i class="rb-maint" style="flex:9"></i>
+            </span>
+            <span class="repo-score">69<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>理解 .riv 为什么各端表现一致；车机原生集成时的参考</p></div>
+            <div><h4>证据</h4><p>README 与源码可见；未编译</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：.riv / 播放：C++ 渲染 / 回读：—</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/rive-app/rive-runtime" target="_blank" rel="noopener">rive-app/rive-runtime <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/92bc521ce33f1be882ba7948caffb742af160299" target="_blank" rel="noopener">commit 92bc521 · 2026-12-17 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>git clone --depth 1 https://github.com/rive-app/rive-runtime</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">08</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">LottieFiles /</span> <b>dotlottie-rs</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">Rust 播放器核心，供 Web / iOS / Android 绑定，状态机逻辑在核心层</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 25/40 · 协同 24/30 · 追踪 10/20 · 维护 9/10">
+              <i class="rb-fit" style="flex:25"></i><i class="rb-collab" style="flex:24"></i><i class="rb-track" style="flex:10"></i><i class="rb-maint" style="flex:9"></i>
+            </span>
+            <span class="repo-score">68<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>交互逻辑放在格式里，而不是写在每个端的业务代码里</p></div>
+            <div><h4>证据</h4><p>源码可见；dotlottie-web 的 WASM 由它编译而来（据仓库说明，未逐行核验）</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：.lottie / 播放：Rust 核心 / 回读：状态机事件</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/LottieFiles/dotlottie-rs" target="_blank" rel="noopener">LottieFiles/dotlottie-rs <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/d54ce8b480b2bd5a51de45b05d800e2dd75219cb" target="_blank" rel="noopener">commit d54ce8b · 2026-12-17 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>git clone --depth 1 https://github.com/LottieFiles/dotlottie-rs</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">09</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">thorvg /</span> <b>thorvg</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">C++ 矢量图形引擎，支持 SVG 与 Lottie，可用于嵌入式</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 25/40 · 协同 22/30 · 追踪 10/20 · 维护 9/10">
+              <i class="rb-fit" style="flex:25"></i><i class="rb-collab" style="flex:22"></i><i class="rb-track" style="flex:10"></i><i class="rb-maint" style="flex:9"></i>
+            </span>
+            <span class="repo-score">66<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>车机、嵌入式屏幕上轻量播放 Lottie 的候选（推断）</p></div>
+            <div><h4>证据</h4><p>源码与 README 可见；未编译</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：— / 播放：CPU / GL / WebGPU / 回读：—</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/thorvg/thorvg" target="_blank" rel="noopener">thorvg/thorvg <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/dee30dfdc929b96be4747e7c8a937bbb84c935d8" target="_blank" rel="noopener">commit dee30df · 2026-12-17 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>git clone --depth 1 https://github.com/thorvg/thorvg</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">10</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">airbnb /</span> <b>lottie-android</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">Android 原生 Lottie 渲染</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 27/40 · 协同 20/30 · 追踪 9/20 · 维护 9/10">
+              <i class="rb-fit" style="flex:27"></i><i class="rb-collab" style="flex:20"></i><i class="rb-track" style="flex:9"></i><i class="rb-maint" style="flex:9"></i>
+            </span>
+            <span class="repo-score">65<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>安卓接入示例与性能说明</p></div>
+            <div><h4>证据</h4><p>源码与文档可见；未在真机运行</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：JSON / 播放：原生 / 回读：—</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/airbnb/lottie-android" target="_blank" rel="noopener">airbnb/lottie-android <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/05ea92e90381eb8a8ae06855ea2b74f322bebbec" target="_blank" rel="noopener">commit 05ea92e · 2026-02-16 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>implementation &#x27;com.airbnb.android:lottie:&lt;版本&gt;&#x27;</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">11</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">airbnb /</span> <b>lottie-ios</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">iOS 原生 Lottie 渲染（含 Core Animation 引擎）</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 27/40 · 协同 20/30 · 追踪 9/20 · 维护 9/10">
+              <i class="rb-fit" style="flex:27"></i><i class="rb-collab" style="flex:20"></i><i class="rb-track" style="flex:9"></i><i class="rb-maint" style="flex:9"></i>
+            </span>
+            <span class="repo-score">65<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>iOS 接入示例</p></div>
+            <div><h4>证据</h4><p>源码与文档可见；未在真机运行</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：JSON / 播放：原生 / 回读：—</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/airbnb/lottie-ios" target="_blank" rel="noopener">airbnb/lottie-ios <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/db28ed7a259e7044a44d0c50cd06df1e375eb952" target="_blank" rel="noopener">commit db28ed7 · 2026-12-17 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>Swift Package：https://github.com/airbnb/lottie-ios</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">12</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">wechat-miniprogram /</span> <b>lottie-miniprogram</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">微信小程序版 lottie，基于 canvas 2d</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 32/40 · 协同 22/30 · 追踪 6/20 · 维护 5/10">
+              <i class="rb-fit" style="flex:32"></i><i class="rb-collab" style="flex:22"></i><i class="rb-track" style="flex:6"></i><i class="rb-maint" style="flex:5"></i>
+            </span>
+            <span class="repo-score">65<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>小程序接入示例：canvas type=&quot;2d&quot; + lottie.setup(canvas)</p></div>
+            <div><h4>证据</h4><p>源码与 README 可见；最近提交 2024-01；需在微信开发者工具里实测（未做）</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：JSON / 播放：小程序 canvas / 回读：—</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/wechat-miniprogram/lottie-miniprogram" target="_blank" rel="noopener">wechat-miniprogram/lottie-miniprogram <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/49066a6479d710b5863754613a518c65487912db" target="_blank" rel="noopener">commit 49066a6 · 2024-01-05 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>npm i lottie-miniprogram（需在微信开发者工具中运行）</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">13</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">lottie-react-native /</span> <b>lottie-react-native</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">React Native 封装，底层调用原生 Lottie</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 26/40 · 协同 20/30 · 追踪 8/20 · 维护 9/10">
+              <i class="rb-fit" style="flex:26"></i><i class="rb-collab" style="flex:20"></i><i class="rb-track" style="flex:8"></i><i class="rb-maint" style="flex:9"></i>
+            </span>
+            <span class="repo-score">63<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>RN 接入示例</p></div>
+            <div><h4>证据</h4><p>源码与文档可见；未运行</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：JSON / 播放：原生 / 回读：—</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/lottie-react-native/lottie-react-native" target="_blank" rel="noopener">lottie-react-native/lottie-react-native <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/5288b64e8e62c56cab066029664c607ba6482c5e" target="_blank" rel="noopener">commit 5288b64 · 2026-12-08 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>npm i lottie-react-native</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">14</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">rive-app /</span> <b>rive-react</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">React 版 Rive 运行时，useRive / useStateMachineInput</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 25/40 · 协同 20/30 · 追踪 8/20 · 维护 9/10">
+              <i class="rb-fit" style="flex:25"></i><i class="rb-collab" style="flex:20"></i><i class="rb-track" style="flex:8"></i><i class="rb-maint" style="flex:9"></i>
+            </span>
+            <span class="repo-score">62<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>如果日后加 Rive 版本，React 接入示例按这个写</p></div>
+            <div><h4>证据</h4><p>源码与文档可见；未运行</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：.riv / 播放：React 组件 / 回读：输入钩子</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/rive-app/rive-react" target="_blank" rel="noopener">rive-app/rive-react <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/658ea628ec0e0305e9f6c53554f26456d9443690" target="_blank" rel="noopener">commit 658ea62 · 2026-12-15 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>npm i @rive-app/react-canvas</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">15</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">LottieFiles /</span> <b>relottie</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">unified 风格的 Lottie 处理器：解析成语法树，用插件改写</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 24/40 · 协同 18/30 · 追踪 12/20 · 维护 8/10">
+              <i class="rb-fit" style="flex:24"></i><i class="rb-collab" style="flex:18"></i><i class="rb-track" style="flex:12"></i><i class="rb-maint" style="flex:8"></i>
+            </span>
+            <span class="repo-score">62<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>批量换色、压缩可写成插件；本站 recolor.js 是不依赖它的简化版</p></div>
+            <div><h4>证据</h4><p>源码可见；未运行</p></div>
+            <div><h4>位置与调度</h4><p>制作：插件改写 / 打包：— / 播放：— / 回读：语法树</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/LottieFiles/relottie" target="_blank" rel="noopener">LottieFiles/relottie <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/7e45205cbca6bc30f3de44309aea743a58e31446" target="_blank" rel="noopener">commit 7e45205 · 2026-12-15 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>npm i @lottiefiles/relottie</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">16</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">Gamote /</span> <b>lottie-react</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">React 组件与 useLottie 钩子</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 26/40 · 协同 19/30 · 追踪 7/20 · 维护 8/10">
+              <i class="rb-fit" style="flex:26"></i><i class="rb-collab" style="flex:19"></i><i class="rb-track" style="flex:7"></i><i class="rb-maint" style="flex:8"></i>
+            </span>
+            <span class="repo-score">60<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>React 接入示例</p></div>
+            <div><h4>证据</h4><p>源码与文档可见；未运行</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：JSON / 播放：lottie-web / 回读：ref 控制</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/Gamote/lottie-react" target="_blank" rel="noopener">Gamote/lottie-react <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/4205a49678c91540a5ef7e803bf11d3c724752b1" target="_blank" rel="noopener">commit 4205a49 · 2026-09-08 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>npm i lottie-react</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">17</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">diffusionstudio /</span> <b>lottie</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">让编程代理（Claude Code / Codex）生成 Lottie 的技能包</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 24/40 · 协同 16/30 · 追踪 8/20 · 维护 8/10">
+              <i class="rb-fit" style="flex:24"></i><i class="rb-collab" style="flex:16"></i><i class="rb-track" style="flex:8"></i><i class="rb-maint" style="flex:8"></i>
+            </span>
+            <span class="repo-score">56<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>说明 AI 生成 Lottie 的门槛正在降低：素材包靠的是质检、状态设计和授权说明，不是数量</p></div>
+            <div><h4>证据</h4><p>README 可见；未运行，不用于本包制作</p></div>
+            <div><h4>位置与调度</h4><p>制作：AI 代理写 JSON / 打包：— / 播放：— / 回读：—</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/diffusionstudio/lottie" target="_blank" rel="noopener">diffusionstudio/lottie <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/3c72912fad543897f90045ed4d355813837927fc" target="_blank" rel="noopener">commit 3c72912 · 2026-07-25 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>git clone --depth 1 https://github.com/diffusionstudio/lottie</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">18</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">xvrh /</span> <b>lottie-flutter</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">纯 Dart 的 Lottie 渲染</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 22/40 · 协同 18/30 · 追踪 7/20 · 维护 9/10">
+              <i class="rb-fit" style="flex:22"></i><i class="rb-collab" style="flex:18"></i><i class="rb-track" style="flex:7"></i><i class="rb-maint" style="flex:9"></i>
+            </span>
+            <span class="repo-score">56<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>Flutter 接入示例</p></div>
+            <div><h4>证据</h4><p>源码与文档可见；未运行</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：JSON / 播放：Dart / 回读：—</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/xvrh/lottie-flutter" target="_blank" rel="noopener">xvrh/lottie-flutter <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/ccd33cf015f07f546a8ba96cba969a459ecd2bbd" target="_blank" rel="noopener">commit ccd33cf · 2026-11-17 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>flutter pub add lottie</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">19</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">laggykiller /</span> <b>rlottie-python</b><span class="pill pill-ok">实测通过</span></span>
+              <span class="repo-mech">rlottie 的 Python ctypes 绑定，可逐帧导出位图和 GIF</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 20/40 · 协同 16/30 · 追踪 12/20 · 维护 5/10">
+              <i class="rb-fit" style="flex:20"></i><i class="rb-collab" style="flex:16"></i><i class="rb-track" style="flex:12"></i><i class="rb-maint" style="flex:5"></i>
+            </span>
+            <span class="repo-score">53<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>质检脚本用它做第二渲染器和 GIF 体积对照；LGPL，只作工具，不打进素材包</p></div>
+            <div><h4>证据</h4><p>t3：12 个素材逐帧渲染成功，导出 GIF 共 466,612 字节</p></div>
+            <div><h4>位置与调度</h4><p>制作：— / 打包：— / 播放：rlottie / 回读：Pillow 位图</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/laggykiller/rlottie-python" target="_blank" rel="noopener">laggykiller/rlottie-python <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/995a3ed2794c4b49266d79f13c141898b4f048cd" target="_blank" rel="noopener">commit 995a3ed · 2025-08-24 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>VIRTUAL_ENV=venv311 uv pip install rlottie-python==1.3.8</code></pre></div>
+          </div>
+        </details>
+        <details class="repo-item is-extra" hidden>
+          <summary>
+            <span class="repo-rank">20</span>
+            <span class="repo-main">
+              <span class="repo-title"><span class="repo-owner">LottieFiles /</span> <b>motion-design-skill</b><span class="pill pill-doc">源码或文档可见</span></span>
+              <span class="repo-mech">给 AI 代理的动效原则（时长、缓动、编排）</span>
+            </span>
+            <span class="repo-bar" aria-hidden="true" title="适配 22/40 · 协同 14/30 · 追踪 6/20 · 维护 8/10">
+              <i class="rb-fit" style="flex:22"></i><i class="rb-collab" style="flex:14"></i><i class="rb-track" style="flex:6"></i><i class="rb-maint" style="flex:8"></i>
+            </span>
+            <span class="repo-score">50<small>/100</small></span>
+            <span class="repo-chev" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
+          </summary>
+          <div class="repo-detail">
+            <div><h4>可借用</h4><p>和方向 08 的 token 对照着看；只作参考，不照抄文字</p></div>
+            <div><h4>证据</h4><p>文档可见</p></div>
+            <div><h4>位置与调度</h4><p>制作：原则文档 / 打包：— / 播放：— / 回读：—</p></div>
+            <div class="repo-cmd"><h4>仓库 · commit</h4><p><a class="text-link" href="https://github.com/LottieFiles/motion-design-skill" target="_blank" rel="noopener">LottieFiles/motion-design-skill <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a><br><a class="text-link muted" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/commit/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb" target="_blank" rel="noopener">commit d77a9fc · 2026-11-19 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p><h4>试跑</h4><pre><code>git clone --depth 1 https://github.com/LottieFiles/motion-design-skill</code></pre></div>
+          </div>
+        </details>
+    </div>
+    <div class="repo-more">
+      <button class="btn btn-ghost btn-sm" id="toggleRepos" type="button" aria-expanded="false">展开其余 14 个项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></button>
+    </div>
+
+    <div class="repo-notes">
+      <details class="prose-details">
+        <summary>统一样题、交付物与通过标准 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></summary>
+        <div class="details-body">
+          <p>输入：一份动效清单（12 个，按触发方式分 7 类）和方向 08 的 motion token。处理：token 换算成帧数和缓动 → 脚本生成 Lottie JSON（带标记段和色槽）→ 官方 schema 校验 → lottie-web 与 rlottie 双渲染器对照 → 浏览器读回帧数、标记和主题颜色 → 打包 JSON 与 .lottie（主题 + 状态机）。可选：远程模型帮忙改生成脚本，超时就沿用上一版脚本；人看节奏时可以只退回单个素材。输出：素材包、manifest、预览页、接入示例。</p>
+          <div class="two-col">
+            <div><h4>交付物</h4><ul><li>12 个 Lottie JSON（单个 1,395–5,460 字节）</li><li>manifest.json：帧数、时长、标记段、输入类型、色槽</li><li>recolor.js：按色槽换主题</li><li>接入示例：Web / React / 微信小程序</li></ul></div>
+            <div><h4>通过标准</h4><ol><li>12/12 通过 lottie-spec 1.0.1 schema</li><li>两个渲染器中间帧轮廓 IoU ≥ 0.95</li><li>浏览器读回帧数、标记段与清单一致</li><li>换主题后读回颜色等于主题色</li></ol></div>
+          </div>
+          <p class="small">评分 = 业务适配 40 + 本地与远程协同 30 + 运行追踪与恢复 20 + 维护与许可 10。Stars 只在同分时排序；查询时间 2026-12-17 05:41–05:52（上海时间）。</p>
+        </div>
+      </details>
+      <details class="prose-details">
+        <summary>候选 26 个，实纳 20 个：排除了谁 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></summary>
+        <div class="details-body"><ul><li><b>rive-app/rive-flutter</b>：Rive 运行时已有 rive-wasm（实测）和 rive-runtime 代表，Flutter 封装同类</li><li><b>alexzhirkevich/compottie</b>：Compose 多平台渲染，与 lottie-android 重叠，买家群小</li><li><b>ngx-lottie/ngx-lottie</b>：Angular 封装，已有 lottie-react 代表封装层</li><li><b>airbnb/lottie</b>：文档站，内容与 lottie-web 等重复</li><li><b>svga/SVGAPlayer-Web</b>：仓库已归档（archived=true），最近提交 2023-02</li><li><b>chenqingspring/vue-lottie</b>：最近提交 2018-04，长期未维护</li></ul></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<section class="section theme-light section-refs" id="references">
+  <div class="wrap">
+    <header class="section-head split" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="num">06</span>DESIGN INDEX · 50</p>
+        <h2 class="display">站在 50 个开源规范上。</h2>
+      </div>
+      <div class="head-aside">
+        <p class="lead">从设计系统、无障碍、动效运行时到图标与质量工具，按领域精选 50 个 GitHub 项目。每个都写了我们实际借用的那一点。</p>
+        <p class="micro-hint">核验 2026-12-17 · Stars 为核验时数据 · 按领域精选，不代表绝对排名</p>
+      </div>
+    </header>
+
+    <div class="ref-controls" data-reveal>
+      <div class="ref-tabs" id="refTabs" role="group" aria-label="按领域筛选"><button class="ref-tab is-active" type="button" data-ref-cat="设计规范" aria-pressed="true">设计规范 <span>10</span></button><button class="ref-tab" type="button" data-ref-cat="组件与无障碍" aria-pressed="false">组件与无障碍 <span>10</span></button><button class="ref-tab" type="button" data-ref-cat="动效运行时" aria-pressed="false">动效运行时 <span>12</span></button><button class="ref-tab" type="button" data-ref-cat="图标与视觉" aria-pressed="false">图标与视觉 <span>8</span></button><button class="ref-tab" type="button" data-ref-cat="工具与质量" aria-pressed="false">工具与质量 <span>10</span></button><button class="ref-tab" type="button" data-ref-cat="全部" aria-pressed="false">全部 <span>50</span></button></div>
+      <label class="ref-search"><span class="sr-only">搜索设计参考</span><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="refSearch" type="search" placeholder="搜索 50 个项目或关键词" autocomplete="off"><button id="refClear" type="button" hidden aria-label="清空搜索"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></label>
+    </div>
+    <div class="ref-count" id="refCount" aria-live="polite">显示 10 / 50 · 设计规范</div>
+
+    <div class="ref-grid" id="refGrid">
+      
+        <a class="ref-item" href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener" data-cat="设计规范" data-search="shadcn-ui/ui 设计规范 组件源码直接复制进项目，不给黑盒依赖 typescript mit">
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-0"></i>设计规范</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 131k</span></div>
+          <h3 class="ref-name"><span>shadcn-ui/ui</span></h3>
+          <p class="ref-note">组件源码直接复制进项目，不给黑盒依赖</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/ant-design/ant-design" target="_blank" rel="noopener" data-cat="设计规范" data-search="ant-design/ant-design 设计规范 ant design：企业级中后台的设计语言与组件体系 typescript mit">
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-0"></i>设计规范</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 101k</span></div>
+          <h3 class="ref-name"><span>ant-design/ant-design</span></h3>
+          <p class="ref-note">Ant Design：企业级中后台的设计语言与组件体系</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/chakra-ui/chakra-ui" target="_blank" rel="noopener" data-cat="设计规范" data-search="chakra-ui/chakra-ui 设计规范 theme 与 token 驱动的 react 组件库 typescript mit">
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-0"></i>设计规范</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 40.8k</span></div>
+          <h3 class="ref-name"><span>chakra-ui/chakra-ui</span></h3>
+          <p class="ref-note">Theme 与 token 驱动的 React 组件库</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/mantinedev/mantine" target="_blank" rel="noopener" data-cat="设计规范" data-search="mantinedev/mantine 设计规范 100+ 组件与 hooks，默认样式完成度高 typescript mit">
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-0"></i>设计规范</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 32.1k</span></div>
+          <h3 class="ref-name"><span>mantinedev/mantine</span></h3>
+          <p class="ref-note">100+ 组件与 hooks，默认样式完成度高</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/microsoft/fluentui" target="_blank" rel="noopener" data-cat="设计规范" data-search="microsoft/fluentui 设计规范 fluent 2：web 组件、主题 token 与无障碍的完整实现 typescript noassertion">
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-0"></i>设计规范</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 20.5k</span></div>
+          <h3 class="ref-name"><span>microsoft/fluentui</span></h3>
+          <p class="ref-note">Fluent 2：Web 组件、主题 token 与无障碍的完整实现</p>
+          <div class="ref-meta"><span>自定义</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/radix-ui/primitives" target="_blank" rel="noopener" data-cat="设计规范" data-search="radix-ui/primitives 设计规范 无样式 + 可访问的交互原语，状态处理干净 typescript mit">
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-0"></i>设计规范</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 19.8k</span></div>
+          <h3 class="ref-name"><span>radix-ui/primitives</span></h3>
+          <p class="ref-note">无样式 + 可访问的交互原语，状态处理干净</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/adobe/react-spectrum" target="_blank" rel="noopener" data-cat="设计规范" data-search="adobe/react-spectrum 设计规范 spectrum：adobe 设计系统，内置无障碍与自适应布局 typescript apache-2.0">
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-0"></i>设计规范</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 16.1k</span></div>
+          <h3 class="ref-name"><span>adobe/react-spectrum</span></h3>
+          <p class="ref-note">Spectrum：Adobe 设计系统，内置无障碍与自适应布局</p>
+          <div class="ref-meta"><span>Apache-2.0</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/carbon-design-system/carbon" target="_blank" rel="noopener" data-cat="设计规范" data-search="carbon-design-system/carbon 设计规范 ibm carbon：企业级组件、图表与可访问性规范 typescript apache-2.0">
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-0"></i>设计规范</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 9.7k</span></div>
+          <h3 class="ref-name"><span>carbon-design-system/carbon</span></h3>
+          <p class="ref-note">IBM Carbon：企业级组件、图表与可访问性规范</p>
+          <div class="ref-meta"><span>Apache-2.0</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/Shopify/polaris-react-archive" target="_blank" rel="noopener" data-cat="设计规范" data-search="shopify/polaris 设计规范 polaris：电商后台的内容与组件规范（仓库已归档，仅作规范参考） typescript noassertion">
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-0"></i>设计规范</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 6.1k</span></div>
+          <h3 class="ref-name"><span>Shopify/polaris</span><span class="ref-flag">已归档</span></h3>
+          <p class="ref-note">Polaris：电商后台的内容与组件规范（仓库已归档，仅作规范参考）</p>
+          <div class="ref-meta"><span>自定义</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/primer/design" target="_blank" rel="noopener" data-cat="设计规范" data-search="primer/design 设计规范 primer：github 产品设计原则与界面规范（仓库已归档） mdx mit">
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-0"></i>设计规范</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 771</span></div>
+          <h3 class="ref-name"><span>primer/design</span><span class="ref-flag">已归档</span></h3>
+          <p class="ref-note">Primer：GitHub 产品设计原则与界面规范（仓库已归档）</p>
+          <div class="ref-meta"><span>MIT</span><span>MDX</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/floating-ui/floating-ui" target="_blank" rel="noopener" data-cat="组件与无障碍" data-search="floating-ui/floating-ui 组件与无障碍 定位引擎：tooltip / popover 不溢出视口 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-1"></i>组件与无障碍</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 33k</span></div>
+          <h3 class="ref-name"><span>floating-ui/floating-ui</span></h3>
+          <p class="ref-note">定位引擎：tooltip / popover 不溢出视口</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/tailwindlabs/headlessui" target="_blank" rel="noopener" data-cat="组件与无障碍" data-search="tailwindlabs/headlessui 组件与无障碍 无样式但行为完整的菜单、对话框与列表 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-1"></i>组件与无障碍</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 28.9k</span></div>
+          <h3 class="ref-name"><span>tailwindlabs/headlessui</span></h3>
+          <p class="ref-note">无样式但行为完整的菜单、对话框与列表</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/emilkowalski/sonner" target="_blank" rel="noopener" data-cat="组件与无障碍" data-search="emilkowalski/sonner 组件与无障碍 toast：进出场节奏与堆叠动画的细节样本 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-1"></i>组件与无障碍</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 13.5k</span></div>
+          <h3 class="ref-name"><span>emilkowalski/sonner</span></h3>
+          <p class="ref-note">Toast：进出场节奏与堆叠动画的细节样本</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/dip/cmdk" target="_blank" rel="noopener" data-cat="组件与无障碍" data-search="pacocoursey/cmdk 组件与无障碍 ⌘k 命令面板：快、可键盘操作、无多余装饰 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-1"></i>组件与无障碍</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 13.4k</span></div>
+          <h3 class="ref-name"><span>pacocoursey/cmdk</span></h3>
+          <p class="ref-note">⌘K 命令面板：快、可键盘操作、无多余装饰</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/downshift-js/downshift" target="_blank" rel="noopener" data-cat="组件与无障碍" data-search="downshift-js/downshift 组件与无障碍 组合框、下拉与多选的键盘交互逻辑 javascript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-1"></i>组件与无障碍</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 12.3k</span></div>
+          <h3 class="ref-name"><span>downshift-js/downshift</span></h3>
+          <p class="ref-note">组合框、下拉与多选的键盘交互逻辑</p>
+          <div class="ref-meta"><span>MIT</span><span>JavaScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/mdn/content" target="_blank" rel="noopener" data-cat="组件与无障碍" data-search="mdn/content 组件与无障碍 mdn：web 平台与可访问性的一手文档 markdown noassertion" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-1"></i>组件与无障碍</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 11.2k</span></div>
+          <h3 class="ref-name"><span>mdn/content</span></h3>
+          <p class="ref-note">MDN：Web 平台与可访问性的一手文档</p>
+          <div class="ref-meta"><span>自定义</span><span>Markdown</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/emilkowalski/vaul" target="_blank" rel="noopener" data-cat="组件与无障碍" data-search="emilkowalski/vaul 组件与无障碍 drawer：手势拖拽、吸附与退出的细节样本 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-1"></i>组件与无障碍</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 8.9k</span></div>
+          <h3 class="ref-name"><span>emilkowalski/vaul</span></h3>
+          <p class="ref-note">Drawer：手势拖拽、吸附与退出的细节样本</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/ariakit/ariakit" target="_blank" rel="noopener" data-cat="组件与无障碍" data-search="ariakit/ariakit 组件与无障碍 wai-aria 合规的交互原语，键盘路径完整 typescript 未声明" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-1"></i>组件与无障碍</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 8.7k</span></div>
+          <h3 class="ref-name"><span>ariakit/ariakit</span></h3>
+          <p class="ref-note">WAI-ARIA 合规的交互原语，键盘路径完整</p>
+          <div class="ref-meta"><span>未声明</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/w3c/wcag" target="_blank" rel="noopener" data-cat="组件与无障碍" data-search="w3c/wcag 组件与无障碍 wcag：对比度、焦点可见、动效可关闭的底线 html noassertion" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-1"></i>组件与无障碍</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 1.5k</span></div>
+          <h3 class="ref-name"><span>w3c/wcag</span></h3>
+          <p class="ref-note">WCAG：对比度、焦点可见、动效可关闭的底线</p>
+          <div class="ref-meta"><span>自定义</span><span>HTML</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/w3c/aria-practices" target="_blank" rel="noopener" data-cat="组件与无障碍" data-search="w3c/aria-practices 组件与无障碍 apg：组件键盘与读屏交互的权威范式 html noassertion" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-1"></i>组件与无障碍</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 1.4k</span></div>
+          <h3 class="ref-name"><span>w3c/aria-practices</span></h3>
+          <p class="ref-note">APG：组件键盘与读屏交互的权威范式</p>
+          <div class="ref-meta"><span>自定义</span><span>HTML</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/motiondivision/motion" target="_blank" rel="noopener" data-cat="动效运行时" data-search="motiondivision/motion 动效运行时 motion：弹簧、布局动画与手势的现代 api typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 36.8k</span></div>
+          <h3 class="ref-name"><span>motiondivision/motion</span></h3>
+          <p class="ref-note">Motion：弹簧、布局动画与手势的现代 API</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/airbnb/lottie-android" target="_blank" rel="noopener" data-cat="动效运行时" data-search="airbnb/lottie-android 动效运行时 android 原生 lottie 渲染 java apache-2.0" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 35.8k</span></div>
+          <h3 class="ref-name"><span>airbnb/lottie-android</span></h3>
+          <p class="ref-note">Android 原生 Lottie 渲染</p>
+          <div class="ref-meta"><span>Apache-2.0</span><span>Java</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/airbnb/lottie-web" target="_blank" rel="noopener" data-cat="动效运行时" data-search="airbnb/lottie-web 动效运行时 lottie 的 web 播放基线，本包预览台直接使用 javascript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 33.1k</span></div>
+          <h3 class="ref-name"><span>airbnb/lottie-web</span></h3>
+          <p class="ref-note">Lottie 的 Web 播放基线，本包预览台直接使用</p>
+          <div class="ref-meta"><span>MIT</span><span>JavaScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/greensock/GSAP" target="_blank" rel="noopener" data-cat="动效运行时" data-search="greensock/gsap 动效运行时 复杂时间线与滚动编排的行业标准 javascript 未声明" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 32.4k</span></div>
+          <h3 class="ref-name"><span>greensock/GSAP</span></h3>
+          <p class="ref-note">复杂时间线与滚动编排的行业标准</p>
+          <div class="ref-meta"><span>未声明</span><span>JavaScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/pmndrs/react-spring" target="_blank" rel="noopener" data-cat="动效运行时" data-search="pmndrs/react-spring 动效运行时 声明式弹簧物理动画，适合可中断交互 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 29.4k</span></div>
+          <h3 class="ref-name"><span>pmndrs/react-spring</span></h3>
+          <p class="ref-note">声明式弹簧物理动画，适合可中断交互</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/airbnb/lottie-ios" target="_blank" rel="noopener" data-cat="动效运行时" data-search="airbnb/lottie-ios 动效运行时 ios 原生 lottie 渲染（core animation 引擎） swift apache-2.0" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 27k</span></div>
+          <h3 class="ref-name"><span>airbnb/lottie-ios</span></h3>
+          <p class="ref-note">iOS 原生 Lottie 渲染（Core Animation 引擎）</p>
+          <div class="ref-meta"><span>Apache-2.0</span><span>Swift</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/thorvg/thorvg" target="_blank" rel="noopener" data-cat="动效运行时" data-search="thorvg/thorvg 动效运行时 面向嵌入式的 svg / lottie 矢量图形引擎 c++ mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 2k</span></div>
+          <h3 class="ref-name"><span>thorvg/thorvg</span></h3>
+          <p class="ref-note">面向嵌入式的 SVG / Lottie 矢量图形引擎</p>
+          <div class="ref-meta"><span>MIT</span><span>C++</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/Samsung/rlottie" target="_blank" rel="noopener" data-cat="动效运行时" data-search="samsung/rlottie 动效运行时 独立 c++ 渲染器，本站用作第二播放器对照 c++ noassertion" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 1.5k</span></div>
+          <h3 class="ref-name"><span>Samsung/rlottie</span></h3>
+          <p class="ref-note">独立 C++ 渲染器，本站用作第二播放器对照</p>
+          <div class="ref-meta"><span>自定义</span><span>C++</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/rive-app/rive-runtime" target="_blank" rel="noopener" data-cat="动效运行时" data-search="rive-app/rive-runtime 动效运行时 rive 跨端共用的 c++ 运行时与渲染器 c++ mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 1.3k</span></div>
+          <h3 class="ref-name"><span>rive-app/rive-runtime</span></h3>
+          <p class="ref-note">Rive 跨端共用的 C++ 运行时与渲染器</p>
+          <div class="ref-meta"><span>MIT</span><span>C++</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/rive-app/rive-wasm" target="_blank" rel="noopener" data-cat="动效运行时" data-search="rive-app/rive-wasm 动效运行时 rive web 运行时：输入 → 状态机 → 画板 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 1.1k</span></div>
+          <h3 class="ref-name"><span>rive-app/rive-wasm</span></h3>
+          <p class="ref-note">Rive Web 运行时：输入 → 状态机 → 画板</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/LottieFiles/dotlottie-web" target="_blank" rel="noopener" data-cat="动效运行时" data-search="lottiefiles/dotlottie-web 动效运行时 rust + wasm 播放器，支持 .lottie 状态机与主题 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 982</span></div>
+          <h3 class="ref-name"><span>LottieFiles/dotlottie-web</span></h3>
+          <p class="ref-note">Rust + WASM 播放器，支持 .lottie 状态机与主题</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/dotlottie/dotlottie-js" target="_blank" rel="noopener" data-cat="动效运行时" data-search="dotlottie/dotlottie-js 动效运行时 .lottie 打包、主题与状态机读写的 js 工具 typescript 未声明" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-2"></i>动效运行时</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 38</span></div>
+          <h3 class="ref-name"><span>dotlottie/dotlottie-js</span></h3>
+          <p class="ref-note">.lottie 打包、主题与状态机读写的 JS 工具</p>
+          <div class="ref-meta"><span>未声明</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener" data-cat="图标与视觉" data-search="lucide-icons/lucide 图标与视觉 统一网格与圆角端点的开源图标集 typescript noassertion" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-3"></i>图标与视觉</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 26.6k</span></div>
+          <h3 class="ref-name"><span>lucide-icons/lucide</span></h3>
+          <p class="ref-note">统一网格与圆角端点的开源图标集</p>
+          <div class="ref-meta"><span>自定义</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/simple-icons/simple-icons" target="_blank" rel="noopener" data-cat="图标与视觉" data-search="simple-icons/simple-icons 图标与视觉 品牌图标集合，cc0 协议 javascript cc0-1.0" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-3"></i>图标与视觉</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 26.4k</span></div>
+          <h3 class="ref-name"><span>simple-icons/simple-icons</span></h3>
+          <p class="ref-note">品牌图标集合，CC0 协议</p>
+          <div class="ref-meta"><span>CC0-1.0</span><span>JavaScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/tailwindlabs/heroicons" target="_blank" rel="noopener" data-cat="图标与视觉" data-search="tailwindlabs/heroicons 图标与视觉 tailwind 团队手工绘制的界面 svg 图标 javascript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-3"></i>图标与视觉</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 24k</span></div>
+          <h3 class="ref-name"><span>tailwindlabs/heroicons</span></h3>
+          <p class="ref-note">Tailwind 团队手工绘制的界面 SVG 图标</p>
+          <div class="ref-meta"><span>MIT</span><span>JavaScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/tabler/tabler-icons" target="_blank" rel="noopener" data-cat="图标与视觉" data-search="tabler/tabler-icons 图标与视觉 7000+ mit 图标，覆盖全面、风格一致 javascript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-3"></i>图标与视觉</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 23.1k</span></div>
+          <h3 class="ref-name"><span>tabler/tabler-icons</span></h3>
+          <p class="ref-note">7000+ MIT 图标，覆盖全面、风格一致</p>
+          <div class="ref-meta"><span>MIT</span><span>JavaScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/google/fonts" target="_blank" rel="noopener" data-cat="图标与视觉" data-search="google/fonts 图标与视觉 google fonts 字体源文件与许可 html 未声明" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-3"></i>图标与视觉</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 20.9k</span></div>
+          <h3 class="ref-name"><span>google/fonts</span></h3>
+          <p class="ref-note">Google Fonts 字体源文件与许可</p>
+          <div class="ref-meta"><span>未声明</span><span>HTML</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/rsms/inter" target="_blank" rel="noopener" data-cat="图标与视觉" data-search="rsms/inter 图标与视觉 为屏幕 ui 设计的高可读字体 inter python ofl-1.1" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-3"></i>图标与视觉</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 20.2k</span></div>
+          <h3 class="ref-name"><span>rsms/inter</span></h3>
+          <p class="ref-note">为屏幕 UI 设计的高可读字体 Inter</p>
+          <div class="ref-meta"><span>OFL-1.1</span><span>Python</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/iconify/iconify" target="_blank" rel="noopener" data-cat="图标与视觉" data-search="iconify/iconify 图标与视觉 一个接口访问 200+ 图标集 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-3"></i>图标与视觉</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 6.5k</span></div>
+          <h3 class="ref-name"><span>iconify/iconify</span></h3>
+          <p class="ref-note">一个接口访问 200+ 图标集</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/phosphor-icons/core" target="_blank" rel="noopener" data-cat="图标与视觉" data-search="phosphor-icons/core 图标与视觉 多字重可切换的 phosphor 图标源 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-3"></i>图标与视觉</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 428</span></div>
+          <h3 class="ref-name"><span>phosphor-icons/core</span></h3>
+          <p class="ref-note">多字重可切换的 Phosphor 图标源</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/microsoft/playwright" target="_blank" rel="noopener" data-cat="工具与质量" data-search="microsoft/playwright 工具与质量 跨浏览器自动化与视觉 / 交互测试 typescript apache-2.0" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-4"></i>工具与质量</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 103k</span></div>
+          <h3 class="ref-name"><span>microsoft/playwright</span></h3>
+          <p class="ref-note">跨浏览器自动化与视觉 / 交互测试</p>
+          <div class="ref-meta"><span>Apache-2.0</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/tailwindlabs/tailwindcss" target="_blank" rel="noopener" data-cat="工具与质量" data-search="tailwindlabs/tailwindcss 工具与质量 原子化 css 与设计 token 的工程化落地 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-4"></i>工具与质量</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 99.2k</span></div>
+          <h3 class="ref-name"><span>tailwindlabs/tailwindcss</span></h3>
+          <p class="ref-note">原子化 CSS 与设计 token 的工程化落地</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/storybookjs/storybook" target="_blank" rel="noopener" data-cat="工具与质量" data-search="storybookjs/storybook 工具与质量 组件状态、交互与视觉回归的展示工作台 typescript mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-4"></i>工具与质量</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 92k</span></div>
+          <h3 class="ref-name"><span>storybookjs/storybook</span></h3>
+          <p class="ref-note">组件状态、交互与视觉回归的展示工作台</p>
+          <div class="ref-meta"><span>MIT</span><span>TypeScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/GoogleChrome/lighthouse" target="_blank" rel="noopener" data-cat="工具与质量" data-search="googlechrome/lighthouse 工具与质量 性能、可访问性、seo 的实验室审计 javascript apache-2.0" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-4"></i>工具与质量</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 31.4k</span></div>
+          <h3 class="ref-name"><span>GoogleChrome/lighthouse</span></h3>
+          <p class="ref-note">性能、可访问性、SEO 的实验室审计</p>
+          <div class="ref-meta"><span>Apache-2.0</span><span>JavaScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/GoogleChrome/web-vitals" target="_blank" rel="noopener" data-cat="工具与质量" data-search="googlechrome/web-vitals 工具与质量 真实用户 cls / inp / lcp 指标 javascript apache-2.0" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-4"></i>工具与质量</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 8.7k</span></div>
+          <h3 class="ref-name"><span>GoogleChrome/web-vitals</span></h3>
+          <p class="ref-note">真实用户 CLS / INP / LCP 指标</p>
+          <div class="ref-meta"><span>Apache-2.0</span><span>JavaScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener" data-cat="工具与质量" data-search="dequelabs/axe-core 工具与质量 自动无障碍扫描引擎 html mpl-2.0" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-4"></i>工具与质量</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 8k</span></div>
+          <h3 class="ref-name"><span>dequelabs/axe-core</span></h3>
+          <p class="ref-note">自动无障碍扫描引擎</p>
+          <div class="ref-meta"><span>MPL-2.0</span><span>HTML</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/argyleink/open-props" target="_blank" rel="noopener" data-cat="工具与质量" data-search="argyleink/open-props 工具与质量 一套开箱即用的 css 设计变量 html mit" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-4"></i>工具与质量</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 5.6k</span></div>
+          <h3 class="ref-name"><span>argyleink/open-props</span></h3>
+          <p class="ref-note">一套开箱即用的 CSS 设计变量</p>
+          <div class="ref-meta"><span>MIT</span><span>HTML</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/style-dictionary/style-dictionary" target="_blank" rel="noopener" data-cat="工具与质量" data-search="amzn/style-dictionary 工具与质量 token 跨平台构建与分发 javascript apache-2.0" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-4"></i>工具与质量</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 4.9k</span></div>
+          <h3 class="ref-name"><span>amzn/style-dictionary</span></h3>
+          <p class="ref-note">token 跨平台构建与分发</p>
+          <div class="ref-meta"><span>Apache-2.0</span><span>JavaScript</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/design-tokens/community-group" target="_blank" rel="noopener" data-cat="工具与质量" data-search="design-tokens/community-group 工具与质量 dtcg：设计 token 的社区格式规范 html noassertion" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-4"></i>工具与质量</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 2.2k</span></div>
+          <h3 class="ref-name"><span>design-tokens/community-group</span></h3>
+          <p class="ref-note">DTCG：设计 token 的社区格式规范</p>
+          <div class="ref-meta"><span>自定义</span><span>HTML</span></div>
+        </a>
+        <a class="ref-item" href="https://github.com/lottie/lottie-spec" target="_blank" rel="noopener" data-cat="工具与质量" data-search="lottie/lottie-spec 工具与质量 lottie 1.0.1 规范与 json schema，上架第一道质检 javascript noassertion" hidden>
+          <div class="ref-top"><span class="ref-cat"><i class="cat-dot cat-4"></i>工具与质量</span><span class="ref-stars" title="Stars，核验于 2026-12-17">★ 120</span></div>
+          <h3 class="ref-name"><span>lottie/lottie-spec</span></h3>
+          <p class="ref-note">Lottie 1.0.1 规范与 JSON Schema，上架第一道质检</p>
+          <div class="ref-meta"><span>自定义</span><span>JavaScript</span></div>
+        </a>
+    </div>
+    <p class="ref-empty" id="refEmpty" hidden>没有匹配的项目。换个关键词，或切回「全部」。</p>
+
+    <div class="borrow-strip" data-reveal>
+      <div class="borrow-head"><span class="eyebrow"><span class="num">→</span>落到本站</span><h3>借走的 5 个决定</h3></div>
+      <ul class="borrow-list">
+        <li><b>焦点可见</b><span>← W3C APG / WCAG</span><p>所有控件可键盘到达，焦点环对比度足够，不靠 hover 才能用。</p></li>
+        <li><b>原生语义</b><span>← Radix / Ariakit</span><p>用真正的 button、switch、tab；ARIA 只在需要时加，不堆角色。</p></li>
+        <li><b>克制的动效</b><span>← Motion / Apple HIG</span><p>悬停 180–240 ms，区块入场 600–800 ms；Reduce Motion 下直接给结果。</p></li>
+        <li><b>token 先行</b><span>← DTCG / Open Props / Material</span><p>颜色、时长、圆角都是变量；改主题只换一组值。</p></li>
+        <li><b>细节有据</b><span>← Sonner / Vaul / dotLottie</span><p>关掉的动画不占焦点，连点不排队；状态切换可被读回。</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-notes" id="notes">
+  <div class="wrap">
+    <header class="section-head split" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="num">07</span>FIELD NOTES</p>
+        <h2 class="display">一个周末产品的<br>7 天验证。</h2>
+      </div>
+      <div class="head-aside">
+        <p class="lead">需求重写、定价假设、风险清单、20 个思维模型与 6 轮去 AI 味迭代。完整研究档案单独成页，给想看「为什么」的人。</p>
+      </div>
+    </header>
+
+    <div class="notes-grid">
+      <article class="note-card" data-reveal>
+        <span class="note-kicker">7 DAYS</span>
+        <b class="note-big">7 天</b>
+        <h3>从样板到上架草稿</h3>
+        <p>D1 出 6 个 → D2 补到 12 个并质检 → D3 预览页与接入示例 → D4 主题与授权 → D5 录 30 秒预览 → D6 决定是否发布 → D7 复盘。每天 ≤ 1.5 小时。</p>
+      </article>
+      <article class="note-card" data-reveal style="--d:.05s">
+        <span class="note-kicker">GO / NO-GO</span>
+        <b class="note-big">30 / 5</b>
+        <h3>成功线与止损线</h3>
+        <p>7 天收藏 ≥ 30 或咨询 ≥ 5，且至少 1 人问到商用授权，继续；收藏 &lt; 10 且咨询 0，就停。只看收藏、咨询和成交，不看浏览和点赞。</p>
+        <span class="note-fine">建议值，不是已验证的市场数据</span>
+      </article>
+      <article class="note-card" data-reveal style="--d:.10s">
+        <span class="note-kicker">ITERATIONS</span>
+        <b class="note-big">6 轮</b>
+        <h3>去 AI 味迭代</h3>
+        <p>从播放方式、手机跳转、文案与数字口径，到对比度、键盘操作，再到这一版视觉重做与信息可扫读。每轮都有脚本或截图检查记录。</p>
+      </article>
+    </div>
+
+    <div class="notes-cta" data-reveal>
+      <div>
+        <span class="eyebrow"><span class="num">ARCHIVE</span>完整研究档案</span>
+        <h3>把「为什么」也摊开给你看。</h3>
+        <p>需求重写、四档年薪的 AI 用法、第一性原理 7 问、100 倍能力分析、20 项风险、20 个思维模型、验证口径与全部迭代记录。</p>
+      </div>
+      <div class="notes-actions">
+        <a class="btn btn-primary btn-lg" href="research.html">阅读研究档案 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/tree/main/trials" target="_blank" rel="noopener">原始试跑数据 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="回到顶部">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+          <span class="brand-name">Motion Pack <b>12</b></span>
+        </a>
+        <p>把反馈做成看得见的细节。</p>
+        <span class="footer-meta">方向 12 · Lottie / Rive 微动效素材包</span>
+      </div>
+      <nav class="footer-col" aria-label="页面">
+        <h4>页面</h4>
+        <a href="#pack">12 个动效</a><a href="#design">动效细节</a><a href="#playground">预览台</a><a href="#evidence">质检数据</a>
+      </nav>
+      <nav class="footer-col" aria-label="生态">
+        <h4>生态</h4>
+        <a href="#global">全球坐标</a><a href="#github20">GitHub 20 项目</a><a href="#references">50 个设计参考</a><a href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack" target="_blank" rel="noopener">GitHub 仓库</a>
+      </nav>
+      <nav class="footer-col" aria-label="档案">
+        <h4>档案</h4>
+        <a href="research.html">研究档案</a><a href="report.md">原始报告 report.md</a><a href="https://github.com/wulinjun007/sidebiz-12-lottie-rive-motion-pack/tree/main/trials" target="_blank" rel="noopener">trials/ 原始数据</a><a href="pack/motion-pack-12.zip" download>下载素材包 .zip</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 wulinjun007 · 站点与 12 个素材由本人制作</span>
+      <span>预览台使用 lottie-web（MIT）· 许可见 <a href="vendor/LICENSE-lottie-web.md">vendor/</a> · 素材授权为草案，正式使用前请确认</span>
+    </div>
+  </div>
+</footer>
+
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7M4 4v4.7h4.7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+</svg>
+
+<script src="pack-data.js" defer></script>
+<script src="pack/recolor.js" defer></script>
+<script src="vendor/lottie_light.min.js" defer></script>
+<script src="app.js?v=c5451ef0" defer></script>
+</body>
+</html>
