@@ -179,7 +179,7 @@ body.menu-open{overflow:hidden}
 .spec span{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
 .spec b{font-weight:600;font-size:12.5px;color:#ececf1;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .float-toggle{
-  position:absolute;right:-14px;top:48px;z-index:4;display:flex;align-items:center;gap:11px;padding:10px 13px 10px 10px;
+  position:absolute;right:-14px;top:66px;z-index:4;display:flex;align-items:center;gap:11px;padding:10px 13px 10px 10px;
   border-radius:20px;border:1px solid rgba(255,255,255,.14);background:rgba(26,26,31,.8);
   -webkit-backdrop-filter:saturate(160%) blur(20px);backdrop-filter:saturate(160%) blur(20px);
   box-shadow:0 24px 50px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.12);color:#fff;cursor:pointer;text-align:left;
@@ -855,7 +855,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .mc-dur{font-size:10px}
   .cta-tile{padding:24px}
   .cta-tile h3{font-size:25px}
-  .float-toggle{right:0;top:22px;scale:.93;transform-origin:top right}
+  .float-toggle{right:0;top:50px;scale:.93;transform-origin:top right}
   .float-badge{left:0;top:114px}
   .kpi-grid{grid-template-columns:1fr 1fr}
   .kpi{padding:18px;min-height:150px}
@@ -978,7 +978,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media (max-width:420px){
   .nav-gh span{display:none}
   .nav-dl{display:none}
-  .float-toggle{top:14px;right:-4px;padding:7px 9px 7px 7px;gap:8px;border-radius:16px}
+  .float-toggle{top:44px;right:-4px;padding:7px 9px 7px 7px;gap:8px;border-radius:16px}
   .ft-lottie{width:38px;height:38px;flex-basis:38px;border-radius:11px}
   .ft-copy strong{font-size:12px}
   .ft-kicker{font-size:8.5px}
